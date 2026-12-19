@@ -14,13 +14,13 @@
     "no-new-privileges",
     "-e",
     "GITHUB_PERSONAL_ACCESS_TOKEN",
-    "ghcr.io/github/github-mcp-server"
+    "ghcr.io/github/github-mcp-server:v2.4.1"
   ],
   "env": {
     "GITHUB_PERSONAL_ACCESS_TOKEN": "<your-github-token>"
   },
   "metadata": {
-    "version": "v1.1",
+    "version": "v1.2",
     "publisher": "carthworks",
     "tags": ["git", "github", "prs", "issues", "planning"],
     "runtime": "docker",

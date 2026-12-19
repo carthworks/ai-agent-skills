@@ -4,12 +4,12 @@
   "description": "Retrieve and inspect real-time application crash reports, error stack traces, breadcrumbs, and issue telemetry directly from Sentry projects.",
   "license": "MIT",
   "command": "uvx",
-  "args": ["mcp-server-sentry"],
+  "args": ["mcp-server-sentry==2025.1.14"],
   "env": {
     "SENTRY_AUTH_TOKEN": "<your-sentry-auth-token>"
   },
   "metadata": {
-    "version": "v1.1",
+    "version": "v1.2",
     "publisher": "carthworks",
     "tags": ["sentry", "monitoring", "errors", "debug", "quality"],
     "runtime": "python",

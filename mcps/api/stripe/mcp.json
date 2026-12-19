@@ -4,12 +4,12 @@
   "description": "Inspect and manage Stripe resources in test mode: query payments, customers, subscriptions, products, prices, and verify webhook delivery events.",
   "license": "MIT",
   "command": "npx",
-  "args": ["-y", "@stripe/mcp"],
+  "args": ["-y", "@stripe/mcp@0.3.4"],
   "env": {
     "STRIPE_SECRET_KEY": "<your-stripe-test-key>"
   },
   "metadata": {
-    "version": "v1",
+    "version": "v1.1",
     "publisher": "carthworks",
     "tags": ["stripe", "payments", "billing", "checkout", "api"],
     "runtime": "node",

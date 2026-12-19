@@ -22,10 +22,10 @@
 | SEC-13 | LOW | `skills/web/developer-console-signature/SKILL.md` | Template snippets embedded real author email/links | Replaced with generic placeholders + safety checklist rule |
 
 ## Automated Enforcement Added
-- `tests/validate-mcps.js`: Blocks `--auth-token`, `--api-key`, `--password`, `--secret`, and `://user:pass@` inside `args`.
+- `tests/validate-mcps.js`: Blocks `--auth-token`, `--api-key`, `--password`, `--secret`, and `://user:pass@` inside `args`, and rejects `@latest` or unpinned package/image references across `npx`, `uvx`, and `docker`.
 - `tests/validate-ecosystem.js`: Runs static secret regex scan across `skills/`, `mcps/`, `agents/`, `rules/`, `plugins/`, `scripts/`, and `docs/` (excluding intentional pattern-table docs).
 
 ## Residual Risks
 - Static regex scanning cannot replace dedicated secret scanners (`gitleaks`, `trufflehog`) over full Git history.
-- External npm/uvx packages installed via `-y` / `uvx` at runtime are unpinned (`@latest` on Playwright/Supabase); security-critical environments should pin tested versions/digests.
+- All 12 MCP configs now pin exact published versions (`pkg@x.y.z`, `pkg==x.y.z`, `:v2.4.1`); highest-security environments can additionally pin `sha256` OCI image digests for Docker images.
 - Live runtime security behavior of external MCP servers was not tested here.

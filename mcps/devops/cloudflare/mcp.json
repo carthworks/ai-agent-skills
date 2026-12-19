@@ -4,13 +4,13 @@
   "description": "Manage Cloudflare resources: inspect DNS records, manage Worker scripts, query KV namespaces, D1 databases, and R2 object storage buckets.",
   "license": "MIT",
   "command": "npx",
-  "args": ["-y", "@cloudflare/mcp-server-cloudflare"],
+  "args": ["-y", "@cloudflare/mcp-server-cloudflare@0.2.0"],
   "env": {
     "CLOUDFLARE_API_TOKEN": "<your-cloudflare-api-token>",
     "CLOUDFLARE_ACCOUNT_ID": "<your-cloudflare-account-id>"
   },
   "metadata": {
-    "version": "v1",
+    "version": "v1.1",
     "publisher": "carthworks",
     "tags": ["cloudflare", "workers", "dns", "r2", "devops"],
     "runtime": "node",

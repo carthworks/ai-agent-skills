@@ -4,12 +4,12 @@
   "description": "Least-privilege Redis inspection: query keys, inspect TTLs, view data types (hashes, lists, sets, streams), debug caching layers, and monitor pub/sub messages. Use a read-only ACL user in shared environments.",
   "license": "MIT",
   "command": "npx",
-  "args": ["-y", "@modelcontextprotocol/server-redis", "<your-redis-url>"],
+  "args": ["-y", "@modelcontextprotocol/server-redis@2025.4.25", "<your-redis-url>"],
   "env": {
     "REDIS_URL": "<your-redis-url>"
   },
   "metadata": {
-    "version": "v1.1",
+    "version": "v1.2",
     "publisher": "carthworks",
     "tags": ["redis", "cache", "kv", "queues", "data"],
     "runtime": "node",

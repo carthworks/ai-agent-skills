@@ -3,7 +3,7 @@
 ## 1. Secret Hygiene
 - Never commit API keys, tokens, private keys, or real connection strings anywhere in this repository or in projects consuming it.
 - Always pass MCP credentials via environment variables (`env`), never CLI flags (`--auth-token`, `--api-key`, `--password`) or inline `user:pass@host` URLs.
-- `tests/validate-mcps.js` enforces secret-free CLI `args`, and `tests/validate-ecosystem.js` runs a static secret pattern scan across all core directories.
+- `tests/validate-mcps.js` enforces secret-free CLI `args` **and exact version pinning** (`pkg@x.y.z` for `npx`, `pkg==x.y.z` for `uvx`, `:vX.Y.Z` tag or `@sha256:...` digest for `docker`) — `@latest` and unpinned references fail CI. `tests/validate-ecosystem.js` runs a static secret pattern scan across all core directories.
 
 ## 2. Least-Privilege MCP Configuration
 - **GitHub MCP**: Runs via official sandboxed Docker container (`--read-only`, `--cap-drop=ALL`, `--security-opt no-new-privileges`).

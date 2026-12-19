@@ -6,11 +6,11 @@
   "command": "npx",
   "args": [
     "-y",
-    "chrome-devtools-mcp"
+    "chrome-devtools-mcp@1.17.0"
   ],
   "env": {},
   "metadata": {
-    "version": "v1.1",
+    "version": "v1.2",
     "publisher": "carthworks",
     "tags": [
       "browser",

@@ -78,18 +78,18 @@
 
 | Server | Category | Command / Runtime | Description |
 |---|---|---|---|
-| [github](mcps/planning/github/mcp.json) | `planning` | `docker run ... ghcr.io/github/github-mcp-server` | Search code, manage pull requests, create/update issues and inspect commits (sandboxed Docker). |
-| [linear](mcps/planning/linear/mcp.json) | `planning` | `npx linear-mcp-server` | Query, create, and update Linear issues, search project roadmaps and sprints. |
-| [chrome-devtools](mcps/browser/chrome-devtools/mcp.json) | `browser` | `npx chrome-devtools-mcp` | Inspect live DOM, capture network logs, take screenshots, troubleshoot UI console errors. |
-| [playwright](mcps/browser/playwright/mcp.json) | `browser` | `npx @playwright/mcp@latest` | Official Microsoft Playwright headless browser automation, E2E clicks, form fills, multi-page flows. |
-| [postgres](mcps/data/postgres/mcp.json) | `data` | `npx @modelcontextprotocol/server-postgres` | Least-privilege read-only PostgreSQL schema & query inspection (no hardcoded credentials). |
-| [supabase](mcps/data/supabase/mcp.json) | `data` | `npx @supabase/mcp-server-supabase@latest --read-only` | Official Supabase MCP server in read-only mode by default (tables, schemas, Edge Functions, migrations). |
-| [redis](mcps/data/redis/mcp.json) | `data` | `npx @modelcontextprotocol/server-redis` | Inspect Redis cache keys, TTLs, data types (hashes/sets/streams), and pub/sub (use read-only ACL). |
-| [fetch](mcps/api/fetch/mcp.json) | `api` | `uvx mcp-server-fetch` | Fetch web content, test REST and GraphQL endpoints, download API schemas. |
-| [stripe](mcps/api/stripe/mcp.json) | `api` | `npx @stripe/mcp` | Inspect Stripe test-mode charges, customers, subscriptions, and verify webhooks. |
-| [docker](mcps/devops/docker/mcp.json) | `devops` | `uvx mcp-server-docker` | Inspect containers, images, volumes, and tail live logs in docker-compose. |
-| [cloudflare](mcps/devops/cloudflare/mcp.json) | `devops` | `npx @cloudflare/mcp-server-cloudflare` | Inspect DNS records, Workers, KV namespaces, D1 databases, and R2 storage buckets. |
-| [sentry](mcps/quality/sentry/mcp.json) | `quality` | `uvx mcp-server-sentry` | Retrieve live stack traces, crash reports, and issue telemetry (`SENTRY_AUTH_TOKEN` via env). |
+| [github](mcps/planning/github/mcp.json) | `planning` | `docker run ... ghcr.io/github/github-mcp-server:v2.4.1` | Search code, manage pull requests, create/update issues and inspect commits (sandboxed Docker). |
+| [linear](mcps/planning/linear/mcp.json) | `planning` | `npx linear-mcp-server@0.1.0` | Query, create, and update Linear issues, search project roadmaps and sprints. |
+| [chrome-devtools](mcps/browser/chrome-devtools/mcp.json) | `browser` | `npx chrome-devtools-mcp@1.17.0` | Inspect live DOM, capture network logs, take screenshots, troubleshoot UI console errors. |
+| [playwright](mcps/browser/playwright/mcp.json) | `browser` | `npx @playwright/mcp@0.0.88` | Official Microsoft Playwright headless browser automation, E2E clicks, form fills, multi-page flows. |
+| [postgres](mcps/data/postgres/mcp.json) | `data` | `npx @modelcontextprotocol/server-postgres@0.6.2` | Least-privilege read-only PostgreSQL schema & query inspection (no hardcoded credentials). |
+| [supabase](mcps/data/supabase/mcp.json) | `data` | `npx @supabase/mcp-server-supabase@0.22.0 --read-only` | Official Supabase MCP server in read-only mode by default (tables, schemas, Edge Functions, migrations). |
+| [redis](mcps/data/redis/mcp.json) | `data` | `npx @modelcontextprotocol/server-redis@2025.4.25` | Inspect Redis cache keys, TTLs, data types (hashes/sets/streams), and pub/sub (use read-only ACL). |
+| [fetch](mcps/api/fetch/mcp.json) | `api` | `uvx mcp-server-fetch==2026.12.18` | Fetch web content, test REST and GraphQL endpoints, download API schemas. |
+| [stripe](mcps/api/stripe/mcp.json) | `api` | `npx @stripe/mcp@0.3.4` | Inspect Stripe test-mode charges, customers, subscriptions, and verify webhooks. |
+| [docker](mcps/devops/docker/mcp.json) | `devops` | `uvx mcp-server-docker==0.3.0` | Inspect containers, images, volumes, and tail live logs in docker-compose. |
+| [cloudflare](mcps/devops/cloudflare/mcp.json) | `devops` | `npx @cloudflare/mcp-server-cloudflare@0.2.0` | Inspect DNS records, Workers, KV namespaces, D1 databases, and R2 storage buckets. |
+| [sentry](mcps/quality/sentry/mcp.json) | `quality` | `uvx mcp-server-sentry==2025.1.14` | Retrieve live stack traces, crash reports, and issue telemetry (`SENTRY_AUTH_TOKEN` via env). |
 
 ---
 

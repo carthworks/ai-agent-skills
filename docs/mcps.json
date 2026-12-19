@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T18:55:17.888Z",
+  "generated": "2026-12-19T19:36:14.255Z",
   "mcps": [
     {
       "name": "fetch",
@@ -9,10 +9,10 @@
       "license": "MIT",
       "command": "uvx",
       "args": [
-        "mcp-server-fetch"
+        "mcp-server-fetch==2026.12.18"
       ],
       "env": {},
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "fetch",
@@ -33,12 +33,12 @@
       "command": "npx",
       "args": [
         "-y",
-        "@stripe/mcp"
+        "@stripe/mcp@0.3.4"
       ],
       "env": {
         "STRIPE_SECRET_KEY": "<your-stripe-test-key>"
       },
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "stripe",
@@ -59,10 +59,10 @@
       "command": "npx",
       "args": [
         "-y",
-        "chrome-devtools-mcp"
+        "chrome-devtools-mcp@1.17.0"
       ],
       "env": {},
-      "version": "v1.1",
+      "version": "v1.2",
       "publisher": "carthworks",
       "tags": [
         "browser",
@@ -83,10 +83,10 @@
       "command": "npx",
       "args": [
         "-y",
-        "@playwright/mcp@latest"
+        "@playwright/mcp@0.0.88"
       ],
       "env": {},
-      "version": "v1.1",
+      "version": "v1.2",
       "publisher": "carthworks",
       "tags": [
         "playwright",
@@ -107,13 +107,13 @@
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-postgres",
+        "@modelcontextprotocol/server-postgres@0.6.2",
         "<your-readonly-postgres-url>"
       ],
       "env": {
         "DATABASE_URL": "<your-readonly-postgres-url>"
       },
-      "version": "v1.1",
+      "version": "v1.2",
       "publisher": "carthworks",
       "tags": [
         "postgres",
@@ -134,13 +134,13 @@
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-redis",
+        "@modelcontextprotocol/server-redis@2025.4.25",
         "<your-redis-url>"
       ],
       "env": {
         "REDIS_URL": "<your-redis-url>"
       },
-      "version": "v1.1",
+      "version": "v1.2",
       "publisher": "carthworks",
       "tags": [
         "redis",
@@ -161,13 +161,13 @@
       "command": "npx",
       "args": [
         "-y",
-        "@supabase/mcp-server-supabase@latest",
+        "@supabase/mcp-server-supabase@0.22.0",
         "--read-only"
       ],
       "env": {
         "SUPABASE_ACCESS_TOKEN": "<your-supabase-access-token>"
       },
-      "version": "v1.1",
+      "version": "v1.2",
       "publisher": "carthworks",
       "tags": [
         "supabase",
@@ -188,13 +188,13 @@
       "command": "npx",
       "args": [
         "-y",
-        "@cloudflare/mcp-server-cloudflare"
+        "@cloudflare/mcp-server-cloudflare@0.2.0"
       ],
       "env": {
         "CLOUDFLARE_API_TOKEN": "<your-cloudflare-api-token>",
         "CLOUDFLARE_ACCOUNT_ID": "<your-cloudflare-account-id>"
       },
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "cloudflare",
@@ -214,10 +214,10 @@
       "license": "MIT",
       "command": "uvx",
       "args": [
-        "mcp-server-docker"
+        "mcp-server-docker==0.3.0"
       ],
       "env": {},
-      "version": "v1.1",
+      "version": "v1.2",
       "publisher": "carthworks",
       "tags": [
         "docker",
@@ -246,12 +246,12 @@
         "no-new-privileges",
         "-e",
         "GITHUB_PERSONAL_ACCESS_TOKEN",
-        "ghcr.io/github/github-mcp-server"
+        "ghcr.io/github/github-mcp-server:v2.4.1"
       ],
       "env": {
         "GITHUB_PERSONAL_ACCESS_TOKEN": "<your-github-token>"
       },
-      "version": "v1.1",
+      "version": "v1.2",
       "publisher": "carthworks",
       "tags": [
         "git",
@@ -272,12 +272,12 @@
       "command": "npx",
       "args": [
         "-y",
-        "linear-mcp-server"
+        "linear-mcp-server@0.1.0"
       ],
       "env": {
         "LINEAR_API_KEY": "<your-linear-api-key>"
       },
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "linear",
@@ -297,12 +297,12 @@
       "license": "MIT",
       "command": "uvx",
       "args": [
-        "mcp-server-sentry"
+        "mcp-server-sentry==2025.1.14"
       ],
       "env": {
         "SENTRY_AUTH_TOKEN": "<your-sentry-auth-token>"
       },
-      "version": "v1.1",
+      "version": "v1.2",
       "publisher": "carthworks",
       "tags": [
         "sentry",

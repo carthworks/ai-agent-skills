@@ -39,18 +39,18 @@ Verified inventory synchronized with repository contents (`28` skills, `12` MCPs
 
 | MCP | Category | Runtime | Command / Target | Required Env Vars | Version |
 |---|---|---|---|---|---|
-| `fetch` | `api` | `python` | `uvx mcp-server-fetch` | None | `v1` |
-| `stripe` | `api` | `node` | `npx -y @stripe/mcp` | `STRIPE_SECRET_KEY` | `v1` |
-| `chrome-devtools` | `browser` | `node` | `npx -y chrome-devtools-mcp` | None | `v1.1` |
-| `playwright` | `browser` | `node` | `npx -y @playwright/mcp@latest` | None | `v1.1` |
-| `postgres` | `data` | `node` | `npx -y @modelcontextprotocol/server-postgres` | `DATABASE_URL` | `v1.1` |
-| `redis` | `data` | `node` | `npx -y @modelcontextprotocol/server-redis` | `REDIS_URL` | `v1.1` |
-| `supabase` | `data` | `node` | `npx -y @supabase/mcp-server-supabase@latest --read-only` | `SUPABASE_ACCESS_TOKEN` | `v1.1` |
-| `cloudflare` | `devops` | `node` | `npx -y @cloudflare/mcp-server-cloudflare` | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | `v1` |
-| `docker` | `devops` | `python` | `uvx mcp-server-docker` | None | `v1.1` |
-| `github` | `planning` | `docker` | `docker run ... ghcr.io/github/github-mcp-server` | `GITHUB_PERSONAL_ACCESS_TOKEN` | `v1.1` |
-| `linear` | `planning` | `node` | `npx -y linear-mcp-server` | `LINEAR_API_KEY` | `v1` |
-| `sentry` | `quality` | `python` | `uvx mcp-server-sentry` | `SENTRY_AUTH_TOKEN` | `v1.1` |
+| `fetch` | `api` | `python` | `uvx mcp-server-fetch==2026.12.18` | None | `v1.1` |
+| `stripe` | `api` | `node` | `npx -y @stripe/mcp@0.3.4` | `STRIPE_SECRET_KEY` | `v1.1` |
+| `chrome-devtools` | `browser` | `node` | `npx -y chrome-devtools-mcp@1.17.0` | None | `v1.2` |
+| `playwright` | `browser` | `node` | `npx -y @playwright/mcp@0.0.88` | None | `v1.2` |
+| `postgres` | `data` | `node` | `npx -y @modelcontextprotocol/server-postgres@0.6.2` | `DATABASE_URL` | `v1.2` |
+| `redis` | `data` | `node` | `npx -y @modelcontextprotocol/server-redis@2025.4.25` | `REDIS_URL` | `v1.2` |
+| `supabase` | `data` | `node` | `npx -y @supabase/mcp-server-supabase@0.22.0 --read-only` | `SUPABASE_ACCESS_TOKEN` | `v1.2` |
+| `cloudflare` | `devops` | `node` | `npx -y @cloudflare/mcp-server-cloudflare@0.2.0` | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | `v1.1` |
+| `docker` | `devops` | `python` | `uvx mcp-server-docker==0.3.0` | None | `v1.2` |
+| `github` | `planning` | `docker` | `docker run ... ghcr.io/github/github-mcp-server:v2.4.1` | `GITHUB_PERSONAL_ACCESS_TOKEN` | `v1.2` |
+| `linear` | `planning` | `node` | `npx -y linear-mcp-server@0.1.0` | `LINEAR_API_KEY` | `v1.1` |
+| `sentry` | `quality` | `python` | `uvx mcp-server-sentry==2025.1.14` | `SENTRY_AUTH_TOKEN` | `v1.2` |
 
 ## 3. Specialist Subagents (3)
 

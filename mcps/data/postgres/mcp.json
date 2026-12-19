@@ -4,12 +4,12 @@
   "description": "Least-privilege read-only PostgreSQL inspection: query schemas, inspect tables, view foreign keys, and run analytical queries without schema hallucination. Always supply a read-only database role.",
   "license": "MIT",
   "command": "npx",
-  "args": ["-y", "@modelcontextprotocol/server-postgres", "<your-readonly-postgres-url>"],
+  "args": ["-y", "@modelcontextprotocol/server-postgres@0.6.2", "<your-readonly-postgres-url>"],
   "env": {
     "DATABASE_URL": "<your-readonly-postgres-url>"
   },
   "metadata": {
-    "version": "v1.1",
+    "version": "v1.2",
     "publisher": "carthworks",
     "tags": ["postgres", "sql", "database", "data", "schema"],
     "runtime": "node",

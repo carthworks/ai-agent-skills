@@ -17,6 +17,9 @@ All notable changes to `ai-agent-skills` (Developer Agent Stack) are documented 
 - `referencesCount` field in `docs/skills.json` and `📚 N ref(s)` badges in `docs/index.html`.
 - `vm.Script` inline script validation and automatic `#stat-*` / `#count-*` synchronization in `scripts/generate-catalogue.js`.
 
+### Security
+- Pinned exact published versions across all 12 MCP configs (`pkg@x.y.z` for `npx`, `pkg==x.y.z` for `uvx`, `:v2.4.1` for Docker `github-mcp-server`) and added strict CI enforcement in `tests/validate-mcps.js` rejecting `@latest` and unpinned references.
+
 ### Changed
 - Optimized and fixed all 22 skills (bumped modified skills to `v1.1`): achieved `22/22` `metadata.tags` and negative triggers, removed Quick Install banners, fixed Python/TS/Next.js/RFC/Docker/Git/AI-security bugs.
 - Modernized MCP servers (`v1.1`): `playwright` → `@playwright/mcp@latest`, `github` → sandboxed Docker `ghcr.io/github/github-mcp-server`, `supabase` → `@supabase/mcp-server-supabase@latest --read-only`, `docker` → `uvx mcp-server-docker`, fixed `chrome-devtools` `officialUrl`, removed hardcoded/CLI secrets from `sentry`, `postgres`, and `redis`.

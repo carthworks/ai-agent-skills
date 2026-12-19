@@ -1398,15 +1398,15 @@
         <p>Test or run any MCP server on demand (always pass secrets via environment variables, never CLI flags):</p>
         <pre><code># Official sandboxed GitHub MCP server (Docker)
 docker run -i --rm --read-only --cap-drop=ALL --security-opt no-new-privileges \
-  -e GITHUB_PERSONAL_ACCESS_TOKEN ghcr.io/github/github-mcp-server
+  -e GITHUB_PERSONAL_ACCESS_TOKEN ghcr.io/github/github-mcp-server:v2.4.1
 
 # Browser &amp; E2E MCP Servers (Node 18+)
-npx -y @playwright/mcp@latest
-npx -y chrome-devtools-mcp
+npx -y @playwright/mcp@0.0.88
+npx -y chrome-devtools-mcp@1.17.0
 
 # Python MCP Servers via uvx
-uvx mcp-server-fetch
-SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
+uvx mcp-server-fetch==2026.12.18
+SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry==2025.1.14</code></pre>
       </div>
 
       <div class="modal-section">
@@ -1419,15 +1419,15 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
   "mcpServers": {
     "playwright": {
       "command": "npx",
-      "args": ["-y", "@playwright/mcp@latest"]
+      "args": ["-y", "@playwright/mcp@0.0.88"]
     },
     "chrome-devtools": {
       "command": "npx",
-      "args": ["-y", "chrome-devtools-mcp"]
+      "args": ["-y", "chrome-devtools-mcp@1.17.0"]
     },
     "sentry": {
       "command": "uvx",
-      "args": ["mcp-server-sentry"],
+      "args": ["mcp-server-sentry==2025.1.14"],
       "env": { "SENTRY_AUTH_TOKEN": "&lt;your-sentry-auth-token&gt;" }
     }
   }
@@ -2003,10 +2003,10 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
           "license": "MIT",
           "command": "uvx",
           "args": [
-              "mcp-server-fetch"
+              "mcp-server-fetch==2026.12.18"
           ],
           "env": {},
-          "version": "v1",
+          "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
               "fetch",
@@ -2027,12 +2027,12 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
           "command": "npx",
           "args": [
               "-y",
-              "@stripe/mcp"
+              "@stripe/mcp@0.3.4"
           ],
           "env": {
               "STRIPE_SECRET_KEY": "<your-stripe-test-key>"
           },
-          "version": "v1",
+          "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
               "stripe",
@@ -2053,10 +2053,10 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
           "command": "npx",
           "args": [
               "-y",
-              "chrome-devtools-mcp"
+              "chrome-devtools-mcp@1.17.0"
           ],
           "env": {},
-          "version": "v1.1",
+          "version": "v1.2",
           "publisher": "carthworks",
           "tags": [
               "browser",
@@ -2077,10 +2077,10 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
           "command": "npx",
           "args": [
               "-y",
-              "@playwright/mcp@latest"
+              "@playwright/mcp@0.0.88"
           ],
           "env": {},
-          "version": "v1.1",
+          "version": "v1.2",
           "publisher": "carthworks",
           "tags": [
               "playwright",
@@ -2101,13 +2101,13 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
           "command": "npx",
           "args": [
               "-y",
-              "@modelcontextprotocol/server-postgres",
+              "@modelcontextprotocol/server-postgres@0.6.2",
               "<your-readonly-postgres-url>"
           ],
           "env": {
               "DATABASE_URL": "<your-readonly-postgres-url>"
           },
-          "version": "v1.1",
+          "version": "v1.2",
           "publisher": "carthworks",
           "tags": [
               "postgres",
@@ -2128,13 +2128,13 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
           "command": "npx",
           "args": [
               "-y",
-              "@modelcontextprotocol/server-redis",
+              "@modelcontextprotocol/server-redis@2025.4.25",
               "<your-redis-url>"
           ],
           "env": {
               "REDIS_URL": "<your-redis-url>"
           },
-          "version": "v1.1",
+          "version": "v1.2",
           "publisher": "carthworks",
           "tags": [
               "redis",
@@ -2155,13 +2155,13 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
           "command": "npx",
           "args": [
               "-y",
-              "@supabase/mcp-server-supabase@latest",
+              "@supabase/mcp-server-supabase@0.22.0",
               "--read-only"
           ],
           "env": {
               "SUPABASE_ACCESS_TOKEN": "<your-supabase-access-token>"
           },
-          "version": "v1.1",
+          "version": "v1.2",
           "publisher": "carthworks",
           "tags": [
               "supabase",
@@ -2182,13 +2182,13 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
           "command": "npx",
           "args": [
               "-y",
-              "@cloudflare/mcp-server-cloudflare"
+              "@cloudflare/mcp-server-cloudflare@0.2.0"
           ],
           "env": {
               "CLOUDFLARE_API_TOKEN": "<your-cloudflare-api-token>",
               "CLOUDFLARE_ACCOUNT_ID": "<your-cloudflare-account-id>"
           },
-          "version": "v1",
+          "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
               "cloudflare",
@@ -2208,10 +2208,10 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
           "license": "MIT",
           "command": "uvx",
           "args": [
-              "mcp-server-docker"
+              "mcp-server-docker==0.3.0"
           ],
           "env": {},
-          "version": "v1.1",
+          "version": "v1.2",
           "publisher": "carthworks",
           "tags": [
               "docker",
@@ -2240,12 +2240,12 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
               "no-new-privileges",
               "-e",
               "GITHUB_PERSONAL_ACCESS_TOKEN",
-              "ghcr.io/github/github-mcp-server"
+              "ghcr.io/github/github-mcp-server:v2.4.1"
           ],
           "env": {
               "GITHUB_PERSONAL_ACCESS_TOKEN": "<your-github-token>"
           },
-          "version": "v1.1",
+          "version": "v1.2",
           "publisher": "carthworks",
           "tags": [
               "git",
@@ -2266,12 +2266,12 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
           "command": "npx",
           "args": [
               "-y",
-              "linear-mcp-server"
+              "linear-mcp-server@0.1.0"
           ],
           "env": {
               "LINEAR_API_KEY": "<your-linear-api-key>"
           },
-          "version": "v1",
+          "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
               "linear",
@@ -2291,12 +2291,12 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
           "license": "MIT",
           "command": "uvx",
           "args": [
-              "mcp-server-sentry"
+              "mcp-server-sentry==2025.1.14"
           ],
           "env": {
               "SENTRY_AUTH_TOKEN": "<your-sentry-auth-token>"
           },
-          "version": "v1.1",
+          "version": "v1.2",
           "publisher": "carthworks",
           "tags": [
               "sentry",
@@ -2786,7 +2786,7 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
           if (tab === 'skills') {
             heroCmd.textContent = 'bash -c "$(curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh)"';
           } else if (tab === 'mcps') {
-            heroCmd.textContent = 'npx -y @playwright/mcp@latest';
+            heroCmd.textContent = 'npx -y @playwright/mcp@0.0.88';
           } else if (tab === 'agents') {
             heroCmd.textContent = 'cp -r agents/security-auditor .agents/agents/';
           } else if (tab === 'rules') {

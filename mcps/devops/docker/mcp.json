@@ -4,10 +4,10 @@
   "description": "Inspect and manage Docker containers, images, volumes, and networks. Tail real-time container logs and troubleshoot docker-compose environments.",
   "license": "MIT",
   "command": "uvx",
-  "args": ["mcp-server-docker"],
+  "args": ["mcp-server-docker==0.3.0"],
   "env": {},
   "metadata": {
-    "version": "v1.1",
+    "version": "v1.2",
     "publisher": "carthworks",
     "tags": ["docker", "containers", "devops", "infra", "compose"],
     "runtime": "python",

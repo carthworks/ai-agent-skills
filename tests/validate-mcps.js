@@ -2,7 +2,7 @@
 /**
  * validate-mcps.js
  * Validates every mcp.json in mcps/ against mcp.schema.json.
- * Enforces folder/name matching, uniqueness, and secret-free CLI args.
+ * Enforces folder/name matching, uniqueness, secret-free CLI args, and exact version pinning.
  */
 
 const fs = require('fs');
@@ -23,6 +23,31 @@ const SECRET_ARG_PATTERNS = [
   { re: /^--(?:auth[-_]?token|api[-_]?key|password|secret|access[-_]?token)(?:=|$)/i, label: 'Secret passed via CLI flag (use env vars instead)' },
   { re: /:\/\/[^:/\s]+:[^@/\s]+@/, label: 'Inline credentials embedded in URL arg (use env var/placeholder instead)' },
 ];
+
+const NPX_PINNED_RE = /^(@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*@\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/;
+const UVX_PINNED_RE = /^[A-Za-z0-9._-]+==\d+(?:\.\d+)+(?:[A-Za-z0-9._-]*)?$/;
+const DOCKER_PINNED_RE = /(@sha256:[0-9a-f]{64}|:v?\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?)$/;
+
+function validateVersionPinning(data, errors) {
+  if (!Array.isArray(data.args) || data.args.length === 0) return;
+  const cmd = String(data.command || '').toLowerCase();
+  if (cmd === 'npx') {
+    const pkgArg = data.args.find((a) => !String(a).startsWith('-'));
+    if (!pkgArg || !NPX_PINNED_RE.test(String(pkgArg))) {
+      errors.push(`Unpinned npx package "${pkgArg || '(missing)'}" — pin an exact semver version (e.g. pkg@1.2.3, never @latest or unpinned)`);
+    }
+  } else if (cmd === 'uvx') {
+    const pkgArg = data.args.find((a) => !String(a).startsWith('-'));
+    if (!pkgArg || !UVX_PINNED_RE.test(String(pkgArg))) {
+      errors.push(`Unpinned uvx package "${pkgArg || '(missing)'}" — pin an exact version (e.g. pkg==1.2.3)`);
+    }
+  } else if (cmd === 'docker' && data.args[0] === 'run') {
+    const imgArg = String(data.args[data.args.length - 1] || '');
+    if (!imgArg || !DOCKER_PINNED_RE.test(imgArg)) {
+      errors.push(`Unpinned docker image "${imgArg || '(missing)'}" — pin an exact version tag (e.g. :v1.2.3) or @sha256:... digest`);
+    }
+  }
+}
 
 function findMcpFiles(dir) {
   const results = [];
@@ -89,6 +114,8 @@ for (const filePath of findMcpFiles(MCP_DIR)) {
       }
     }
   }
+
+  validateVersionPinning(data, errors);
 
   if (errors.length === 0) {
     passCount++;

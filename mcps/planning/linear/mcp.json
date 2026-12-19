@@ -4,14 +4,23 @@
   "description": "Query, create, and update Linear issues, search project roadmaps, track bug cycles, and manage team sprints directly inside development workflows.",
   "license": "MIT",
   "command": "npx",
-  "args": ["-y", "linear-mcp-server"],
+  "args": [
+    "-y",
+    "linear-mcp-server@0.1.0"
+  ],
   "env": {
     "LINEAR_API_KEY": "<your-linear-api-key>"
   },
   "metadata": {
-    "version": "v1",
+    "version": "v1.1",
     "publisher": "carthworks",
-    "tags": ["linear", "issues", "tickets", "planning", "pm"],
+    "tags": [
+      "linear",
+      "issues",
+      "tickets",
+      "planning",
+      "pm"
+    ],
     "runtime": "node",
     "officialUrl": "https://github.com/jerhadf/linear-mcp-server"
   }

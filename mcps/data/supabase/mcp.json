@@ -4,12 +4,12 @@
   "description": "Connect to Supabase projects in least-privilege read-only mode by default: inspect PostgreSQL tables, query schemas, review Edge Functions, and check database migrations.",
   "license": "MIT",
   "command": "npx",
-  "args": ["-y", "@supabase/mcp-server-supabase@latest", "--read-only"],
+  "args": ["-y", "@supabase/mcp-server-supabase@0.22.0", "--read-only"],
   "env": {
     "SUPABASE_ACCESS_TOKEN": "<your-supabase-access-token>"
   },
   "metadata": {
-    "version": "v1.1",
+    "version": "v1.2",
     "publisher": "carthworks",
     "tags": ["supabase", "postgres", "auth", "database", "baas"],
     "runtime": "node",
