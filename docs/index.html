@@ -3352,9 +3352,10 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
 
         function resize() {
           const rect = wrap.getBoundingClientRect();
+          if (rect.width < 1 || rect.height < 1) return;
           width = rect.width;
           height = rect.height;
-          dpr = window.devicePixelRatio || 1;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
           canvas.width = Math.floor(width * dpr);
           canvas.height = Math.floor(height * dpr);
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -3496,14 +3497,18 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
 
         // Pointer Interaction Handlers
         wrap.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
           isDragging = true;
           lastPointerX = e.clientX;
           lastPointerY = e.clientY;
-          wrap.setPointerCapture(e.pointerId);
+          try {
+            wrap.setPointerCapture(e.pointerId);
+          } catch (_) { }
         });
 
         wrap.addEventListener('pointermove', (e) => {
           const rect = wrap.getBoundingClientRect();
+          if (rect.width < 1 || rect.height < 1) return;
           const nx = (e.clientX - rect.left) / rect.width - 0.5;
           const ny = (e.clientY - rect.top) / rect.height - 0.5;
           hoverTiltX = ny * 0.2;
@@ -3526,6 +3531,8 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
         }
         wrap.addEventListener('pointerup', endDrag);
         wrap.addEventListener('pointercancel', endDrag);
+        wrap.addEventListener('lostpointercapture', endDrag);
+        window.addEventListener('blur', endDrag);
 
         wrap.addEventListener('click', (e) => {
           const rect = wrap.getBoundingClientRect();
@@ -3558,7 +3565,8 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
         function project(p, cx, cy, R) {
           const fov = 380;
           const zWorld = p.z * R;
-          const scale = fov / (fov + zWorld + 100);
+          const denom = Math.max(0.4, fov + zWorld + 100);
+          const scale = fov / denom;
           return {
             x2d: cx + p.x * R * scale,
             y2d: cy + p.y * R * scale,
@@ -3567,15 +3575,40 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
           };
         }
 
-        // Animation Loop
+        // Animation Loop (single RAF handle, pauses when tab hidden, honors reduced motion)
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         let lastTime = performance.now();
+        let lastGlowKey = '';
+        let rafId = null;
+
+        function scheduleNext() {
+          if (rafId !== null || prefersReducedMotion || document.hidden) return;
+          rafId = requestAnimationFrame(render);
+        }
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            if (rafId !== null) {
+              cancelAnimationFrame(rafId);
+              rafId = null;
+            }
+          } else {
+            lastTime = performance.now();
+            scheduleNext();
+          }
+        });
 
         function render(now) {
-          requestAnimationFrame(render);
-          const dt = Math.min((now - lastTime) / 1000, 0.1);
+          rafId = null;
+          const dt = Math.min(Math.max((now - lastTime) / 1000, 0), 0.1);
+          const step = Math.min(dt * 60, 2.5);
           lastTime = now;
 
-          if (!width || !height) return;
+          if (!width || !height) {
+            scheduleNext();
+            return;
+          }
+          try {
           ctx.clearRect(0, 0, width, height);
 
           // Color Engine Update
@@ -3615,8 +3648,10 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
             hudColor.style.borderColor = `rgba(${r},${g},${b},0.35)`;
           }
 
-          // Container illumination
-          if (heroCard) {
+          // Container illumination (throttled — only write when RGB changes)
+          const glowKey = `${r},${g},${b}`;
+          if (heroCard && glowKey !== lastGlowKey) {
+            lastGlowKey = glowKey;
             heroCard.style.background = `radial-gradient(circle at 50% 28%, rgba(${r},${g},${b},0.13) 0%, rgba(${r},${g},${b},0.025) 60%, var(--surface) 100%)`;
             heroCard.style.borderColor = `rgba(${r},${g},${b},0.28)`;
             heroCard.style.boxShadow = `0 8px 32px rgba(${r},${g},${b},0.09)`;
@@ -3624,10 +3659,10 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
 
           // Physics & Rotation
           if (!isDragging) {
-            velX += (0.0022 - velX) * 0.05;
-            velY += (0.0065 - velY) * 0.05;
-            rotX += velX;
-            rotY += velY;
+            velX += (0.0022 - velX) * 0.05 * step;
+            velY += (0.0065 - velY) * 0.05 * step;
+            rotX += velX * step;
+            rotY += velY * step;
           }
           const curRotX = rotX + hoverTiltX;
           const curRotY = rotY + hoverTiltY;
@@ -3651,7 +3686,7 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
           // ── 2. Rotating Galaxy & Nebula Particle Field ────────────
           for (let i = 0; i < galaxyParticles.length; i++) {
             const gp = galaxyParticles[i];
-            gp.theta += 0.004;
+            gp.theta += 0.004 * step;
             gp.x = Math.cos(gp.theta) * gp.r;
             gp.z = Math.sin(gp.theta) * gp.r;
 
@@ -3666,13 +3701,13 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
               ? `rgba(${r}, ${g}, ${b}, ${finalAlpha})`
               : `rgba(${sr}, ${sg}, ${sb}, ${finalAlpha})`;
             ctx.beginPath();
-            ctx.arc(proj.x2d, proj.y2d, gp.size * proj.scale, 0, Math.PI * 2);
+            ctx.arc(proj.x2d, proj.y2d, Math.max(0.2, gp.size * proj.scale), 0, Math.PI * 2);
             ctx.fill();
           }
 
           // ── 3. Multi-Layered 3D Orbital Rings & Satellites ────────
           orbitalRings.forEach((ring, ringIdx) => {
-            ring.angle += ring.speed;
+            ring.angle += ring.speed * step;
             const ringRad = R * ring.radiusMult;
 
             // Draw 3D Ring Ellipse Path
@@ -3720,17 +3755,18 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
 
             // Draw Satellite Node & Glow
             const satAlpha = Math.max(0.2, (satProj.depth + 1.2) / 2.2);
-            const satGrad = ctx.createRadialGradient(satProj.x2d, satProj.y2d, 0, satProj.x2d, satProj.y2d, ring.satelliteSize * 3);
+            const satGradR = Math.max(0.5, ring.satelliteSize * 3);
+            const satGrad = ctx.createRadialGradient(satProj.x2d, satProj.y2d, 0, satProj.x2d, satProj.y2d, satGradR);
             satGrad.addColorStop(0, `rgba(255, 255, 255, ${0.9 * satAlpha})`);
             satGrad.addColorStop(0.4, `rgba(${r}, ${g}, ${b}, ${0.8 * satAlpha})`);
             satGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
             ctx.fillStyle = satGrad;
             ctx.beginPath();
-            ctx.arc(satProj.x2d, satProj.y2d, ring.satelliteSize * 3, 0, Math.PI * 2);
+            ctx.arc(satProj.x2d, satProj.y2d, satGradR, 0, Math.PI * 2);
             ctx.fill();
 
             // Satellite Radar Wave Pulse
-            const pingRadius = ((timeSec * 35 + ringIdx * 20) % 30) * satProj.scale;
+            const pingRadius = Math.max(0.2, ((timeSec * 35 + ringIdx * 20) % 30) * satProj.scale);
             const pingAlpha = Math.max(0, (1 - pingRadius / 30) * 0.4 * satAlpha);
             ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${pingAlpha})`;
             ctx.lineWidth = 1;
@@ -3821,7 +3857,7 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
             ctx.stroke();
 
             // Traveling pulse packet
-            arc.pulsePos = (arc.pulsePos + arc.speed) % 1;
+            arc.pulsePos = (arc.pulsePos + arc.speed * step) % 1;
             const t = arc.pulsePos;
             const invT = 1 - t;
             const px = invT * invT * projA.x2d + 2 * invT * t * projMid.x2d + t * t * projB.x2d;
@@ -3841,7 +3877,7 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
             const isFront = proj.depth > -0.15;
             const nodePulse = 1 + 0.3 * Math.sin(timeSec * 3 + node.phase);
             const alpha = isFront ? Math.min(1.0, 0.4 + proj.depth * 0.7) : 0.15;
-            const nodeRadius = (isFront ? 2.2 : 1.4) * proj.scale * nodePulse;
+            const nodeRadius = Math.max(0.4, (isFront ? 2.2 : 1.4) * proj.scale * nodePulse);
 
             // Outer glow on front nodes
             if (isFront && idx % 2 === 0) {
@@ -3873,14 +3909,18 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
 
             ctx.fillStyle = `rgba(${sp.rgb[0]}, ${sp.rgb[1]}, ${sp.rgb[2]}, ${sp.alpha})`;
             ctx.beginPath();
-            ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+            ctx.arc(sp.x, sp.y, Math.max(0.2, sp.size), 0, Math.PI * 2);
             ctx.fill();
           }
+          } catch (_) { }
+
+          scheduleNext();
         }
 
-        requestAnimationFrame(render);
-        if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          requestAnimationFrame(render);
+        if (prefersReducedMotion) {
+          render(performance.now());
+        } else {
+          scheduleNext();
         }
       }
 
@@ -3912,8 +3952,16 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
         let orbitAngle = 0;
         let pulseSpeed = 1.0;
         let extraPulse = 0;
-        let isHidden = false;
+        let isHidden = document.hidden;
         let lastDrawTime = 0;
+        let favRafId = null;
+
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function scheduleFav() {
+          if (favRafId !== null || prefersReducedMotion || isHidden) return;
+          favRafId = requestAnimationFrame(drawFavicon);
+        }
 
         // Trigger pulse on user clicks / interactions
         window.addEventListener('click', () => {
@@ -3927,20 +3975,24 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
 
         document.addEventListener('visibilitychange', () => {
           isHidden = document.hidden;
-          if (!isHidden) {
+          if (isHidden) {
+            if (favRafId !== null) {
+              cancelAnimationFrame(favRafId);
+              favRafId = null;
+            }
+          } else {
             extraPulse = 1.2;
             pulseSpeed = 2.0;
+            scheduleFav();
           }
         });
 
-        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
         function drawFavicon(now) {
-          // Throttle rendering for battery efficiency (~14 fps when visible, ~1.5 fps when hidden)
-          const interval = isHidden ? 600 : 70;
-          if (now - lastDrawTime < interval) {
-            requestAnimationFrame(drawFavicon);
-            if (!prefersReducedMotion) requestAnimationFrame(drawFavicon);
+          favRafId = null;
+          // Throttle rendering for main-thread/battery efficiency (~4 fps visible, paused hidden)
+          if (isHidden) return;
+          if (now - lastDrawTime < 250) {
+            scheduleFav();
             return;
           }
           lastDrawTime = now;
@@ -4051,13 +4103,13 @@ SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
             favicon.href = fCanvas.toDataURL('image/png');
           } catch (e) { }
 
-          if (!prefersReducedMotion) requestAnimationFrame(drawFavicon);
+          scheduleFav();
         }
 
         if (prefersReducedMotion) {
           drawFavicon(performance.now());
         } else {
-          requestAnimationFrame(drawFavicon);
+          scheduleFav();
         }
       }
 
