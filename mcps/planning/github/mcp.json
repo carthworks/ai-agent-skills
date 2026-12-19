@@ -1,18 +1,29 @@
 {
   "name": "github",
   "category": "planning",
-  "description": "Interact with GitHub repositories: search and read code, manage pull requests, create and update issues, inspect commits, and manage branches directly from the agent.",
+  "description": "Interact with GitHub repositories via the official sandboxed Docker MCP server: search and read code, manage pull requests, create and update issues, inspect commits, and manage branches.",
   "license": "MIT",
-  "command": "npx",
-  "args": ["-y", "@modelcontextprotocol/server-github"],
+  "command": "docker",
+  "args": [
+    "run",
+    "-i",
+    "--rm",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "-e",
+    "GITHUB_PERSONAL_ACCESS_TOKEN",
+    "ghcr.io/github/github-mcp-server"
+  ],
   "env": {
     "GITHUB_PERSONAL_ACCESS_TOKEN": "<your-github-token>"
   },
   "metadata": {
-    "version": "v1",
+    "version": "v1.1",
     "publisher": "carthworks",
     "tags": ["git", "github", "prs", "issues", "planning"],
-    "runtime": "node",
-    "officialUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/github"
+    "runtime": "docker",
+    "officialUrl": "https://github.com/github/github-mcp-server"
   }
 }

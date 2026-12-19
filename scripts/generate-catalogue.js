@@ -170,6 +170,8 @@ for (const filePath of ruleFiles) {
       name,
       description: truncate(fm.description || ''),
       category:    fm.category || 'general',
+      priority:    fm.priority || 'medium',
+      scope:       fm.scope    || [],
       path:        rel,
       version:     fm.metadata?.version   || 'v1',
       publisher:   fm.metadata?.publisher || 'carthworks',

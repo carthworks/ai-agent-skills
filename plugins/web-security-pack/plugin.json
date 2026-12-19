@@ -19,7 +19,7 @@
     ]
   },
   "metadata": {
-    "version": "v1",
+    "version": "v1.1",
     "publisher": "carthworks",
     "tags": ["security", "compliance", "privacy", "secrets", "audit"]
   }

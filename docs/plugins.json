@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T18:10:49.961Z",
+  "generated": "2026-12-19T18:32:21.701Z",
   "plugins": [
     {
       "name": "production-launch-pack",
@@ -24,7 +24,7 @@
         ]
       },
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "launch",
@@ -58,7 +58,7 @@
         ]
       },
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "quality",
@@ -89,7 +89,7 @@
         ]
       },
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "security",

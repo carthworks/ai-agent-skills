@@ -22,7 +22,7 @@
     ]
   },
   "metadata": {
-    "version": "v1",
+    "version": "v1.1",
     "publisher": "carthworks",
     "tags": ["quality", "typescript", "testing", "code-review", "architecture"]
   }

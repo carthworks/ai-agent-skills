@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * validate-plugins.js
- * Validates every plugin.json in plugins/ against plugin.schema.json.
- * Exit 0 = all valid. Exit 1 = failures found.
+ * Validates every plugin.json in plugins/ against plugin.schema.json,
+ * checks folder/name match, uniqueness, and verifies all referenced components exist.
  */
 
 const fs = require('fs');
@@ -14,10 +14,10 @@ const ROOT = path.resolve(__dirname, '..');
 const SCHEMA_PATH = path.join(ROOT, 'plugin.schema.json');
 const PLUGINS_DIR = path.join(ROOT, 'plugins');
 
-const green  = (s) => `\x1b[32m${s}\x1b[0m`;
-const red    = (s) => `\x1b[31m${s}\x1b[0m`;
-const bold   = (s) => `\x1b[1m${s}\x1b[0m`;
-const dim    = (s) => `\x1b[2m${s}\x1b[0m`;
+const green = (s) => `\x1b[32m${s}\x1b[0m`;
+const red   = (s) => `\x1b[31m${s}\x1b[0m`;
+const bold  = (s) => `\x1b[1m${s}\x1b[0m`;
+const dim   = (s) => `\x1b[2m${s}\x1b[0m`;
 
 if (!fs.existsSync(PLUGINS_DIR)) {
   console.log(bold('\n🔍 No plugins directory found.\n'));
@@ -30,37 +30,74 @@ addFormats(ajv);
 const validate = ajv.compile(schema);
 
 let totalFiles = 0;
-let passCount  = 0;
-let failCount  = 0;
+let passCount = 0;
+let failCount = 0;
+const seenNames = new Map();
 
-console.log(bold('\n🔍 Validating plugin.json files against plugin.schema.json\n'));
+function checkComponentList(list, expectedFile, label, errors) {
+  if (!Array.isArray(list)) return;
+  for (const ref of list) {
+    const full = path.join(ROOT, ref);
+    if (!fs.existsSync(full)) {
+      errors.push(`Missing ${label} reference: "${ref}"`);
+      continue;
+    }
+    if (expectedFile && !fs.existsSync(path.join(full, expectedFile))) {
+      errors.push(`Invalid ${label} reference "${ref}" (missing ${expectedFile})`);
+    }
+  }
+}
+
+console.log(bold('\n🔍 Validating plugin.json files & component references\n'));
 
 const pluginDirs = fs.readdirSync(PLUGINS_DIR, { withFileTypes: true })
-  .filter(d => d.isDirectory())
-  .map(d => path.join(PLUGINS_DIR, d.name));
+  .filter((d) => d.isDirectory())
+  .map((d) => path.join(PLUGINS_DIR, d.name))
+  .sort();
 
 for (const dir of pluginDirs) {
+  const folderName = path.basename(dir);
   const jsonPath = path.join(dir, 'plugin.json');
-  if (fs.existsSync(jsonPath)) {
-    totalFiles++;
-    const rel = path.relative(ROOT, jsonPath);
-    try {
-      const data = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
-      const valid = validate(data);
-      if (valid) {
-        passCount++;
-        console.log(`  ${green('✓')} ${rel}`);
-      } else {
-        failCount++;
-        console.log(`  ${red('✗')} ${rel}`);
-        for (const err of validate.errors) {
-          console.log(`    ${dim((err.instancePath || '(root)') + ': ' + err.message)}`);
-        }
+  if (!fs.existsSync(jsonPath)) continue;
+
+  totalFiles++;
+  const rel = path.relative(ROOT, jsonPath);
+  const errors = [];
+
+  try {
+    const data = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+    if (!validate(data)) {
+      for (const e of validate.errors) {
+        errors.push(`${e.instancePath || '(root)'}: ${e.message}`);
       }
-    } catch (e) {
-      failCount++;
-      console.log(`  ${red('✗')} ${rel} — JSON parse error: ${e.message}`);
     }
+    if (data.name && data.name !== folderName) {
+      errors.push(`name "${data.name}" does not match folder "${folderName}"`);
+    }
+    if (data.name) {
+      if (seenNames.has(data.name)) {
+        errors.push(`Duplicate plugin name "${data.name}" (already in ${seenNames.get(data.name)})`);
+      } else {
+        seenNames.set(data.name, rel);
+      }
+    }
+    if (data.components) {
+      checkComponentList(data.components.skills, 'SKILL.md', 'skill', errors);
+      checkComponentList(data.components.mcps, 'mcp.json', 'mcp', errors);
+      checkComponentList(data.components.agents, 'agent.json', 'agent', errors);
+      checkComponentList(data.components.rules, null, 'rule', errors);
+    }
+  } catch (e) {
+    errors.push(`JSON parse error: ${e.message}`);
+  }
+
+  if (errors.length === 0) {
+    passCount++;
+    console.log(`  ${green('✓')} ${rel}`);
+  } else {
+    failCount++;
+    console.log(`  ${red('✗')} ${rel}`);
+    for (const err of errors) console.log(`    ${dim(err)}`);
   }
 }
 
@@ -70,7 +107,6 @@ console.log(`  ${green(`✓ ${passCount} passed`)}`);
 if (failCount > 0) {
   console.log(`  ${red(`✗ ${failCount} failed`)}`);
   process.exit(1);
-} else {
-  console.log('\n' + green(bold('✅ All plugins validated successfully!\n')));
-  process.exit(0);
 }
+console.log('\n' + green(bold('✅ All plugins & dependencies validated successfully!\n')));
+process.exit(0);

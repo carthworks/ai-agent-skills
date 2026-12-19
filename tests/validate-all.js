@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
  * validate-all.js
- * Runs all validation test suites across skills, mcps, agents, and plugins.
+ * Runs all validation test suites across skills, MCPs, agents, rules, plugins, and ecosystem checks.
  */
 
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -13,15 +13,17 @@ const suites = [
   { name: 'Skills', script: 'tests/validate-skills.js' },
   { name: 'MCPs', script: 'tests/validate-mcps.js' },
   { name: 'Agents', script: 'tests/validate-agents.js' },
-  { name: 'Plugins', script: 'tests/validate-plugins.js' }
+  { name: 'Rules', script: 'tests/validate-rules.js' },
+  { name: 'Plugins', script: 'tests/validate-plugins.js' },
+  { name: 'Ecosystem', script: 'tests/validate-ecosystem.js' },
 ];
 
 let hasFailures = false;
 
 for (const suite of suites) {
   try {
-    execSync(`node ${path.join(ROOT, suite.script)}`, { stdio: 'inherit' });
-  } catch (err) {
+    execFileSync(process.execPath, [path.join(ROOT, suite.script)], { stdio: 'inherit' });
+  } catch {
     hasFailures = true;
   }
 }

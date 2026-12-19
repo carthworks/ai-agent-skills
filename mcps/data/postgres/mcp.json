@@ -1,15 +1,15 @@
 {
   "name": "postgres",
   "category": "data",
-  "description": "Read-only and migration database inspection for PostgreSQL: query schemas, inspect tables, view foreign keys, and run analytical queries without schema hallucination.",
+  "description": "Least-privilege read-only PostgreSQL inspection: query schemas, inspect tables, view foreign keys, and run analytical queries without schema hallucination. Always supply a read-only database role.",
   "license": "MIT",
   "command": "npx",
-  "args": ["-y", "@modelcontextprotocol/server-postgres", "postgresql://user:password@localhost:5432/dbname"],
+  "args": ["-y", "@modelcontextprotocol/server-postgres", "<your-readonly-postgres-url>"],
   "env": {
-    "DATABASE_URL": "postgresql://user:password@localhost:5432/dbname"
+    "DATABASE_URL": "<your-readonly-postgres-url>"
   },
   "metadata": {
-    "version": "v1",
+    "version": "v1.1",
     "publisher": "carthworks",
     "tags": ["postgres", "sql", "database", "data", "schema"],
     "runtime": "node",

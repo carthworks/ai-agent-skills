@@ -21,7 +21,7 @@
     ]
   },
   "metadata": {
-    "version": "v1",
+    "version": "v1.1",
     "publisher": "carthworks",
     "tags": ["launch", "production", "performance", "deployment", "readiness"]
   }

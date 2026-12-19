@@ -2,8 +2,13 @@
 name: anti-bloat-and-modularity
 category: architecture
 description: Prevents monolith file bloat and spaghetti architecture during vibe coding by enforcing file size limits, component splitting, and custom hook extraction.
+priority: medium
+scope:
+  - frontend
+  - react
+  - vibe-coding
 metadata:
-  version: v1
+  version: v1.1
   publisher: carthworks
   tags:
     - anti-bloat
@@ -15,19 +20,14 @@ metadata:
 
 # Anti-Bloat & Modularity Guardrails
 
+> **Precedence**: `medium` — yields to `critical` security and `high` correctness/architecture rules. Do not split tightly coupled code into trivial one-line files solely to satisfy line counts.
+
 ## The Vibe Coding Anti-Pattern
-During rapid AI generation ("vibe coding"), AI agents naturally take the path of least resistance: dumping data fetching, multiple modal dialogs, form handling, and inline styles into a single 1,500-line "god component".
-
-This causes:
-- Cascading re-render performance drops.
-- Fragile state where touching one feature breaks three others.
-- Agent context window degradation on subsequent edits.
-
----
+During rapid AI generation, agents often dump data fetching, modals, forms, and inline styles into a single oversized "god component," causing cascading re-renders, fragile state, and poor context efficiency.
 
 ## Core Guardrail Rules
 
-```
+```text
 ┌────────────────────────────────────────────────────────────────────────┐
 │                        MODULAR COMPONENT ARCHITECTURE                  │
 ├────────────────────────────┬───────────────────────────────────────────┤
@@ -41,32 +41,7 @@ This causes:
 └────────────────────────────┴───────────────────────────────────────────┘
 ```
 
-### 1. The 250-Line Threshold
-- Any UI component file that exceeds **250 lines of code** MUST be split before adding new features.
-- Never add a new sub-feature into an already bloated file. First extract existing sections, then proceed.
-
-### 2. Mandatory Custom Hook Extraction
-- If a component requires more than 3 `useState` hooks or multiple `useEffect` listeners, extract them into a dedicated hook (e.g., `useDashboardState.ts` or `useCartActions.ts`).
-- The component body should read declaratively:
-  ```tsx
-  // GOOD: Declarative, decoupled
-  export function ProjectList() {
-    const { projects, isLoading, createProject, deleteProject } = useProjects();
-    if (isLoading) return <ProjectListSkeleton />;
-    return <ProjectGrid items={projects} onAdd={createProject} onDelete={deleteProject} />;
-  }
-  ```
-
-### 3. Sub-Component Colocation
-- Modals, complex form rows, and list items must live in separate files:
-  ```
-  components/project-card/
-  ├── ProjectCard.tsx         # Main entry point (<100 lines)
-  ├── ProjectCardHeader.tsx   # Header & badge view
-  ├── ProjectCardActions.tsx  # Dropdown menu & buttons
-  └── useProjectCardMenu.ts   # Action handlers & confirmation logic
-  ```
-
-### 4. Zero Inline Mock Dumps
-- Never embed multi-kilobyte mock JSON objects directly within component files.
-- Place mock fixtures into `fixtures/` or `mocks/` (e.g., `mocks/mockProjects.ts`).
+1. **The 250-Line Threshold**: Split UI component files exceeding **250 lines** before adding major new features (first extract logical subviews, then extend).
+2. **Custom Hook Extraction**: When a component accumulates >3 `useState` hooks or multiple coordinated `useEffect` listeners, extract them into a focused hook (e.g., `useProjects`).
+3. **Sub-Component Colocation**: Place complex modals, rows, and action menus next to their parent component (e.g., `components/project-card/`).
+4. **Zero Inline Mock Dumps**: Move multi-kilobyte mock fixtures to `fixtures/` or `mocks/`, never inside UI components.

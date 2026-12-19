@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T18:10:49.956Z",
+  "generated": "2026-12-19T18:32:21.698Z",
   "agents": [
     {
       "name": "qa-engineer",
@@ -15,7 +15,7 @@
         "run_command"
       ],
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "qa",
@@ -38,7 +38,7 @@
         "list_dir"
       ],
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "review",
@@ -62,7 +62,7 @@
         "run_command"
       ],
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "security",

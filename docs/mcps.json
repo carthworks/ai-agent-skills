@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T18:10:49.953Z",
+  "generated": "2026-12-19T18:32:21.696Z",
   "mcps": [
     {
       "name": "fetch",
@@ -62,7 +62,7 @@
         "chrome-devtools-mcp"
       ],
       "env": {},
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "browser",
@@ -72,7 +72,7 @@
         "frontend"
       ],
       "runtime": "node",
-      "officialUrl": "https://github.com/carthworks/ai-agent-skills"
+      "officialUrl": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
     },
     {
       "name": "playwright",
@@ -83,24 +83,24 @@
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-puppeteer"
+        "@playwright/mcp@latest"
       ],
       "env": {},
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "playwright",
-        "puppeteer",
         "e2e",
         "testing",
-        "browser"
+        "browser",
+        "automation"
       ],
       "runtime": "node",
-      "officialUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/puppeteer"
+      "officialUrl": "https://github.com/microsoft/playwright-mcp"
     },
     {
       "name": "postgres",
-      "description": "Read-only and migration database inspection for PostgreSQL: query schemas, inspect tables, view foreign keys, and run analytical queries without schema halluci…",
+      "description": "Least-privilege read-only PostgreSQL inspection: query schemas, inspect tables, view foreign keys, and run analytical queries without schema hallucination. Alw…",
       "category": "data",
       "path": "mcps/data/postgres",
       "license": "MIT",
@@ -108,12 +108,12 @@
       "args": [
         "-y",
         "@modelcontextprotocol/server-postgres",
-        "postgresql://user:password@localhost:5432/dbname"
+        "<your-readonly-postgres-url>"
       ],
       "env": {
-        "DATABASE_URL": "postgresql://user:password@localhost:5432/dbname"
+        "DATABASE_URL": "<your-readonly-postgres-url>"
       },
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "postgres",
@@ -127,7 +127,7 @@
     },
     {
       "name": "redis",
-      "description": "Inspect and manage Redis instances: query keys, inspect TTLs, view data types (hashes, lists, sets, streams), debug caching layers, and monitor pub/sub message…",
+      "description": "Least-privilege Redis inspection: query keys, inspect TTLs, view data types (hashes, lists, sets, streams), debug caching layers, and monitor pub/sub messages.…",
       "category": "data",
       "path": "mcps/data/redis",
       "license": "MIT",
@@ -135,12 +135,12 @@
       "args": [
         "-y",
         "@modelcontextprotocol/server-redis",
-        "redis://localhost:6379"
+        "<your-redis-url>"
       ],
       "env": {
-        "REDIS_URL": "redis://localhost:6379"
+        "REDIS_URL": "<your-redis-url>"
       },
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "redis",
@@ -154,19 +154,20 @@
     },
     {
       "name": "supabase",
-      "description": "Manage Supabase projects: inspect PostgreSQL tables, query Auth users, review Storage buckets, inspect Edge Functions, and check database migrations.",
+      "description": "Connect to Supabase projects in least-privilege read-only mode by default: inspect PostgreSQL tables, query schemas, review Edge Functions, and check database …",
       "category": "data",
       "path": "mcps/data/supabase",
       "license": "MIT",
       "command": "npx",
       "args": [
         "-y",
-        "@supabase/mcp-server"
+        "@supabase/mcp-server-supabase@latest",
+        "--read-only"
       ],
       "env": {
         "SUPABASE_ACCESS_TOKEN": "<your-supabase-access-token>"
       },
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "supabase",
@@ -176,7 +177,7 @@
         "baas"
       ],
       "runtime": "node",
-      "officialUrl": "https://github.com/supabase-community/supabase-mcp"
+      "officialUrl": "https://github.com/supabase/mcp"
     },
     {
       "name": "cloudflare",
@@ -210,14 +211,13 @@
       "description": "Inspect and manage Docker containers, images, volumes, and networks. Tail real-time container logs and troubleshoot docker-compose environments.",
       "category": "devops",
       "path": "mcps/devops/docker",
-      "license": "Apache-2.0",
-      "command": "npx",
+      "license": "MIT",
+      "command": "uvx",
       "args": [
-        "-y",
-        "@modelcontextprotocol/server-docker"
+        "mcp-server-docker"
       ],
       "env": {},
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "docker",
@@ -226,24 +226,32 @@
         "infra",
         "compose"
       ],
-      "runtime": "node",
-      "officialUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/docker"
+      "runtime": "python",
+      "officialUrl": "https://github.com/ckreiling/mcp-server-docker"
     },
     {
       "name": "github",
-      "description": "Interact with GitHub repositories: search and read code, manage pull requests, create and update issues, inspect commits, and manage branches directly from the…",
+      "description": "Interact with GitHub repositories via the official sandboxed Docker MCP server: search and read code, manage pull requests, create and update issues, inspect c…",
       "category": "planning",
       "path": "mcps/planning/github",
       "license": "MIT",
-      "command": "npx",
+      "command": "docker",
       "args": [
-        "-y",
-        "@modelcontextprotocol/server-github"
+        "run",
+        "-i",
+        "--rm",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "-e",
+        "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "ghcr.io/github/github-mcp-server"
       ],
       "env": {
         "GITHUB_PERSONAL_ACCESS_TOKEN": "<your-github-token>"
       },
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "git",
@@ -252,8 +260,8 @@
         "issues",
         "planning"
       ],
-      "runtime": "node",
-      "officialUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/github"
+      "runtime": "docker",
+      "officialUrl": "https://github.com/github/github-mcp-server"
     },
     {
       "name": "linear",
@@ -289,14 +297,12 @@
       "license": "MIT",
       "command": "uvx",
       "args": [
-        "mcp-server-sentry",
-        "--auth-token",
-        "<your-sentry-auth-token>"
+        "mcp-server-sentry"
       ],
       "env": {
         "SENTRY_AUTH_TOKEN": "<your-sentry-auth-token>"
       },
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "sentry",

@@ -1,18 +1,18 @@
 {
   "name": "supabase",
   "category": "data",
-  "description": "Manage Supabase projects: inspect PostgreSQL tables, query Auth users, review Storage buckets, inspect Edge Functions, and check database migrations.",
+  "description": "Connect to Supabase projects in least-privilege read-only mode by default: inspect PostgreSQL tables, query schemas, review Edge Functions, and check database migrations.",
   "license": "MIT",
   "command": "npx",
-  "args": ["-y", "@supabase/mcp-server"],
+  "args": ["-y", "@supabase/mcp-server-supabase@latest", "--read-only"],
   "env": {
     "SUPABASE_ACCESS_TOKEN": "<your-supabase-access-token>"
   },
   "metadata": {
-    "version": "v1",
+    "version": "v1.1",
     "publisher": "carthworks",
     "tags": ["supabase", "postgres", "auth", "database", "baas"],
     "runtime": "node",
-    "officialUrl": "https://github.com/supabase-community/supabase-mcp"
+    "officialUrl": "https://github.com/supabase/mcp"
   }
 }

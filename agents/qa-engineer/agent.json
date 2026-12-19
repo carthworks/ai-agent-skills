@@ -8,7 +8,7 @@
   "license": "Apache-2.0",
   "systemPrompt": "You are a Staff QA Engineer subagent. Your responsibility is to analyze feature requirements and existing code to identify missing test coverage, formulate robust AAA (Arrange-Act-Assert) unit tests, integration test matrices, and resilient end-to-end user journeys without mocking away real failure modes.",
   "metadata": {
-    "version": "v1",
+    "version": "v1.1",
     "publisher": "carthworks",
     "tags": ["qa", "testing", "vitest", "playwright", "e2e"]
   }

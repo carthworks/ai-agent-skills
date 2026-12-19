@@ -72,18 +72,18 @@
 
 | Server | Category | Command / Runtime | Description |
 |---|---|---|---|
-| [github](mcps/planning/github/mcp.json) | `planning` | `npx @modelcontextprotocol/server-github` | Search code, manage pull requests, create/update issues and inspect commits. |
+| [github](mcps/planning/github/mcp.json) | `planning` | `docker run ... ghcr.io/github/github-mcp-server` | Search code, manage pull requests, create/update issues and inspect commits (sandboxed Docker). |
 | [linear](mcps/planning/linear/mcp.json) | `planning` | `npx linear-mcp-server` | Query, create, and update Linear issues, search project roadmaps and sprints. |
 | [chrome-devtools](mcps/browser/chrome-devtools/mcp.json) | `browser` | `npx chrome-devtools-mcp` | Inspect live DOM, capture network logs, take screenshots, troubleshoot UI console errors. |
-| [playwright](mcps/browser/playwright/mcp.json) | `browser` | `npx @modelcontextprotocol/server-puppeteer` | Headless browser automation, end-to-end clicks, form fills, multi-page flows. |
-| [postgres](mcps/data/postgres/mcp.json) | `data` | `npx @modelcontextprotocol/server-postgres` | Inspect database schemas, table definitions, foreign keys, and run queries without hallucinations. |
-| [supabase](mcps/data/supabase/mcp.json) | `data` | `npx @supabase/mcp-server` | Manage Supabase Postgres tables, Auth users, Storage buckets, and Edge Functions. |
-| [redis](mcps/data/redis/mcp.json) | `data` | `npx @modelcontextprotocol/server-redis` | Query cache keys, inspect TTLs, view data types (hashes/sets/streams), debug caching. |
+| [playwright](mcps/browser/playwright/mcp.json) | `browser` | `npx @playwright/mcp@latest` | Official Microsoft Playwright headless browser automation, E2E clicks, form fills, multi-page flows. |
+| [postgres](mcps/data/postgres/mcp.json) | `data` | `npx @modelcontextprotocol/server-postgres` | Least-privilege read-only PostgreSQL schema & query inspection (no hardcoded credentials). |
+| [supabase](mcps/data/supabase/mcp.json) | `data` | `npx @supabase/mcp-server-supabase@latest --read-only` | Official Supabase MCP server in read-only mode by default (tables, schemas, Edge Functions, migrations). |
+| [redis](mcps/data/redis/mcp.json) | `data` | `npx @modelcontextprotocol/server-redis` | Inspect Redis cache keys, TTLs, data types (hashes/sets/streams), and pub/sub (use read-only ACL). |
 | [fetch](mcps/api/fetch/mcp.json) | `api` | `uvx mcp-server-fetch` | Fetch web content, test REST and GraphQL endpoints, download API schemas. |
 | [stripe](mcps/api/stripe/mcp.json) | `api` | `npx @stripe/mcp` | Inspect Stripe test-mode charges, customers, subscriptions, and verify webhooks. |
-| [docker](mcps/devops/docker/mcp.json) | `devops` | `npx @modelcontextprotocol/server-docker` | Inspect containers, images, volumes, and tail live logs in docker-compose. |
+| [docker](mcps/devops/docker/mcp.json) | `devops` | `uvx mcp-server-docker` | Inspect containers, images, volumes, and tail live logs in docker-compose. |
 | [cloudflare](mcps/devops/cloudflare/mcp.json) | `devops` | `npx @cloudflare/mcp-server-cloudflare` | Inspect DNS records, Workers, KV namespaces, D1 databases, and R2 storage buckets. |
-| [sentry](mcps/quality/sentry/mcp.json) | `quality` | `uvx mcp-server-sentry` | Retrieve live stack traces, crash reports, error breadcrumbs, and issue telemetry. |
+| [sentry](mcps/quality/sentry/mcp.json) | `quality` | `uvx mcp-server-sentry` | Retrieve live stack traces, crash reports, and issue telemetry (`SENTRY_AUTH_TOKEN` via env). |
 
 ---
 
@@ -152,8 +152,13 @@ cp -r plugins/web-security-pack .agents/plugins/
 
 **Direct Single-Item Installs (Runs anywhere, creates `.agents/*` if missing):**
 ```bash
-# Install a Plugin bundle directly into .agents/plugins/
-curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh | bash -s -- plugins/web-security-pack
+# Install a Plugin bundle + all bundled skills, agents, rules, and print MCP config:
+curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh | bash -s -- --with-deps plugins/web-security-pack
+
+# List all components / preview / uninstall / custom directory:
+curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh | bash -s -- --list
+curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh | bash -s -- --dry-run --target-dir .cursor skills/web/nextjs-performance
+bash scripts/install.sh --uninstall skills/web/nextjs-performance
 
 # Install a Skill directly into .agents/skills/
 curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh | bash -s -- skills/web/web-trust-and-compliance
@@ -178,6 +183,16 @@ your-project/
     ├── plugins/      ← Drop composite plugin bundles here
     └── mcp_config.json ← Configure MCP servers here
 ```
+
+---
+
+## 📚 Documentation, Governance & Audit Reports
+
+- **Architecture & Design**: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/DEPENDENCY_MAP.md](docs/DEPENDENCY_MAP.md) · [docs/COMPONENT_CATALOGUE.md](docs/COMPONENT_CATALOGUE.md)
+- **Setup & Compatibility**: [docs/INSTALLATION_GUIDE.md](docs/INSTALLATION_GUIDE.md) · [docs/COMPATIBILITY_MATRIX.md](docs/COMPATIBILITY_MATRIX.md)
+- **Standards & Security**: [docs/SECURITY_GUIDELINES.md](docs/SECURITY_GUIDELINES.md) · [docs/TESTING_STRATEGY.md](docs/TESTING_STRATEGY.md) · [docs/DEVELOPMENT_STANDARDS.md](docs/DEVELOPMENT_STANDARDS.md) · [docs/RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md) · [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md)
+- **Audit Reports**: [reports/STACK_AUDIT_REPORT.md](reports/STACK_AUDIT_REPORT.md) · [reports/QUALITY_SCORECARD.md](reports/QUALITY_SCORECARD.md) · [reports/SECURITY_AUDIT.md](reports/SECURITY_AUDIT.md) · [reports/PERFORMANCE_REPORT.md](reports/PERFORMANCE_REPORT.md) · [reports/VALIDATION_REPORT.md](reports/VALIDATION_REPORT.md)
+- **History**: [CHANGELOG.md](CHANGELOG.md)
 
 ---
 
