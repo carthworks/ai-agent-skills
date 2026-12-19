@@ -12,6 +12,7 @@
 
 const fs   = require('fs');
 const path = require('path');
+const vm   = require('vm');
 const matter = require('gray-matter');
 
 const ROOT            = path.resolve(__dirname, '..');
@@ -218,8 +219,8 @@ if (fs.existsSync(INDEX_HTML_PATH)) {
 
   function syncSection(startMarker, endMarker, varName, data) {
     const sIdx1 = html.indexOf(startMarker);
-    const sIdx2 = html.indexOf(endMarker);
-    if (sIdx1 !== -1 && sIdx2 !== -1) {
+    const sIdx2 = html.lastIndexOf(endMarker);
+    if (sIdx1 !== -1 && sIdx2 > sIdx1) {
       const jsonFormatted = JSON.stringify(data, null, 4).split('\n').map((l, i) => i === 0 ? l : '  ' + l).join('\n');
       html = html.slice(0, sIdx1) + `${startMarker}\n  const ${varName} = ${jsonFormatted};\n  ${endMarker}` + html.slice(sIdx2 + endMarker.length);
     }
@@ -246,6 +247,20 @@ if (fs.existsSync(INDEX_HTML_PATH)) {
   syncCount('count-plugins', plugins.length);
 
   fs.writeFileSync(INDEX_HTML_PATH, html, 'utf8');
+
+  // Verify every inline <script> block in docs/index.html parses as valid JavaScript
+  const scriptRe = /<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi;
+  let scriptMatch;
+  let scriptIndex = 0;
+  while ((scriptMatch = scriptRe.exec(html)) !== null) {
+    scriptIndex++;
+    try {
+      new vm.Script(scriptMatch[1], { filename: `docs/index.html#script${scriptIndex}` });
+    } catch (e) {
+      console.error(`Error: invalid JavaScript in docs/index.html inline script #${scriptIndex}: ${e.message}`);
+      process.exit(1);
+    }
+  }
 }
 
 console.log(`✅ Generated docs/skills.json (${skills.length} skills), docs/mcps.json (${mcps.length} MCPs), docs/agents.json (${agents.length} agents), docs/rules.json (${rules.length} rules), docs/plugins.json (${plugins.length} plugins).`);

@@ -1064,7 +1064,6 @@
       </a>
 
       <div class="header-stats-strip">
-        <span class="stat-pill">🧠 Skills: <strong id="stat-skills">21</strong></span>
         <span class="stat-pill">🧠 Skills: <strong id="stat-skills">22</strong></span>
         <span class="stat-pill">🔌 MCPs: <strong id="stat-mcps">12</strong></span>
         <span class="stat-pill">🤖 Agents: <strong id="stat-agents">3</strong></span>
@@ -1128,7 +1127,6 @@
       <!-- Tab Navigation (Vertical Menu) -->
       <nav class="tab-nav">
         <button class="tab-btn active" id="tab-skills" onclick="switchTab('skills')">
-          <span>🧠 Skills</span> <span class="tab-count" id="count-skills">21</span>
           <span>🧠 Skills</span> <span class="tab-count" id="count-skills">22</span>
         </button>
         <button class="tab-btn" id="tab-mcps" onclick="switchTab('mcps')">
@@ -3334,7 +3332,6 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           <button class="card-copy" id="cp-${id}" onclick="copyInstall('${escAttr(installCmd)}','${id}')" title="Copy one-line install command">📋</button>
         </div>
         <div class="card-meta">
-          <span>v${escHtml(skill.version)}</span>
           <span>${escHtml(formatVersion(skill.version))}</span>
           <span>·</span>
           <span>${escHtml(skill.license)}</span>
@@ -3379,7 +3376,6 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           <button class="card-copy" id="cp-${id}" onclick="copyMcpConfig('${escAttr(configSnippet)}','${id}')" title="Copy MCP Configuration">📋 Config</button>
         </div>
         <div class="card-meta">
-          <span>v${escHtml(mcp.version)}</span>
           <span>${escHtml(formatVersion(mcp.version))}</span>
           <span>·</span>
           <span>${escHtml(mcp.license)}</span>
@@ -3414,7 +3410,6 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           <button class="card-copy" id="cp-${id}" onclick="copyInstall('${escAttr(installCmd)}','${id}')" title="Copy one-line install command">📋</button>
         </div>
         <div class="card-meta">
-          <span>v${escHtml(agent.version)}</span>
           <span>${escHtml(formatVersion(agent.version))}</span>
           <span>·</span>
           <span>${escHtml(agent.license)}</span>
@@ -3447,7 +3442,6 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           <button class="card-copy" id="cp-${id}" onclick="copyInstall('${escAttr(installCmd)}','${id}')" title="Copy one-line install command">📋</button>
         </div>
         <div class="card-meta">
-          <span>v${escHtml(rule.version)}</span>
           <span>${escHtml(formatVersion(rule.version))}</span>
           <span>·</span>
           <a href="${escAttr(ghUrl)}" target="_blank" rel="noopener">View Rule Preset ↗</a>
@@ -3480,7 +3474,6 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           <button class="card-copy" id="cp-${id}" onclick="copyInstall('${escAttr(installCmd)}','${id}')" title="Copy one-line install command">📋</button>
         </div>
         <div class="card-meta">
-          <span>v${escHtml(plugin.version)}</span>
           <span>${escHtml(formatVersion(plugin.version))}</span>
           <span>·</span>
           <span>${escHtml(plugin.license)}</span>
@@ -3651,11 +3644,6 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
         help: () => {
           console.table({
             'AgentStack.developer': 'Author and contact details',
-            'AgentStack.skills()': 'List all 10 domain skills',
-            'AgentStack.mcps()': 'List all 12 MCP server configs',
-            'AgentStack.agents()': 'List all 3 autonomous subagents',
-            'AgentStack.rules()': 'List all 4 behavioral guardrails',
-            'AgentStack.plugins()': 'List all 3 composite plugin stacks'
             'AgentStack.skills()': `List all ${allSkills.length} domain skills`,
             'AgentStack.mcps()': `List all ${allMcps.length} MCP server configs`,
             'AgentStack.agents()': `List all ${allAgents.length} autonomous subagents`,
