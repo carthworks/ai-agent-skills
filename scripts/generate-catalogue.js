@@ -61,17 +61,23 @@ for (const filePath of skillFiles) {
     const raw = fs.readFileSync(filePath, 'utf8');
     const { data: fm } = matter(raw);
     const category = extractCategory(SKILL_DIR, filePath);
-    const rel = path.relative(ROOT, path.dirname(filePath)).replace(/\\/g, '/');
+    const skillDir = path.dirname(filePath);
+    const rel = path.relative(ROOT, skillDir).replace(/\\/g, '/');
+    const refsDir = path.join(skillDir, 'references');
+    const referencesCount = fs.existsSync(refsDir)
+      ? fs.readdirSync(refsDir).filter((f) => f.endsWith('.md')).length
+      : 0;
 
     skills.push({
-      name:        fm.name        || path.basename(path.dirname(filePath)),
-      description: truncate(fm.description),
+      name:            fm.name        || path.basename(skillDir),
+      description:     truncate(fm.description),
       category,
-      path:        rel,
-      license:     fm.license     || 'Apache-2.0',
-      version:     fm.metadata?.version   || 'v1',
-      publisher:   fm.metadata?.publisher || 'carthworks',
-      tags:        fm.metadata?.tags      || [],
+      path:            rel,
+      license:         fm.license     || 'Apache-2.0',
+      version:         fm.metadata?.version   || 'v1',
+      publisher:       fm.metadata?.publisher || 'carthworks',
+      tags:            fm.metadata?.tags      || [],
+      referencesCount,
     });
   } catch (e) {
     console.error(`Warning: could not parse skill ${filePath}: ${e.message}`);
@@ -224,6 +230,20 @@ if (fs.existsSync(INDEX_HTML_PATH)) {
   syncSection('// __INITIAL_AGENTS_START__', '// __INITIAL_AGENTS_END__', 'INITIAL_AGENTS', agents);
   syncSection('// __INITIAL_RULES_START__', '// __INITIAL_RULES_END__', 'INITIAL_RULES', rules);
   syncSection('// __INITIAL_PLUGINS_START__', '// __INITIAL_PLUGINS_END__', 'INITIAL_PLUGINS', plugins);
+
+  function syncCount(id, value) {
+    html = html.replace(new RegExp(`(id="${id}">)\\d+(<)`), `$1${value}$2`);
+  }
+  syncCount('stat-skills', skills.length);
+  syncCount('count-skills', skills.length);
+  syncCount('stat-mcps', mcps.length);
+  syncCount('count-mcps', mcps.length);
+  syncCount('stat-agents', agents.length);
+  syncCount('count-agents', agents.length);
+  syncCount('stat-rules', rules.length);
+  syncCount('count-rules', rules.length);
+  syncCount('stat-plugins', plugins.length);
+  syncCount('count-plugins', plugins.length);
 
   fs.writeFileSync(INDEX_HTML_PATH, html, 'utf8');
 }

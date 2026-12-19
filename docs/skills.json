@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T17:56:06.652Z",
+  "generated": "2026-12-19T18:03:48.776Z",
   "skills": [
     {
       "name": "agent-tool-guardrails",
@@ -14,7 +14,8 @@
         "tool-use",
         "blast-radius",
         "execution-sandbox"
-      ]
+      ],
+      "referencesCount": 0
     },
     {
       "name": "ai-security-quality-checks",
@@ -29,7 +30,8 @@
         "llm-evaluation",
         "quality-checks",
         "hallucination-detection"
-      ]
+      ],
+      "referencesCount": 3
     },
     {
       "name": "llm-red-teaming",
@@ -44,7 +46,8 @@
         "jailbreak-testing",
         "ai-security",
         "adversarial-testing"
-      ]
+      ],
+      "referencesCount": 0
     },
     {
       "name": "owasp-llm-top-10",
@@ -59,7 +62,8 @@
         "ai-security",
         "compliance",
         "threat-modeling"
-      ]
+      ],
+      "referencesCount": 0
     },
     {
       "name": "prompt-injection-defense",
@@ -74,7 +78,8 @@
         "ai-security",
         "guardrails",
         "input-sanitization"
-      ]
+      ],
+      "referencesCount": 0
     },
     {
       "name": "rag-data-leakage-prevention",
@@ -89,7 +94,8 @@
         "data-leakage",
         "pii-redaction",
         "vector-database"
-      ]
+      ],
+      "referencesCount": 0
     },
     {
       "name": "code-review-checklist",
@@ -105,7 +111,8 @@
         "quality",
         "security",
         "devops"
-      ]
+      ],
+      "referencesCount": 0
     },
     {
       "name": "dockerfile-best-practices",
@@ -121,7 +128,8 @@
         "devops",
         "security",
         "performance"
-      ]
+      ],
+      "referencesCount": 0
     },
     {
       "name": "git-commit-quality",
@@ -136,7 +144,8 @@
         "conventional-commits",
         "devops",
         "workflow"
-      ]
+      ],
+      "referencesCount": 0
     },
     {
       "name": "git-vibe-checkpoint",
@@ -155,7 +164,8 @@
         "devops",
         "version-control",
         "undo"
-      ]
+      ],
+      "referencesCount": 0
     },
     {
       "name": "env-secret-safety",
@@ -171,7 +181,8 @@
         "env",
         "credentials",
         "git-safety"
-      ]
+      ],
+      "referencesCount": 0
     },
     {
       "name": "test-coverage-guidance",
@@ -188,7 +199,8 @@
         "e2e",
         "qa",
         "ci"
-      ]
+      ],
+      "referencesCount": 0
     },
     {
       "name": "typescript-strict-mode",
@@ -204,7 +216,8 @@
         "strict-mode",
         "tsconfig",
         "zod"
-      ]
+      ],
+      "referencesCount": 0
     },
     {
       "name": "vibe-coding-documentation",
@@ -221,7 +234,8 @@
         "traceability",
         "handoff",
         "changelog"
-      ]
+      ],
+      "referencesCount": 2
     },
     {
       "name": "api-design-rest",
@@ -238,7 +252,8 @@
         "openapi",
         "pagination",
         "web"
-      ]
+      ],
+      "referencesCount": 0
     },
     {
       "name": "developer-console-signature",
@@ -255,7 +270,8 @@
         "easter-egg",
         "web",
         "devtools"
-      ]
+      ],
+      "referencesCount": 0
     },
     {
       "name": "fullstack-refactor-and-audit",
@@ -273,7 +289,8 @@
         "qa-audit",
         "performance",
         "fullstack"
-      ]
+      ],
+      "referencesCount": 4
     },
     {
       "name": "living-blueprint-tracker",
@@ -291,7 +308,8 @@
         "architecture",
         "state-tracking",
         "agent-memory"
-      ]
+      ],
+      "referencesCount": 0
     },
     {
       "name": "nextjs-performance",
@@ -308,7 +326,8 @@
         "bundle-size",
         "caching",
         "web"
-      ]
+      ],
+      "referencesCount": 0
     },
     {
       "name": "production-web-app-launch",
@@ -326,7 +345,8 @@
         "accessibility",
         "security",
         "web"
-      ]
+      ],
+      "referencesCount": 8
     },
     {
       "name": "vibe-ui-delight",
@@ -346,7 +366,8 @@
         "dark-mode",
         "frontend",
         "ux"
-      ]
+      ],
+      "referencesCount": 1
     },
     {
       "name": "web-trust-and-compliance",
@@ -363,7 +384,8 @@
         "legal",
         "accessibility",
         "web"
-      ]
+      ],
+      "referencesCount": 3
     }
   ]
 }
