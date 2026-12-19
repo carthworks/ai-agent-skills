@@ -5,11 +5,18 @@ description: |
   Use this skill whenever the agent is writing code that connects to external services,
   reads config, handles authentication, or when a user asks about environment variables,
   .env files, or API keys. Also activates on "how do I store my API key", "is this safe
-  to commit", or when the agent spots a string that looks like a credential.
+  to commit", or when the agent spots a string that looks like a credential. Do NOT use
+  for designing user authentication flows or RBAC permissions.
 license: Apache-2.0
 metadata:
-  version: v1
+  version: v1.1
   publisher: carthworks
+  tags:
+    - security
+    - secrets
+    - env
+    - credentials
+    - git-safety
 ---
 
 # Environment & Secret Safety
@@ -65,8 +72,8 @@ STRIPE_SECRET_KEY=
 
 ```gitignore
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 *.pem
 *.key
 secrets/
@@ -86,8 +93,10 @@ if (!key) throw new Error("OPENAI_API_KEY is not set");
 ```python
 import os
 key = os.environ["OPENAI_API_KEY"]  # raises KeyError if missing — good
-# or with fallback:
-key = os.getenv("OPENAI_API_KEY") or raise ValueError("OPENAI_API_KEY not set")
+# or explicitly validate with a clear error:
+key = os.getenv("OPENAI_API_KEY")
+if not key:
+    raise ValueError("OPENAI_API_KEY not set")
 ```
 
 **Go**

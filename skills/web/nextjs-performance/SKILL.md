@@ -5,11 +5,19 @@ description: |
   performance. Use when building, auditing, or debugging a Next.js app's performance.
   Activates when the user asks about slow page loads, LCP, CLS, INP, image optimisation,
   SSR vs SSG vs ISR decisions, bundle analysis, or when Lighthouse scores are poor.
-  Applies to Next.js App Router (13+) and Pages Router.
+  Applies to Next.js App Router (13+) and Pages Router. Do NOT use for
+  non-Next.js React SPAs or backend-only API optimization.
 license: Apache-2.0
 metadata:
-  version: v1
+  version: v1.1
   publisher: carthworks
+  tags:
+    - nextjs
+    - performance
+    - core-web-vitals
+    - bundle-size
+    - caching
+    - web
 ---
 
 # Next.js Performance
@@ -32,20 +40,22 @@ Is the content the same for every user?
               └── NO   → Client Component with SWR/React Query
 ```
 
-### App Router — correct fetch usage
+### App Router — correct fetch usage (Next.js 15+)
+
+> In Next.js 15+, `fetch()` is **uncached by default** (unlike Next.js 13/14, which defaulted to `force-cache`). Always set caching explicitly.
 
 ```ts
-// Static — cached forever until revalidated
-const data = await fetch(url);                          // default: force-cache
+// Static — cached until revalidated
+const data = await fetch(url, { cache: 'force-cache' });
 
 // ISR — revalidate every 60 seconds
 const data = await fetch(url, { next: { revalidate: 60 } });
 
-// SSR — never cache (per-request)
+// SSR — explicitly uncached (per-request)
 const data = await fetch(url, { cache: 'no-store' });
 
 // Tag-based revalidation
-const data = await fetch(url, { next: { tags: ['products'] } });
+const data = await fetch(url, { cache: 'force-cache', next: { tags: ['products'] } });
 await revalidateTag('products');   // on-demand revalidation
 ```
 
@@ -57,15 +67,14 @@ Always use `next/image`. Never use `<img>` for content images.
 
 ```tsx
 import Image from 'next/image';
+import heroImg from './hero.jpg';  // static import provides dimensions + blurDataURL
 
 // Hero image — preload it
 <Image
-  src="/hero.jpg"
+  src={heroImg}
   alt="Hero"
-  width={1200}
-  height={600}
   priority            // ← preloads, eliminates LCP delay
-  placeholder="blur"
+  placeholder="blur"  // ← string `src` requires an explicit `blurDataURL` prop
 />
 
 // Below-fold image — lazy load (default)
@@ -134,6 +143,9 @@ module.exports = withBundleAnalyzer({});
 
 ```tsx
 // Dynamic import heavy components (code splitting)
+import dynamic from 'next/dynamic';
+
+// Note: `ssr: false` is only allowed inside Client Components ('use client') in App Router
 const HeavyChart = dynamic(() => import('./HeavyChart'), {
   loading: () => <Skeleton />,
   ssr: false,          // client-only libraries (e.g. Chart.js)

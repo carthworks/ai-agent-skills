@@ -8,7 +8,7 @@ description: |
   Do NOT use for UI button access control.
 license: Apache-2.0
 metadata:
-  version: v1
+  version: v1.1
   publisher: carthworks
   tags:
     - agent-security
@@ -102,8 +102,8 @@ class ReadFileParams(BaseModel):
         WORKSPACE_ROOT = Path("/app/workspace").resolve()
         target = (WORKSPACE_ROOT / v).resolve()
 
-        # Reject path traversal outside workspace
-        if not str(target).startswith(str(WORKSPACE_ROOT)):
+        # Reject path traversal outside workspace (handles prefix collisions like workspace-evil)
+        if not target.is_relative_to(WORKSPACE_ROOT):
             raise ValueError(f"Path traversal detected: {v} is outside allowed directory.")
 
         return str(target)
@@ -116,29 +116,29 @@ Never execute arbitrary shell strings through `subprocess.run(shell=True)`. Use 
 ```python
 import subprocess
 
-ALLOWED_COMMANDS = {
-    "git": ["status", "diff", "log"],
-    "npm": ["test", "run build", "list"],
-    "pytest": []
+ALLOWED_COMMANDS: set[tuple[str, ...]] = {
+    ("git", "status"),
+    ("git", "diff"),
+    ("git", "log"),
+    ("npm", "test"),
+    ("npm", "run", "build"),
+    ("pytest", "-q"),
 }
 
 def execute_safe_command(binary: str, args: list[str]) -> str:
-    # 1. Check binary against allowlist
-    if binary not in ALLOWED_COMMANDS:
-        raise PermissionError(f"Command '{binary}' is not in the approved tool allowlist.")
+    # 1. Exact tuple allowlist check prevents arbitrary flags or subcommands
+    invocation = (binary, *args)
+    if invocation not in ALLOWED_COMMANDS:
+        raise PermissionError(f"Command '{' '.join(invocation)}' is not in the approved allowlist.")
 
-    # 2. Check subcommands/flags if restricted
-    allowed_subcmds = ALLOWED_COMMANDS[binary]
-    if allowed_subcmds and (not args or args[0] not in allowed_subcmds):
-        raise PermissionError(f"Subcommand '{args}' not permitted for binary '{binary}'.")
-
-    # 3. Execute without shell interpolation
+    # 2. Execute without shell interpolation
     res = subprocess.run(
-        [binary] + args,
+        list(invocation),
         shell=False,  # CRITICAL: Prevent shell injection (; && | `)
         capture_output=True,
         text=True,
-        timeout=30
+        timeout=30,
+        check=True,
     )
     return res.stdout
 ```
@@ -150,14 +150,23 @@ When granting SQL tools:
 - Block `DROP`, `TRUNCATE`, `ALTER`, `GRANT`, and `UPDATE` on sensitive tables.
 
 ```python
-FORBIDDEN_SQL_KEYWORDS = ["DROP", "TRUNCATE", "ALTER", "GRANT", "REVOKE"]
+# Defense-in-depth only — always enforce a read-only DB role and prefer a SQL AST parser (e.g. sqlglot).
+FORBIDDEN_SQL_KEYWORDS = [
+    "DROP", "TRUNCATE", "ALTER", "GRANT", "REVOKE",
+    "DELETE", "UPDATE", "INSERT", "EXEC", "EXECUTE",
+]
 
 def validate_sql_query(query: str) -> str:
-    cleaned = query.strip().upper()
+    stripped = query.strip()
+    if ";" in stripped.rstrip(";") or "--" in stripped or "/*" in stripped:
+        raise PermissionError("Multi-statement queries and SQL comments are blocked by guardrails.")
+    upper = stripped.upper()
+    if not upper.startswith(("SELECT", "WITH")):
+        raise PermissionError("Only read-only SELECT/WITH queries are permitted.")
     for kw in FORBIDDEN_SQL_KEYWORDS:
-        if re.search(r'\b' + kw + r'\b', cleaned):
-            raise PermissionError(f"Destructive SQL keyword '{kw}' is blocked by guardrails.")
-    return query
+        if re.search(rf"\b{kw}\b", upper):
+            raise PermissionError(f"Forbidden SQL keyword '{kw}' is blocked by guardrails.")
+    return stripped
 ```
 
 ---

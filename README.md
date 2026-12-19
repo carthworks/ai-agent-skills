@@ -3,7 +3,7 @@
 > A curated collection of **Skills**, **Model Context Protocol (MCP)** servers, **Specialist Subagents**, **Behavioral Rules**, and **Composite Plugins** for [Antigravity IDE](https://antigravity.dev), Claude Desktop, Cursor, and modern AI coding agents.
 > Drop skills into your workspace to teach your agent specialised workflows, plug in MCP servers for live runtime execution, assign subagents to domain tasks, and enforce strict behavioral guardrails.
 
-![Skills](https://img.shields.io/badge/skills-21-blueviolet?style=flat-square)
+![Skills](https://img.shields.io/badge/skills-22-blueviolet?style=flat-square)
 ![MCPs](https://img.shields.io/badge/MCPs-12-blue?style=flat-square)
 ![Subagents](https://img.shields.io/badge/subagents-3-purple?style=flat-square)
 ![Rules](https://img.shields.io/badge/rules-5-teal?style=flat-square)
@@ -62,6 +62,7 @@
 | [owasp-llm-top-10](skills/ai-security/owasp-llm-top-10/) | `ai-security` | Audit checklist & mitigation playbook targeting the OWASP Top 10 for LLM Applications (LLM01–LLM10). | `curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh \| bash -s -- skills/ai-security/owasp-llm-top-10` |
 | [rag-data-leakage-prevention](skills/ai-security/rag-data-leakage-prevention/) | `ai-security` | Prevent PII exposure & cross-tenant data leakage in RAG — ingestion scrubbing, vector ACLs & output DLP filtering. | `curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh \| bash -s -- skills/ai-security/rag-data-leakage-prevention` |
 | [agent-tool-guardrails](skills/ai-security/agent-tool-guardrails/) | `ai-security` | Security boundaries for AI agent tools — action risk tiers, human confirmation gates, shell sandboxing & path sanitization. | `curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh \| bash -s -- skills/ai-security/agent-tool-guardrails` |
+| [vibe-coding-documentation](skills/vibe-code/vibe-coding-documentation/) | `vibe-code` | Enforce clear documentation, intent comments, test matrices, traceability, and handoff reports in AI-assisted development. | `curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh \| bash -s -- skills/vibe-code/vibe-coding-documentation` |
 
 ---
 

@@ -5,11 +5,19 @@ description: |
   and end-to-end tests. Use when writing tests, deciding test strategy, setting up
   testing frameworks, or when the user asks "what should I test", "how do I test X",
   "is my test coverage good enough", or "unit vs integration". Applies to any
-  language or framework.
+  language or framework. Do NOT use for LLM/AI evaluation harnesses — use
+  ai-security-quality-checks instead.
 license: Apache-2.0
 metadata:
-  version: v1
+  version: v1.1
   publisher: carthworks
+  tags:
+    - testing
+    - unit-tests
+    - integration-tests
+    - e2e
+    - qa
+    - ci
 ---
 
 # Test Coverage Guidance

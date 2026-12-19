@@ -5,11 +5,18 @@ description: |
   Use when setting up a TypeScript project, reviewing tsconfig.json, fixing type
   errors, or when the user asks about TypeScript strictness, type safety, avoiding
   `any`, or improving their types. Also activates when the agent sees excessive
-  use of `any`, type assertions (`as`), or non-null assertions (`!`).
+  use of `any`, type assertions (`as`), or non-null assertions (`!`). Do NOT use
+  for plain JavaScript projects without TypeScript.
 license: Apache-2.0
 metadata:
-  version: v1
+  version: v1.1
   publisher: carthworks
+  tags:
+    - typescript
+    - type-safety
+    - strict-mode
+    - tsconfig
+    - zod
 ---
 
 # TypeScript Strict Mode
@@ -34,7 +41,7 @@ metadata:
     "noUnusedParameters": true,
     "forceConsistentCasingInFileNames": true,
     "esModuleInterop": true,
-    "skipLibCheck": false,             // only set true as last resort
+    "skipLibCheck": true,              // faster builds; set false only when auditing library types
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "bundler",
@@ -78,13 +85,16 @@ class User {
 // ❌ any disables all checks
 function parse(data: any) { return data.user.name; }
 
-// ✅ unknown forces you to check before use
+// ✅ unknown forces you to check before use (no `any` or unsafe casts)
 function parse(data: unknown): string {
-  if (
-    typeof data === 'object' && data !== null &&
-    'user' in data && typeof (data as any).user?.name === 'string'
-  ) {
-    return (data as { user: { name: string } }).user.name;
+  if (typeof data === 'object' && data !== null && 'user' in data) {
+    const user = data.user;
+    if (
+      typeof user === 'object' && user !== null &&
+      'name' in user && typeof user.name === 'string'
+    ) {
+      return user.name;
+    }
   }
   throw new Error('Invalid data shape');
 }
@@ -154,7 +164,11 @@ function render(result: Result<User>) {
     case 'loading': return <Spinner />;
     case 'success': return <Profile user={result.data} />;
     case 'error':   return <Error msg={result.error.message} />;
-    // TypeScript will error if a case is missing (exhaustiveness check)
+    default: {
+      // TypeScript errors here if a union member is unhandled
+      const _exhaustive: never = result;
+      return _exhaustive;
+    }
   }
 }
 ```

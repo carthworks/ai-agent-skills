@@ -7,8 +7,15 @@ description: |
   versioning, pagination, or authentication patterns. Do NOT use for GraphQL design.
 license: Apache-2.0
 metadata:
-  version: v1
+  version: v1.1
   publisher: carthworks
+  tags:
+    - rest
+    - api-design
+    - http
+    - openapi
+    - pagination
+    - web
 ---
 
 # REST API Design
@@ -60,7 +67,7 @@ Deeper than 2 levels → use query params instead.
 | `GET` | Read resource(s) | ✅ | No |
 | `POST` | Create resource | ❌ | Yes |
 | `PUT` | Replace resource entirely | ✅ | Yes |
-| `PATCH` | Partial update | ✅ | Yes |
+| `PATCH` | Partial update | ❌ (not guaranteed per RFC 9110) | Yes |
 | `DELETE` | Remove resource | ✅ | No |
 
 ---
@@ -82,7 +89,7 @@ Deeper than 2 levels → use query params instead.
 | `403 Forbidden` | Not authorised | Authenticated but no permission |
 | `404 Not Found` | Resource missing | ID doesn't exist |
 | `409 Conflict` | State conflict | Duplicate, optimistic lock failure |
-| `422 Unprocessable` | Semantic validation failure | Valid JSON but invalid business logic |
+| `422 Unprocessable Content` | Semantic validation failure (RFC 9110) | Valid JSON but invalid business logic |
 | `429 Too Many Requests` | Rate limited | Include `Retry-After` header |
 
 ### Server Errors
@@ -96,7 +103,7 @@ Deeper than 2 levels → use query params instead.
 
 ## Error Response Shape
 
-Always return structured errors — never bare strings:
+Always return structured errors — never bare strings (RFC 9457 `application/problem+json` is the recommended standard media type):
 
 ```json
 {
@@ -208,6 +215,8 @@ X-API-Key: <key>                        # API key (server-to-server)
 ```
 
 Never accept auth in query strings (`?token=...`) — it appears in logs.
+
+For non-idempotent `POST` mutations (payments, orders, webhook dispatch), support an `Idempotency-Key` request header so clients can retry safely on network timeouts.
 
 ---
 

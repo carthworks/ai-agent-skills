@@ -3,7 +3,7 @@ name: fullstack-refactor-and-audit
 description: Architectural refactoring, security and QA auditing, and performance hardening for fullstack projects. Activates when asked to restructure a backend into a modular app package, audit and fix backend security and QA bugs, harden the frontend with code-splitting, run test suites, generate an audit report, or prepare clean atomic commits for push. Do NOT use for simple one-line bug fixes or greenfield boilerplate initialization without existing code.
 license: Apache-2.0
 metadata:
-  version: v1
+  version: v1.1
   publisher: carthworks
   tags:
     - refactor
@@ -29,7 +29,7 @@ Never guess or report false confidence. If a check or test cannot be executed in
 
 ---
 
-## The Four States Vocabulary
+## The Five States Vocabulary
 
 Every architectural modification, security fix, and QA check must be documented using this standard taxonomy:
 
@@ -220,4 +220,4 @@ Stage and commit changes in logical, reviewable atomic units following Conventio
    - `test(fullstack): add regression tests and verify test suites`
    - `docs(audit): add comprehensive refactoring and security audit report`
 2. **Review Working Tree**: Verify `git status` and `git diff --staged` before every commit. Ensure no `.env` files or temporary build artifacts are tracked.
-3. **Push to Remote**: Confirm branch name and push cleanly (`git push origin <branch>`).
+3. **Push to Remote**: Confirm branch name and obtain explicit user approval before running `git push origin <branch>`.

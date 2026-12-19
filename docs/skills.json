@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-06T16:40:49.407Z",
+  "generated": "2026-12-19T17:56:06.652Z",
   "skills": [
     {
       "name": "agent-tool-guardrails",
@@ -7,7 +7,7 @@
       "category": "ai-security",
       "path": "skills/ai-security/agent-tool-guardrails",
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "agent-security",
@@ -22,7 +22,7 @@
       "category": "ai-security",
       "path": "skills/ai-security/ai-security-quality-checks",
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "ai-security",
@@ -37,7 +37,7 @@
       "category": "ai-security",
       "path": "skills/ai-security/llm-red-teaming",
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "red-teaming",
@@ -52,7 +52,7 @@
       "category": "ai-security",
       "path": "skills/ai-security/owasp-llm-top-10",
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "owasp-llm",
@@ -67,7 +67,7 @@
       "category": "ai-security",
       "path": "skills/ai-security/prompt-injection-defense",
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "prompt-injection",
@@ -82,7 +82,7 @@
       "category": "ai-security",
       "path": "skills/ai-security/rag-data-leakage-prevention",
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "rag-security",
@@ -97,9 +97,15 @@
       "category": "devops",
       "path": "skills/devops/code-review-checklist",
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
-      "tags": []
+      "tags": [
+        "code-review",
+        "pull-request",
+        "quality",
+        "security",
+        "devops"
+      ]
     },
     {
       "name": "dockerfile-best-practices",
@@ -107,9 +113,15 @@
       "category": "devops",
       "path": "skills/devops/dockerfile-best-practices",
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
-      "tags": []
+      "tags": [
+        "docker",
+        "containers",
+        "devops",
+        "security",
+        "performance"
+      ]
     },
     {
       "name": "git-commit-quality",
@@ -117,9 +129,14 @@
       "category": "devops",
       "path": "skills/devops/git-commit-quality",
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
-      "tags": []
+      "tags": [
+        "git",
+        "conventional-commits",
+        "devops",
+        "workflow"
+      ]
     },
     {
       "name": "git-vibe-checkpoint",
@@ -127,7 +144,7 @@
       "category": "devops",
       "path": "skills/devops/git-vibe-checkpoint",
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "vibe-coding",
@@ -146,9 +163,15 @@
       "category": "safety",
       "path": "skills/safety/env-secret-safety",
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
-      "tags": []
+      "tags": [
+        "security",
+        "secrets",
+        "env",
+        "credentials",
+        "git-safety"
+      ]
     },
     {
       "name": "test-coverage-guidance",
@@ -156,9 +179,16 @@
       "category": "testing",
       "path": "skills/testing/test-coverage-guidance",
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
-      "tags": []
+      "tags": [
+        "testing",
+        "unit-tests",
+        "integration-tests",
+        "e2e",
+        "qa",
+        "ci"
+      ]
     },
     {
       "name": "typescript-strict-mode",
@@ -166,9 +196,32 @@
       "category": "typescript",
       "path": "skills/typescript/typescript-strict-mode",
       "license": "Apache-2.0",
+      "version": "v1.1",
+      "publisher": "carthworks",
+      "tags": [
+        "typescript",
+        "type-safety",
+        "strict-mode",
+        "tsconfig",
+        "zod"
+      ]
+    },
+    {
+      "name": "vibe-coding-documentation",
+      "description": "Enforces clear documentation, useful code comments, meaningful test cases, and project traceability during AI-assisted software development. Use when creating,…",
+      "category": "vibe-code",
+      "path": "skills/vibe-code/vibe-coding-documentation",
+      "license": "Apache-2.0",
       "version": "v1",
       "publisher": "carthworks",
-      "tags": []
+      "tags": [
+        "vibe-coding",
+        "documentation",
+        "testing",
+        "traceability",
+        "handoff",
+        "changelog"
+      ]
     },
     {
       "name": "api-design-rest",
@@ -176,9 +229,16 @@
       "category": "web",
       "path": "skills/web/api-design-rest",
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
-      "tags": []
+      "tags": [
+        "rest",
+        "api-design",
+        "http",
+        "openapi",
+        "pagination",
+        "web"
+      ]
     },
     {
       "name": "developer-console-signature",
@@ -186,7 +246,7 @@
       "category": "web",
       "path": "skills/web/developer-console-signature",
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "console",
@@ -203,7 +263,7 @@
       "category": "web",
       "path": "skills/web/fullstack-refactor-and-audit",
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "refactor",
@@ -221,7 +281,7 @@
       "category": "web",
       "path": "skills/web/living-blueprint-tracker",
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "vibe-coding",
@@ -239,9 +299,16 @@
       "category": "web",
       "path": "skills/web/nextjs-performance",
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
-      "tags": []
+      "tags": [
+        "nextjs",
+        "performance",
+        "core-web-vitals",
+        "bundle-size",
+        "caching",
+        "web"
+      ]
     },
     {
       "name": "production-web-app-launch",
@@ -249,17 +316,25 @@
       "category": "web",
       "path": "skills/web/production-web-app-launch",
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
-      "tags": []
+      "tags": [
+        "launch",
+        "production-readiness",
+        "audit",
+        "seo",
+        "accessibility",
+        "security",
+        "web"
+      ]
     },
     {
       "name": "vibe-ui-delight",
-      "description": "Inject modern UI/UX polish, micro-interactions, responsive mobile patterns, toast notifications, loading skeletons, empty states, and tactile feedback into rap…",
+      "description": "Injects modern UI/UX polish, micro-interactions, responsive mobile patterns, toast notifications, loading skeletons, empty states, visual depth, and tactile fe…",
       "category": "web",
       "path": "skills/web/vibe-ui-delight",
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "vibe-coding",
@@ -279,7 +354,7 @@
       "category": "web",
       "path": "skills/web/web-trust-and-compliance",
       "license": "Apache-2.0",
-      "version": "v1",
+      "version": "v1.1",
       "publisher": "carthworks",
       "tags": [
         "compliance",

@@ -5,11 +5,17 @@ description: |
   Use this skill whenever the agent is about to run `git commit`, write a commit
   message, or help a user stage and commit changes. Blocks vague messages like
   "fix", "update", "changes", "wip". Also activates when the user asks "how
-  should I write this commit?" or "help me commit this".
+  should I write this commit?" or "help me commit this". Do NOT use for PR
+  descriptions, release notes, or git branch/rollback workflows.
 license: Apache-2.0
 metadata:
-  version: v1
+  version: v1.1
   publisher: carthworks
+  tags:
+    - git
+    - conventional-commits
+    - devops
+    - workflow
 ---
 
 # Git Commit Quality
@@ -97,8 +103,8 @@ If the project doesn't have commit linting, suggest adding it:
 
 ```bash
 npm install --save-dev @commitlint/cli @commitlint/config-conventional husky
-npx husky install
-echo "npx --no -- commitlint --edit \$1" > .husky/commit-msg
+npx husky init
+echo 'npx --no -- commitlint --edit "$1"' > .husky/commit-msg
 ```
 
 ```js

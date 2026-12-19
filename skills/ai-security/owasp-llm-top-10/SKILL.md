@@ -7,7 +7,7 @@ description: |
   Do NOT use for traditional OWASP Top 10 web vulnerabilities.
 license: Apache-2.0
 metadata:
-  version: v1
+  version: v1.1
   publisher: carthworks
   tags:
     - owasp-llm
@@ -45,17 +45,33 @@ metadata:
 
 ### LLM01: Prompt Injection
 - **Risk**: Attackers manipulate prompt context to execute arbitrary instructions.
+- **Deep playbook**: [prompt-injection-defense](../prompt-injection-defense/SKILL.md)
 - **Checklist**:
-  - [ ] Are inputs wrapped in structural delimiters (`<user_input>`, `<data>`)?
-  - [ ] Are closing tag injections filtered/escaped?
+  - [ ] Are inputs wrapped in nonce-scoped structural delimiters (`<user_data_{nonce}>`)?
+  - [ ] Are closing tag injections and zero-width characters stripped?
   - [ ] Are external documents (emails, URLs, PDFs) processed via a tool-less quarantine model?
 
 ### LLM02: Sensitive Information Disclosure
 - **Risk**: Unintentional exposure of proprietary secrets or user PII.
+- **Deep playbook**: [rag-data-leakage-prevention](../rag-data-leakage-prevention/SKILL.md)
 - **Checklist**:
   - [ ] Is input scrubbed of PII before sending to third-party LLM providers?
   - [ ] Are regex/NER DLP scanners running on model responses before returning to users?
   - [ ] Is fine-tuning data sanitized to remove credentials and internal tokens?
+
+### LLM03: Supply Chain Vulnerabilities
+- **Risk**: Compromised base models, poisoned LoRAs, untrusted MCP servers, or vulnerable dependencies.
+- **Checklist**:
+  - [ ] Are base model weights and adapters pinned to verified revisions/checksums?
+  - [ ] Are third-party plugins, tools, and packages audited (SBOM / lockfiles / vulnerability scans)?
+  - [ ] Are model providers and third-party APIs tracked with explicit provenance and license terms?
+
+### LLM04: Data and Model Poisoning
+- **Risk**: Malicious training, fine-tuning, or RAG corpus data introducing backdoors, bias, or drift.
+- **Checklist**:
+  - [ ] Is training/ingestion data sourced from verified, provenance-tracked origins?
+  - [ ] Are anomaly detection, deduplication, and content sanitization applied before fine-tuning or indexing?
+  - [ ] Are model evaluations rerun after every dataset update to detect behavioral regressions?
 
 ### LLM05: Improper Output Handling
 - **Risk**: Model output treated as trusted input by web clients or backend systems (leading to XSS, SSRF, SQLi, or RCE).
@@ -66,17 +82,35 @@ metadata:
 
 ### LLM06: Excessive Agency
 - **Risk**: AI agent has destructive capabilities (delete files, transfer funds, send public emails) without review.
+- **Deep playbook**: [agent-tool-guardrails](../agent-tool-guardrails/SKILL.md)
 - **Checklist**:
   - [ ] Are write/delete operations classified as high-risk?
   - [ ] Is explicit user confirmation required before high-impact tool execution?
   - [ ] Are tools scoped with granular API tokens rather than admin/superuser access?
 
+### LLM07: System Prompt Leakage
+- **Risk**: Extraction of proprietary logic, internal policies, or embedded secrets from system prompts.
+- **Deep playbook**: [prompt-injection-defense](../prompt-injection-defense/SKILL.md) · [llm-red-teaming](../llm-red-teaming/SKILL.md)
+- **Checklist**:
+  - [ ] Are secrets, API keys, and tenant credentials strictly excluded from system prompts?
+  - [ ] Are unpredictable canary tokens injected to detect system prompt exfiltration?
+  - [ ] Are automated extraction probes run as part of red-team regression suites?
+
 ### LLM08: Vector and Embedding Weaknesses
 - **Risk**: Attackers poison vector database or bypass tenant isolation to retrieve unauthorized embeddings.
+- **Deep playbook**: [rag-data-leakage-prevention](../rag-data-leakage-prevention/SKILL.md)
 - **Checklist**:
   - [ ] Does every vector search query enforce a strict tenant ID / user ID filter in metadata?
   - [ ] Is raw document ingestion verified for provenance before embedding?
   - [ ] Are embedding cosine similarity score thresholds applied to reject out-of-distribution noise?
+
+### LLM09: Misinformation & Hallucination
+- **Risk**: Fabricated facts, false citations, or non-existent API packages ("slopsquatting").
+- **Deep playbook**: [ai-security-quality-checks](../ai-security-quality-checks/SKILL.md)
+- **Checklist**:
+  - [ ] Are factual responses grounded in retrieved trusted sources with verifiable citations?
+  - [ ] Is a multi-signal verification pipeline (deterministic + cross-encoder + judge) active in evals?
+  - [ ] Are high-stakes outputs clearly qualified or gated behind human review?
 
 ### LLM10: Unbounded Consumption
 - **Risk**: Malicious requests consume massive token volumes, causing financial denial-of-service.

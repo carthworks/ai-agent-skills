@@ -10,7 +10,7 @@ description: |
   CI/CD pipelines.
 license: Apache-2.0
 metadata:
-  version: v1
+  version: v1.1
   publisher: carthworks
   tags:
     - vibe-coding
@@ -24,11 +24,6 @@ metadata:
 ---
 
 # Git Vibe Checkpoint & Fearless Rollback
-
-> **Quick Install into any project:**
-> ```bash
-> curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh | bash -s -- skills/devops/git-vibe-checkpoint
-> ```
 
 ## Mission
 
@@ -132,8 +127,10 @@ Add these helper aliases to `~/.bashrc`, `~/.zshrc`, or PowerShell `$PROFILE` fo
 
 ### Bash / Zsh
 ```bash
-# Create quick micro-checkpoint
-alias vibe-save='git add -A && git commit -m "checkpoint(vibe): $(date +%H:%M:%S) - ${1:-update}"'
+# Create quick micro-checkpoint (function, since Bash aliases do not accept positional args)
+vibe-save() {
+  git add -A && git commit -m "checkpoint(vibe): $(date +%H:%M:%S) - ${1:-update}"
+}
 
 # Tag current commit as working
 alias vibe-good='git tag -f vibe-working && echo "⚓ Tagged current state as vibe-working"'
@@ -184,4 +181,5 @@ When acting as an AI assistant in a repository with `git-vibe-checkpoint`:
    git stash push -u -m "vibe-stash: [description]"
    ```
 3. **Verify Before Progressing**: Run a fast smoke test (`npm run build` or `npm test`) before tagging `vibe-working`.
-4. **Offer Instant Rollback on Error**: If a generated solution fails to compile, immediately provide the exact `git reset --hard` command to the user so they are never stranded.
+4. **Confirm Destructive Rollbacks**: NEVER run `git clean -fdx` (deletes `.env` and other gitignored secrets/files). ALWAYS ask explicit user confirmation before executing destructive `git reset --hard` or `git clean -fd`.
+5. **Offer Instant Rollback on Error**: If a generated solution fails to compile, present the exact rollback command (`git reset --hard HEAD` or `git reset --soft HEAD~1`) for the user to approve or run.

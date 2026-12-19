@@ -5,11 +5,18 @@ description: |
   security, performance, tests, and maintainability. Use this skill whenever
   asked to review a pull request, diff, or piece of code. Also activates when
   the user says "review this", "check my code", "is this PR ready", or "what
-  did I miss". Apply to any language or framework.
+  did I miss". Apply to any language or framework. Do NOT use for greenfield
+  feature implementation or automated test writing.
 license: Apache-2.0
 metadata:
-  version: v1
+  version: v1.1
   publisher: carthworks
+  tags:
+    - code-review
+    - pull-request
+    - quality
+    - security
+    - devops
 ---
 
 # Code Review Checklist

@@ -5,10 +5,11 @@ description: |
   (.app-spec.md or ARCHITECTURE.md) during fast-paced AI vibe coding sessions.
   Use when kicking off a new app, tracking feature progression, preventing
   agent context drift, or when resuming work across separate chat sessions.
-  Do NOT use for static documentation generation or writing end-user manuals.
+  Do NOT use for full project documentation, JSDoc/docstrings, and handoff
+  reports — use vibe-coding-documentation instead — or for end-user manuals.
 license: Apache-2.0
 metadata:
-  version: v1
+  version: v1.1
   publisher: carthworks
   tags:
     - vibe-coding
@@ -21,11 +22,6 @@ metadata:
 ---
 
 # Living Blueprint Tracker & Context Anchor
-
-> **Quick Install into any project:**
-> ```bash
-> curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh | bash -s -- skills/web/living-blueprint-tracker
-> ```
 
 ## Mission
 

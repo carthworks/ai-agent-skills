@@ -8,7 +8,7 @@ description: |
   Do NOT use for traditional database access control.
 license: Apache-2.0
 metadata:
-  version: v1
+  version: v1.1
   publisher: carthworks
   tags:
     - rag-security
@@ -53,6 +53,7 @@ metadata:
 Never store raw social security numbers, credit cards, or internal credentials in vector chunks:
 
 ```python
+from datetime import datetime, timezone
 import re
 from typing import Dict, Any
 
@@ -60,7 +61,7 @@ PII_PATTERNS = {
     "SSN": r"\b\d{3}-\d{2}-\d{4}\b",
     "CREDIT_CARD": r"\b(?:\d{4}[-\s]?){3}\d{4}\b",
     "API_KEY": r"(?i)(bearer\s+[a-z0-9_\-\.]{20,}|(?:ghp|sk|akia)[a-z0-9]{16,})",
-    "EMAIL": r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,7}\b"
+    "EMAIL": r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"
 }
 
 def redact_sensitive_entities(text: str) -> str:
@@ -77,7 +78,7 @@ def prepare_chunk_metadata(doc_id: str, tenant_id: str, allowed_roles: list) -> 
         "doc_id": doc_id,
         "tenant_id": tenant_id,
         "allowed_roles": allowed_roles,
-        "ingested_at": "2026-09-22T00:00:00Z"
+        "ingested_at": datetime.now(timezone.utc).isoformat()
     }
 ```
 
@@ -109,9 +110,9 @@ results = index.query(
 ```python
 from qdrant_client.http import models
 
-results = client.search(
+results = client.query_points(
     collection_name="knowledge_base",
-    query_vector=query_embedding,
+    query=query_embedding,
     query_filter=models.Filter(
         must=[
             models.FieldCondition(
@@ -125,7 +126,7 @@ results = client.search(
         ]
     ),
     limit=5
-)
+).points
 ```
 
 #### pgvector (PostgreSQL with Row Level Security)

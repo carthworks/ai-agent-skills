@@ -8,8 +8,14 @@ description: |
   Do NOT use for Kubernetes manifests — use a dedicated k8s skill for that.
 license: Apache-2.0
 metadata:
-  version: v1
+  version: v1.1
   publisher: carthworks
+  tags:
+    - docker
+    - containers
+    - devops
+    - security
+    - performance
 ---
 
 # Dockerfile Best Practices
@@ -36,26 +42,25 @@ metadata:
 
 ```dockerfile
 # ---- build stage ----
-FROM node:20-alpine AS builder
+FROM node:22-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci --frozen-lockfile
+RUN npm ci
 COPY . .
 RUN npm run build
 
 # ---- production stage ----
-FROM node:20-alpine AS runner
+FROM node:22-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 
 # Non-root user
 RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser
 
-COPY --from=builder /app/.next/standalone ./
-COPY --from=builder /app/.next/static ./.next/static
-COPY --from=builder /app/public ./public
+COPY --from=builder --chown=appuser:appgroup /app/.next/standalone ./
+COPY --from=builder --chown=appuser:appgroup /app/.next/static ./.next/static
+COPY --from=builder --chown=appuser:appgroup /app/public ./public
 
-RUN chown -R appuser:appgroup /app
 USER appuser
 
 EXPOSE 3000
@@ -73,10 +78,9 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 
 FROM base AS runner
-COPY --from=builder /install /usr/local
-COPY . .
-
 RUN groupadd -r appgroup && useradd -r -g appgroup appuser
+COPY --from=builder /install /usr/local
+COPY --chown=appuser:appgroup . .
 USER appuser
 
 EXPOSE 8000
@@ -193,7 +197,7 @@ services:
 
 - [ ] Multi-stage build used
 - [ ] Alpine or slim base image
-- [ ] `npm ci --frozen-lockfile` (not `npm install`)
+- [ ] `npm ci` (or `--frozen-lockfile` for yarn/pnpm) instead of `npm install`
 - [ ] `--no-cache-dir` on pip
 - [ ] devDependencies excluded from production stage
 - [ ] `.dockerignore` excludes `node_modules`, `.git`, `.env`

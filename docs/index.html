@@ -1166,6 +1166,7 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
     quality:      { bg: 'rgba(16,185,129,0.15)', text: '#34d399', border: 'rgba(16,185,129,0.3)' },
     security:     { bg: 'rgba(239,68,68,0.15)',  text: '#f87171', border: 'rgba(239,68,68,0.3)'  },
     'ai-security':{ bg: 'rgba(239,68,68,0.15)',  text: '#f87171', border: 'rgba(239,68,68,0.3)'  },
+    'vibe-code':  { bg: 'rgba(168,85,247,0.15)', text: '#c084fc', border: 'rgba(168,85,247,0.3)' },
     review:       { bg: 'rgba(139,92,246,0.15)', text: '#a78bfa', border: 'rgba(139,92,246,0.3)' },
     architecture: { bg: 'rgba(245,158,11,0.15)', text: '#fbbf24', border: 'rgba(245,158,11,0.3)' },
     efficiency:   { bg: 'rgba(6,182,212,0.15)',  text: '#22d3ee', border: 'rgba(6,182,212,0.3)'  },
@@ -1186,7 +1187,7 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "category": "ai-security",
           "path": "skills/ai-security/agent-tool-guardrails",
           "license": "Apache-2.0",
-          "version": "v1",
+          "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
               "agent-security",
@@ -1201,7 +1202,7 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "category": "ai-security",
           "path": "skills/ai-security/ai-security-quality-checks",
           "license": "Apache-2.0",
-          "version": "v1",
+          "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
               "ai-security",
@@ -1216,7 +1217,7 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "category": "ai-security",
           "path": "skills/ai-security/llm-red-teaming",
           "license": "Apache-2.0",
-          "version": "v1",
+          "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
               "red-teaming",
@@ -1231,7 +1232,7 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "category": "ai-security",
           "path": "skills/ai-security/owasp-llm-top-10",
           "license": "Apache-2.0",
-          "version": "v1",
+          "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
               "owasp-llm",
@@ -1246,7 +1247,7 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "category": "ai-security",
           "path": "skills/ai-security/prompt-injection-defense",
           "license": "Apache-2.0",
-          "version": "v1",
+          "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
               "prompt-injection",
@@ -1261,7 +1262,7 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "category": "ai-security",
           "path": "skills/ai-security/rag-data-leakage-prevention",
           "license": "Apache-2.0",
-          "version": "v1",
+          "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
               "rag-security",
@@ -1276,9 +1277,15 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "category": "devops",
           "path": "skills/devops/code-review-checklist",
           "license": "Apache-2.0",
-          "version": "v1",
+          "version": "v1.1",
           "publisher": "carthworks",
-          "tags": []
+          "tags": [
+              "code-review",
+              "pull-request",
+              "quality",
+              "security",
+              "devops"
+          ]
       },
       {
           "name": "dockerfile-best-practices",
@@ -1286,9 +1293,15 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "category": "devops",
           "path": "skills/devops/dockerfile-best-practices",
           "license": "Apache-2.0",
-          "version": "v1",
+          "version": "v1.1",
           "publisher": "carthworks",
-          "tags": []
+          "tags": [
+              "docker",
+              "containers",
+              "devops",
+              "security",
+              "performance"
+          ]
       },
       {
           "name": "git-commit-quality",
@@ -1296,9 +1309,14 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "category": "devops",
           "path": "skills/devops/git-commit-quality",
           "license": "Apache-2.0",
-          "version": "v1",
+          "version": "v1.1",
           "publisher": "carthworks",
-          "tags": []
+          "tags": [
+              "git",
+              "conventional-commits",
+              "devops",
+              "workflow"
+          ]
       },
       {
           "name": "git-vibe-checkpoint",
@@ -1306,7 +1324,7 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "category": "devops",
           "path": "skills/devops/git-vibe-checkpoint",
           "license": "Apache-2.0",
-          "version": "v1",
+          "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
               "vibe-coding",
@@ -1325,9 +1343,15 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "category": "safety",
           "path": "skills/safety/env-secret-safety",
           "license": "Apache-2.0",
-          "version": "v1",
+          "version": "v1.1",
           "publisher": "carthworks",
-          "tags": []
+          "tags": [
+              "security",
+              "secrets",
+              "env",
+              "credentials",
+              "git-safety"
+          ]
       },
       {
           "name": "test-coverage-guidance",
@@ -1335,9 +1359,16 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "category": "testing",
           "path": "skills/testing/test-coverage-guidance",
           "license": "Apache-2.0",
-          "version": "v1",
+          "version": "v1.1",
           "publisher": "carthworks",
-          "tags": []
+          "tags": [
+              "testing",
+              "unit-tests",
+              "integration-tests",
+              "e2e",
+              "qa",
+              "ci"
+          ]
       },
       {
           "name": "typescript-strict-mode",
@@ -1345,9 +1376,32 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "category": "typescript",
           "path": "skills/typescript/typescript-strict-mode",
           "license": "Apache-2.0",
+          "version": "v1.1",
+          "publisher": "carthworks",
+          "tags": [
+              "typescript",
+              "type-safety",
+              "strict-mode",
+              "tsconfig",
+              "zod"
+          ]
+      },
+      {
+          "name": "vibe-coding-documentation",
+          "description": "Enforces clear documentation, useful code comments, meaningful test cases, and project traceability during AI-assisted software development. Use when creating,…",
+          "category": "vibe-code",
+          "path": "skills/vibe-code/vibe-coding-documentation",
+          "license": "Apache-2.0",
           "version": "v1",
           "publisher": "carthworks",
-          "tags": []
+          "tags": [
+              "vibe-coding",
+              "documentation",
+              "testing",
+              "traceability",
+              "handoff",
+              "changelog"
+          ]
       },
       {
           "name": "api-design-rest",
@@ -1355,9 +1409,16 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "category": "web",
           "path": "skills/web/api-design-rest",
           "license": "Apache-2.0",
-          "version": "v1",
+          "version": "v1.1",
           "publisher": "carthworks",
-          "tags": []
+          "tags": [
+              "rest",
+              "api-design",
+              "http",
+              "openapi",
+              "pagination",
+              "web"
+          ]
       },
       {
           "name": "developer-console-signature",
@@ -1365,7 +1426,7 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "category": "web",
           "path": "skills/web/developer-console-signature",
           "license": "Apache-2.0",
-          "version": "v1",
+          "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
               "console",
@@ -1382,7 +1443,7 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "category": "web",
           "path": "skills/web/fullstack-refactor-and-audit",
           "license": "Apache-2.0",
-          "version": "v1",
+          "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
               "refactor",
@@ -1400,7 +1461,7 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "category": "web",
           "path": "skills/web/living-blueprint-tracker",
           "license": "Apache-2.0",
-          "version": "v1",
+          "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
               "vibe-coding",
@@ -1418,9 +1479,16 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "category": "web",
           "path": "skills/web/nextjs-performance",
           "license": "Apache-2.0",
-          "version": "v1",
+          "version": "v1.1",
           "publisher": "carthworks",
-          "tags": []
+          "tags": [
+              "nextjs",
+              "performance",
+              "core-web-vitals",
+              "bundle-size",
+              "caching",
+              "web"
+          ]
       },
       {
           "name": "production-web-app-launch",
@@ -1428,17 +1496,25 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "category": "web",
           "path": "skills/web/production-web-app-launch",
           "license": "Apache-2.0",
-          "version": "v1",
+          "version": "v1.1",
           "publisher": "carthworks",
-          "tags": []
+          "tags": [
+              "launch",
+              "production-readiness",
+              "audit",
+              "seo",
+              "accessibility",
+              "security",
+              "web"
+          ]
       },
       {
           "name": "vibe-ui-delight",
-          "description": "Inject modern UI/UX polish, micro-interactions, responsive mobile patterns, toast notifications, loading skeletons, empty states, and tactile feedback into rap…",
+          "description": "Injects modern UI/UX polish, micro-interactions, responsive mobile patterns, toast notifications, loading skeletons, empty states, visual depth, and tactile fe…",
           "category": "web",
           "path": "skills/web/vibe-ui-delight",
           "license": "Apache-2.0",
-          "version": "v1",
+          "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
               "vibe-coding",
@@ -1458,7 +1534,7 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "category": "web",
           "path": "skills/web/web-trust-and-compliance",
           "license": "Apache-2.0",
-          "version": "v1",
+          "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
               "compliance",
