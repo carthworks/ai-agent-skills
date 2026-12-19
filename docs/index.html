@@ -61,6 +61,7 @@
       --cat-security: #ef4444;
       --cat-ai-security: #ef4444;
       --cat-vibe-code: #a855f7;
+      --cat-python: #eab308;
     }
 
     [data-theme="middle"] {
@@ -94,6 +95,7 @@
       --cat-security: #f87171;
       --cat-ai-security: #f87171;
       --cat-vibe-code: #c084fc;
+      --cat-python: #facc15;
     }
 
     [data-theme="light"] {
@@ -127,6 +129,7 @@
       --cat-security: #dc2626;
       --cat-ai-security: #dc2626;
       --cat-vibe-code: #9333ea;
+      --cat-python: #ca8a04;
     }
 
     html {
@@ -142,10 +145,13 @@
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* ── Header ─────────────────────────────────────────── */
+    /* ── Header (Sleek Single-Row Top Bar) ──────────────── */
     header {
       border-bottom: 1px solid var(--border);
-      padding: 10px 0;
+      padding: 0;
+      height: 60px;
+      display: flex;
+      align-items: center;
       position: sticky;
       top: 0;
       background: var(--header-bg);
@@ -155,6 +161,7 @@
     }
 
     .header-container {
+      width: 100%;
       max-width: 1560px;
       margin: 0 auto;
       padding: 0 24px;
@@ -162,70 +169,117 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
 
     .logo {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       text-decoration: none;
       flex-shrink: 0;
     }
 
     .logo-icon {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
+      font-size: 15px;
     }
 
     .logo-text {
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       color: var(--text);
       letter-spacing: -0.02em;
+      white-space: nowrap;
     }
 
     .logo-text span {
       color: var(--accent);
     }
 
-    .header-stats-strip {
+    /* ── Primary Top-Bar Horizontal Pill Nav ────────────── */
+    .top-tab-nav {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 0.78rem;
-      color: var(--text-dim);
-    }
-
-    .stat-pill {
+      gap: 4px;
       background: var(--surface2);
       border: 1px solid var(--border);
-      padding: 3px 9px;
-      border-radius: 16px;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      border-radius: 10px;
+      padding: 3px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      min-width: 0;
     }
 
-    .stat-pill strong {
-      color: var(--accent-2);
+    .top-tab-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-dim);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(139, 92, 246, 0.08);
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      border-color: var(--border-h);
+      color: var(--tab-active-text);
+      box-shadow: 0 2px 8px rgba(139, 92, 246, 0.18);
+    }
+
+    [data-theme="light"] .tab-btn.active {
+      background: #ffffff;
+      color: #5b21b6;
+      border-color: var(--accent);
+      box-shadow: 0 1px 6px rgba(124, 58, 237, 0.16);
+    }
+
+    .tab-count {
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.67rem;
       font-family: 'JetBrains Mono', monospace;
+      background: rgba(6, 182, 212, 0.12);
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(139, 92, 246, 0.16);
+      color: var(--accent);
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
-    /* ── Theme Switcher ─────────────────────────────────── */
+    /* ── Theme Switcher (Compact Icon Pills) ────────────── */
     .theme-switch-group {
       display: inline-flex;
       align-items: center;
@@ -240,17 +294,15 @@
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-dim);
-      padding: 4px 8px;
+      width: 28px;
+      height: 26px;
       border-radius: 6px;
-      font-size: 0.74rem;
-      font-weight: 500;
-      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
       transition: all 0.16s ease;
-      line-height: 1;
     }
 
     .theme-btn:hover {
@@ -261,37 +313,38 @@
       background: var(--surface);
       color: var(--accent);
       border-color: var(--border-h);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
-      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
     }
 
     .btn-ghost {
-      padding: 6px 12px;
+      padding: 6px 10px;
       border-radius: 7px;
       border: 1px solid var(--border);
       background: transparent;
       color: var(--text-dim);
-      font-size: 0.78rem;
+      font-size: 0.77rem;
+      font-weight: 500;
       font-family: 'Inter', sans-serif;
       cursor: pointer;
       text-decoration: none;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 5px;
+      white-space: nowrap;
       transition: all 0.18s;
     }
 
     .btn-ghost:hover {
       border-color: var(--border-h);
       color: var(--text);
-      background: rgba(139, 92, 246, 0.06);
+      background: rgba(139, 92, 246, 0.08);
     }
 
     .btn-coffee {
       color: #fbbf24;
-      border-color: rgba(245, 158, 11, 0.4);
+      border-color: rgba(245, 158, 11, 0.35);
       background: rgba(245, 158, 11, 0.08);
-      font-weight: 500;
+      padding: 6px 9px;
     }
 
     .btn-coffee:hover {
@@ -300,34 +353,34 @@
       color: #fef08a;
     }
 
-    /* ── App Layout (2 Columns: 1/3 Sidebar + 2/3 Main) ─── */
+    /* ── App Layout (Slim 316px Sidebar + Wide Grid) ────── */
     .app-layout {
       max-width: 1560px;
       margin: 18px auto 40px;
       padding: 0 24px;
       display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 24px;
+      grid-template-columns: 316px minmax(0, 1fr);
+      gap: 22px;
       align-items: start;
     }
 
-    /* ── Sidebar (1/3 Width) ────────────────────────────── */
+    /* ── Sidebar ────────────────────────────────────────── */
     .sidebar-panel {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       position: sticky;
-      top: 68px;
+      top: 76px;
     }
 
     .sidebar-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 18px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       position: relative;
       overflow: hidden;
       transition: border-color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
@@ -335,7 +388,7 @@
 
     .hero-canvas-wrap {
       width: 100%;
-      height: 195px;
+      height: 158px;
       border-radius: 10px;
       position: relative;
       overflow: hidden;
@@ -465,62 +518,101 @@
       color: var(--green);
     }
 
-    /* ── Tab Switcher (Vertical Navigation) ──────────────── */
-    .tab-nav {
+    /* ── Sidebar Vertical Category Menu ─────────────────── */
+    .sidebar-categories {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      width: 100%;
+      gap: 4px;
     }
 
-    .tab-btn {
-      padding: 9px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+    .sidebar-section-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-mute);
+      padding: 2px 8px 6px;
+    }
+
+    .cat-menu-item {
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
       color: var(--text-dim);
       font-family: 'Inter', sans-serif;
-      font-size: 0.86rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 500;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: all 0.18s;
-      width: 100%;
+      transition: all 0.14s ease;
+      text-align: left;
     }
 
-    .tab-btn:hover {
-      border-color: var(--border-h);
+    .cat-menu-item:hover {
       color: var(--text);
-      background: rgba(139, 92, 246, 0.06);
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(6, 182, 212, 0.22));
-      border-color: var(--accent);
-      color: var(--tab-active-text);
-      box-shadow: 0 0 16px rgba(139, 92, 246, 0.2);
-    }
-
-    [data-theme="light"] .tab-btn.active {
-      background: #ede9fe;
-      color: #5b21b6;
-      border-color: var(--accent);
-      box-shadow: 0 2px 8px rgba(124, 58, 237, 0.12);
-    }
-
-    .tab-count {
-      padding: 1px 7px;
-      border-radius: 10px;
-      font-size: 0.7rem;
       background: var(--surface2);
-      border: 1px solid var(--border);
-      color: var(--accent-2);
-      font-weight: 700;
     }
 
-    /* ── Menu Explainer Banner (2-Line Info) ─────────────── */
+    .cat-menu-item.active {
+      color: var(--text);
+      background: rgba(139, 92, 246, 0.12);
+      border-color: var(--border-h);
+      font-weight: 600;
+    }
+
+    .cat-menu-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cat-menu-count {
+      font-size: 0.68rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-dim);
+      background: var(--surface2);
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .cat-menu-item.active .cat-menu-count {
+      color: var(--accent-2);
+      border-color: rgba(6, 182, 212, 0.3);
+    }
+
+    .stats-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .stat-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      font-size: 0.62rem;
+      color: var(--text-mute);
+    }
+
+    .stat-mini strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent-2);
+    }
+
+    /* ── Menu Explainer Banner (Compact) ────────────────── */
     .menu-explainer-banner {
       background: var(--surface2);
       border: 1px solid var(--border);
@@ -581,38 +673,83 @@
     }
 
     .content-toolbar {
-      background: var(--surface);
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 14px;
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
+      position: sticky;
+      top: 72px;
+      z-index: 40;
     }
 
     .content-search {
       flex: 1;
       min-width: 220px;
       position: relative;
+      display: flex;
+      align-items: center;
     }
 
     .content-search input {
       width: 100%;
-      padding: 8px 12px 8px 34px;
+      padding: 8px 34px 8px 34px;
       background: var(--surface2);
       border: 1px solid var(--border);
-      border-radius: 7px;
+      border-radius: 8px;
       color: var(--text);
       font-family: 'Inter', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .content-search input:focus {
       border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.14);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      color: var(--text-mute);
+      cursor: pointer;
+      font-size: 0.78rem;
+      padding: 2px 5px;
+      border-radius: 4px;
+      display: none;
+    }
+
+    .search-clear:hover {
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .results-pill {
+      font-size: 0.74rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-dim);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .mobile-filters {
+      display: none;
+      width: 100%;
     }
 
     .content-search input::placeholder {
@@ -1050,8 +1187,41 @@
       cursor: pointer;
     }
 
+    /* ── Priority Pills (Rules) ─────────────────────────── */
+    .priority-pill {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .priority-critical { background: rgba(239,68,68,0.16); color: #f87171; border-color: rgba(239,68,68,0.35); }
+    .priority-high { background: rgba(245,158,11,0.16); color: #fbbf24; border-color: rgba(245,158,11,0.35); }
+    .priority-medium { background: rgba(6,182,212,0.14); color: #22d3ee; border-color: rgba(6,182,212,0.3); }
+
     /* ── Responsive ─────────────────────────────────────── */
+    @media (max-width: 1100px) {
+      .btn-label-desktop { display: none; }
+    }
+
     @media (max-width: 980px) {
+      header {
+        height: auto;
+        padding: 10px 0;
+      }
+
+      .header-container {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .top-tab-nav {
+        order: 3;
+        width: 100%;
+      }
+
       .app-layout {
         grid-template-columns: 1fr;
       }
@@ -1060,17 +1230,17 @@
         position: static;
       }
 
-      .tab-nav {
-        flex-direction: row;
-        flex-wrap: wrap;
-      }
-
-      .tab-btn {
-        width: auto;
-      }
-
-      .header-stats-strip {
+      .sidebar-categories {
         display: none;
+      }
+
+      .mobile-filters {
+        display: flex;
+      }
+
+      .content-toolbar {
+        top: 0;
+        position: static;
       }
     }
   </style>
@@ -1078,145 +1248,128 @@
 
 <body>
 
-  <!-- Header -->
+  <!-- Header (Sleek Single-Row Top Bar) -->
   <header>
     <div class="header-container">
-      <a href="https://github.com/carthworks/ai-agent-skills" class="logo">
-        <div class="logo-icon">🧠</div>
+      <a href="https://github.com/carthworks/ai-agent-skills" class="logo" aria-label="Developer Agent Stack Home">
+        <div class="logo-icon" aria-hidden="true">🧠</div>
         <span class="logo-text">developer-<span>agent-stack</span></span>
       </a>
 
-      <div class="header-stats-strip">
-        <span class="stat-pill">🧠 Skills: <strong id="stat-skills">22</strong></span>
-        <span class="stat-pill">🔌 MCPs: <strong id="stat-mcps">12</strong></span>
-        <span class="stat-pill">🤖 Agents: <strong id="stat-agents">3</strong></span>
-        <span class="stat-pill">📜 Rules: <strong id="stat-rules">5</strong></span>
-        <span class="stat-pill">📦 Plugins: <strong id="stat-plugins">3</strong></span>
-      </div>
+      <nav class="top-tab-nav" role="tablist" aria-label="Component categories">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" id="tab-skills" onclick="switchTab('skills')">
+          <span>🧠 Skills</span> <span class="tab-count" id="count-skills">28</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-mcps" onclick="switchTab('mcps')">
+          <span>🔌 MCPs</span> <span class="tab-count" id="count-mcps">12</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-agents" onclick="switchTab('agents')">
+          <span>🤖 Agents</span> <span class="tab-count" id="count-agents">3</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-rules" onclick="switchTab('rules')">
+          <span>📜 Rules</span> <span class="tab-count" id="count-rules">5</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-plugins" onclick="switchTab('plugins')">
+          <span>📦 Plugins</span> <span class="tab-count" id="count-plugins">6</span>
+        </button>
+      </nav>
 
       <div class="header-actions">
         <div class="theme-switch-group" role="group" aria-label="Theme selector">
-          <button class="theme-btn active" id="theme-btn-dark" onclick="setTheme('dark')" title="Dark Theme">🌙
-            Dark</button>
-          <button class="theme-btn" id="theme-btn-middle" onclick="setTheme('middle')"
-            title="Middle / Twilight Theme">🌓 Middle</button>
-          <button class="theme-btn" id="theme-btn-light" onclick="setTheme('light')" title="Light Theme">☀️
-            Light</button>
+          <button type="button" class="theme-btn active" id="theme-btn-dark" onclick="setTheme('dark')" aria-label="Dark Theme" title="Dark Theme">🌙</button>
+          <button type="button" class="theme-btn" id="theme-btn-middle" onclick="setTheme('middle')" aria-label="Twilight Theme" title="Middle / Twilight Theme">🌓</button>
+          <button type="button" class="theme-btn" id="theme-btn-light" onclick="setTheme('light')" aria-label="Light Theme" title="Light Theme">☀️</button>
         </div>
-        <button class="btn-ghost" onclick="openMcpModal()" title="How to Use MCP Servers & CLIs">
-          🔌 MCP Guide
+        <button type="button" class="btn-ghost" onclick="openMcpModal()" title="How to Use MCP Servers & CLIs">
+          <span>🔌</span><span class="btn-label-desktop">MCP Guide</span>
         </button>
-        <a href="https://github.com/carthworks/ai-agent-skills" class="btn-ghost" target="_blank" rel="noopener">
-          ⭐ Star
+        <a href="https://github.com/carthworks/ai-agent-skills/blob/main/docs/ARCHITECTURE.md" class="btn-ghost" target="_blank" rel="noopener" title="Architecture & Documentation">
+          <span>📘</span><span class="btn-label-desktop">Docs</span>
         </a>
-        <a href="https://github.com/carthworks/ai-agent-skills/blob/main/CONTRIBUTING.md" class="btn-ghost"
-          target="_blank" rel="noopener">
-          + Contribute
+        <a href="https://github.com/carthworks/ai-agent-skills" class="btn-ghost" target="_blank" rel="noopener" title="View on GitHub">
+          <span>⭐</span><span class="btn-label-desktop">GitHub</span>
         </a>
-        <a href="https://buymeacoffee.com/tkarthikeyw" class="btn-ghost btn-coffee" target="_blank" rel="noopener"
-          title="Support development with a $2 coffee">
-          ☕ Buy Me a Coffee
+        <a href="https://buymeacoffee.com/tkarthikeyw" class="btn-ghost btn-coffee" target="_blank" rel="noopener" aria-label="Buy Me a Coffee" title="Support development with a $2 coffee">
+          ☕
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Main App Layout (2-Column Single Fold) -->
+  <!-- Main App Layout (Slim Sidebar + Wide Grid) -->
   <div class="app-layout">
 
-    <!-- LEFT COLUMN (1/3 Width) -->
+    <!-- LEFT SIDEBAR -->
     <aside class="sidebar-panel">
 
-      <!-- Hero & Install Box -->
+      <!-- Hero & Quick Install -->
       <div class="sidebar-card" id="hero-sidebar-card">
         <div class="hero-canvas-wrap" id="hero-canvas-wrap" title="Drag to rotate 3D Cyber Globe">
           <canvas id="hero-globe-canvas"></canvas>
           <div class="hero-canvas-hud">
             <span class="hud-tag" id="hud-color-name">✦ Electric Indigo</span>
-            <span class="hud-hint">👆 Drag to spin 3D</span>
+            <span class="hud-hint">👆 Drag to spin</span>
           </div>
         </div>
         <div class="hero-badge">✨ New Era Developer Stack</div>
         <h1>Supercharge Your AI Agent</h1>
-        <p>Modular reasoning skills, live MCP tools, specialist subagents, and guardrails for modern AI engineering.</p>
+        <p>Modular skills, live MCP tools, specialist subagents, guardrails, and fullstack plugin bundles.</p>
 
         <div class="hero-install">
-          <code
-            id="hero-cmd">bash -c "$(curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh)"</code>
-          <button class="copy-btn" onclick="copyHero(this)" title="Copy install command">📋</button>
+          <code id="hero-cmd">bash -c "$(curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh)"</code>
+          <button type="button" class="copy-btn" onclick="copyHero(this)" aria-label="Copy install command" title="Copy install command">📋</button>
+        </div>
+
+        <div class="stats-mini-grid" aria-label="Stack totals">
+          <div class="stat-mini"><strong id="stat-skills">28</strong><span>Skills</span></div>
+          <div class="stat-mini"><strong id="stat-mcps">12</strong><span>MCPs</span></div>
+          <div class="stat-mini"><strong id="stat-agents">3</strong><span>Agents</span></div>
+          <div class="stat-mini"><strong id="stat-rules">5</strong><span>Rules</span></div>
+          <div class="stat-mini"><strong id="stat-plugins">6</strong><span>Plugins</span></div>
         </div>
       </div>
 
-      <!-- Tab Navigation (Vertical Menu) -->
-      <nav class="tab-nav">
-        <button class="tab-btn active" id="tab-skills" onclick="switchTab('skills')">
-          <nav class="tab-nav" role="tablist" aria-label="Component categories">
-            <button class="tab-btn active" role="tab" aria-selected="true" id="tab-skills"
-              onclick="switchTab('skills')">
-              <span>🧠 Skills</span> <span class="tab-count" id="count-skills">22</span>
-            </button>
-            <button class="tab-btn" id="tab-mcps" onclick="switchTab('mcps')">
-              <button class="tab-btn" role="tab" aria-selected="false" id="tab-mcps" onclick="switchTab('mcps')">
-                <span>🔌 MCP Servers</span> <span class="tab-count" id="count-mcps">12</span>
-              </button>
-              <button class="tab-btn" id="tab-agents" onclick="switchTab('agents')">
-                <button class="tab-btn" role="tab" aria-selected="false" id="tab-agents" onclick="switchTab('agents')">
-                  <span>🤖 Specialist Subagents</span> <span class="tab-count" id="count-agents">3</span>
-                </button>
-                <button class="tab-btn" id="tab-rules" onclick="switchTab('rules')">
-                  <button class="tab-btn" role="tab" aria-selected="false" id="tab-rules" onclick="switchTab('rules')">
-                    <span>📜 Behavioral Rules</span> <span class="tab-count" id="count-rules">5</span>
-                  </button>
-                  <button class="tab-btn" id="tab-plugins" onclick="switchTab('plugins')">
-                    <button class="tab-btn" role="tab" aria-selected="false" id="tab-plugins"
-                      onclick="switchTab('plugins')">
-                      <span>📦 Composite Plugins</span> <span class="tab-count" id="count-plugins">3</span>
-                    </button>
-          </nav>
+      <!-- Vertical Category Navigation (Desktop) -->
+      <div class="sidebar-categories" id="sidebar-filters" aria-label="Category filter">
+        <div class="sidebar-section-label">Categories</div>
+      </div>
 
-          <!-- 2-Line Menu Explainer -->
-          <div class="menu-explainer-banner" id="menu-explainer">
-            <div class="explainer-title" id="explainer-title">🧠 Skills (Workflow Playbooks & Reasoning Checklists)
-            </div>
-            <div class="explainer-line">
-              <span class="explainer-label">What it is:</span>
-              <span id="explainer-what">Modular markdown playbooks (<code class="explainer-code">SKILL.md</code>) that
-                teach
-                your AI agent domain-specific reasoning, standards, and checklists.</span>
-            </div>
-            <div class="explainer-line">
-              <span class="explainer-label">How to use:</span>
-              <span id="explainer-how">Drop into <code class="explainer-code">.agents/skills/&lt;name&gt;/</code> in
-                your
-                project — your agent automatically discovers and applies them on relevant tasks.</span>
-            </div>
-          </div>
+      <!-- Compact Active Tab Explainer -->
+      <div class="menu-explainer-banner" id="menu-explainer">
+        <div class="explainer-title" id="explainer-title">🧠 Skills (Workflow Playbooks &amp; Checklists)</div>
+        <div class="explainer-line">
+          <span class="explainer-label">What:</span>
+          <span id="explainer-what">Modular markdown playbooks (<code class="explainer-code">SKILL.md</code>) with progressive <code class="explainer-code">references/</code>.</span>
+        </div>
+        <div class="explainer-line">
+          <span class="explainer-label">Use:</span>
+          <span id="explainer-how">Drop into <code class="explainer-code">.agents/skills/&lt;name&gt;/</code> — your agent loads them on demand.</span>
+        </div>
+      </div>
 
     </aside>
 
-    <!-- RIGHT COLUMN (2/3 Width - Body Content & Grid) -->
+    <!-- RIGHT CONTENT AREA -->
     <main class="content-panel">
 
-      <!-- Content Toolbar: Search & Filter Chips -->
+      <!-- Sticky Search Toolbar -->
       <div class="content-toolbar">
         <div class="content-search">
-          <span class="search-icon">🔍</span>
-          <input id="search" type="search" placeholder="Search skills, MCPs, agents, rules, plugins…" <input id="search"
-            type="search" aria-label="Search skills, MCPs, agents, rules, and plugins"
-            placeholder="Search skills, MCPs, agents, rules, plugins…" autocomplete="off" />
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input id="search" type="search" aria-label="Search skills, MCPs, agents, rules, and plugins" placeholder="Search skills, MCPs, agents, rules, plugins…  (press /)" autocomplete="off" />
+          <button type="button" class="search-clear" id="search-clear" onclick="clearSearch()" aria-label="Clear search">✕</button>
         </div>
+        <span class="results-pill" id="results-pill">28 / 28</span>
 
-        <div class="filters" id="filters">
+        <div class="filters mobile-filters" id="filters">
           <span class="filter-label">Category:</span>
-          <button class="filter-chip active" data-cat="all" onclick="setFilter('all', this)">All</button>
+          <button type="button" class="filter-chip active" data-cat="all" onclick="setFilter('all', this)">All</button>
         </div>
       </div>
 
       <!-- MCP Quick Help Banner (Shown in MCP tab) -->
       <div id="mcp-banner" style="display:none;">
         <span>💡 Need help connecting MCP servers to your agent?</span>
-        <a href="javascript:void(0)" onclick="openMcpModal()"
-          style="color:var(--accent-2); font-weight:600; text-decoration:underline;">How to Use MCP Servers & CLIs ↗</a>
         <button type="button" class="link-btn" onclick="openMcpModal()">How to Use MCP Servers &amp; CLIs ↗</button>
       </div>
 
@@ -1234,24 +1387,13 @@
   </div>
 
   <!-- MCP Guide Modal -->
-  <div class="modal-overlay" id="mcp-modal" onclick="closeMcpModalOnBackdrop(event)">
-    <div class="modal-overlay" id="mcp-modal" role="dialog" aria-modal="true" aria-labelledby="mcp-modal-title"
-      onclick="closeMcpModalOnBackdrop(event)">
-      <div class="modal">
-        <button class="modal-close" onclick="closeMcpModal()" title="Close modal">✕</button>
-        <h2>🔌 How to Use MCP Servers & CLIs</h2>
-        <button type="button" class="modal-close" onclick="closeMcpModal()" aria-label="Close modal"
-          title="Close modal">✕</button>
-        <h2 id="mcp-modal-title">🔌 How to Use MCP Servers &amp; CLIs</h2>
-        <p>The <strong>Model Context Protocol (MCP)</strong> connects your AI coding agent directly to live databases,
-          web
-          browsers, API endpoints, and cloud infrastructure.</p>
+  <div class="modal-overlay" id="mcp-modal" role="dialog" aria-modal="true" aria-labelledby="mcp-modal-title" onclick="closeMcpModalOnBackdrop(event)">
+    <div class="modal">
+      <button type="button" class="modal-close" onclick="closeMcpModal()" aria-label="Close modal" title="Close modal">✕</button>
+      <h2 id="mcp-modal-title">🔌 How to Use MCP Servers &amp; CLIs</h2>
+      <p>The <strong>Model Context Protocol (MCP)</strong> connects your AI coding agent directly to live databases, web browsers, API endpoints, and cloud infrastructure.</p>
 
-        <div class="modal-section">
-          <h3>⚡ 1. Direct Terminal & CLI Execution</h3>
-          <p>Test or run any MCP server on demand with no manual installation:</p>
-          <pre><code># Node.js MCP Servers (Node 18+)
-npx -y @modelcontextprotocol/server-github
+      <div class="modal-section">
         <h3>⚡ 1. Direct Terminal &amp; CLI Execution</h3>
         <p>Test or run any MCP server on demand (always pass secrets via environment variables, never CLI flags):</p>
         <pre><code># Official sandboxed GitHub MCP server (Docker)
@@ -1264,15 +1406,13 @@ npx -y chrome-devtools-mcp
 
 # Python MCP Servers via uvx
 uvx mcp-server-fetch
-uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
-          SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
-        </div>
+SENTRY_AUTH_TOKEN=&lt;YOUR_TOKEN&gt; uvx mcp-server-sentry</code></pre>
+      </div>
 
-        <div class="modal-section">
-          <h3>🛠️ 2. Agent Configuration Presets</h3>
-          <p>Click <strong>📋 Config</strong> on any MCP card to copy the JSON snippet, then paste it into your agent's
-            config:</p>
-          <pre><code>// Antigravity IDE: .agents/mcp_config.json
+      <div class="modal-section">
+        <h3>🛠️ 2. Agent Configuration Presets</h3>
+        <p>Click <strong>📋 Config</strong> on any MCP card to copy the JSON snippet, then paste it into your agent's config:</p>
+        <pre><code>// Antigravity IDE: .agents/mcp_config.json
 // Claude Desktop: claude_desktop_config.json
 // Cursor: Settings → Features → MCP
 {
@@ -1285,9 +1425,6 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
       "command": "npx",
       "args": ["-y", "chrome-devtools-mcp"]
     },
-    "postgres": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-postgres", "postgresql://user:pass@localhost:5432/mydb"]
     "sentry": {
       "command": "uvx",
       "args": ["mcp-server-sentry"],
@@ -1295,48 +1432,36 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
     }
   }
 }</code></pre>
-        </div>
+      </div>
 
-        <div class="modal-section"
-          style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-          <span style="font-size:0.82rem; color:var(--text-dim);">Read full documentation and setup guide on
-            GitHub:</span>
-          <a class="modal-cta" href="https://github.com/carthworks/ai-agent-skills" target="_blank" rel="noopener">
-            View Full Guide on GitHub ↗
-          </a>
-        </div>
+      <div class="modal-section" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <span style="font-size:0.82rem; color:var(--text-dim);">Read full documentation and setup guide on GitHub:</span>
+        <a class="modal-cta" href="https://github.com/carthworks/ai-agent-skills" target="_blank" rel="noopener">
+          View Full Guide on GitHub ↗
+        </a>
       </div>
     </div>
+  </div>
 
-    <!-- Footer -->
-    <footer>
-      <div class="header-container" style="justify-content:center; flex-direction:column; gap:8px;">
-        <div
-          style="display:flex; align-items:center; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:4px;">
-          <a href="https://buymeacoffee.com/tkarthikeyw" target="_blank" rel="noopener"
-            style="display:inline-flex; align-items:center; gap:6px; background:#ffdd00; color:#000000; padding:6px 14px; border-radius:8px; font-weight:600; font-size:0.82rem; text-decoration:none;">
-            <img src="https://cdn.buymeacoffee.com/buttons/bmc-new-btn-logo.svg" alt="Coffee"
-              style="width:16px; height:16px;">
-            <span>Buy Me a Coffee ($2)</span>
-          </a>
-        </div>
-        <p>
-          Built by <a href="https://github.com/carthworks" target="_blank">@carthworks</a> ·
-          <a href="https://github.com/carthworks/ai-agent-skills" target="_blank">GitHub</a> ·
-          <a href="https://github.com/carthworks/ai-agent-skills/blob/main/CONTRIBUTING.md"
-            target="_blank">Contribute</a>
-          Built by <a href="https://github.com/carthworks" target="_blank" rel="noopener">@carthworks</a> ·
-          <a href="https://github.com/carthworks/ai-agent-skills" target="_blank" rel="noopener">GitHub</a> ·
-          <a href="https://github.com/carthworks/ai-agent-skills/blob/main/docs/ARCHITECTURE.md" target="_blank"
-            rel="noopener">Architecture</a> ·
-          <a href="https://github.com/carthworks/ai-agent-skills/blob/main/CONTRIBUTING.md" target="_blank"
-            rel="noopener">Contribute</a>
-          ·
-          Apache-2.0
-        </p>
-        <p style="color:var(--text-mute)"><em>Supercharging the next generation of software engineering.</em></p>
+  <!-- Footer -->
+  <footer>
+    <div class="header-container" style="justify-content:center; flex-direction:column; gap:8px;">
+      <div style="display:flex; align-items:center; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:4px;">
+        <a href="https://buymeacoffee.com/tkarthikeyw" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:6px; background:#ffdd00; color:#000000; padding:6px 14px; border-radius:8px; font-weight:600; font-size:0.82rem; text-decoration:none;">
+          <img src="https://cdn.buymeacoffee.com/buttons/bmc-new-btn-logo.svg" alt="Coffee" style="width:16px; height:16px;">
+          <span>Buy Me a Coffee ($2)</span>
+        </a>
       </div>
-    </footer>
+      <p>
+        Built by <a href="https://github.com/carthworks" target="_blank" rel="noopener">@carthworks</a> ·
+        <a href="https://github.com/carthworks/ai-agent-skills" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://github.com/carthworks/ai-agent-skills/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Architecture</a> ·
+        <a href="https://github.com/carthworks/ai-agent-skills/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute</a> ·
+        Apache-2.0
+      </p>
+      <p style="color:var(--text-mute)"><em>Supercharging the next generation of software engineering.</em></p>
+    </div>
+  </footer>
 
     <div class="toast" id="toast">✅ Copied!</div>
 
@@ -1356,6 +1481,7 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
         security: { bg: 'rgba(239,68,68,0.15)', text: '#f87171', border: 'rgba(239,68,68,0.3)' },
         'ai-security': { bg: 'rgba(239,68,68,0.15)', text: '#f87171', border: 'rgba(239,68,68,0.3)' },
         'vibe-code': { bg: 'rgba(168,85,247,0.15)', text: '#c084fc', border: 'rgba(168,85,247,0.3)' },
+        python: { bg: 'rgba(234,179,8,0.15)', text: '#facc15', border: 'rgba(234,179,8,0.3)' },
         review: { bg: 'rgba(139,92,246,0.15)', text: '#a78bfa', border: 'rgba(139,92,246,0.3)' },
         architecture: { bg: 'rgba(245,158,11,0.15)', text: '#fbbf24', border: 'rgba(245,158,11,0.3)' },
         efficiency: { bg: 'rgba(6,182,212,0.15)', text: '#22d3ee', border: 'rgba(6,182,212,0.3)' },
@@ -1369,8 +1495,8 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
       }
 
       // __INITIAL_SKILLS_START__
-      const INITIAL_SKILLS = [
-        {
+  const INITIAL_SKILLS = [
+      {
           "name": "agent-tool-guardrails",
           "description": "Guides designing and implementing security guardrails, permission scoping, and execution boundaries for autonomous AI agents and tool use. Covers principle of …",
           "category": "ai-security",
@@ -1379,14 +1505,14 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "agent-security",
-            "tool-use",
-            "blast-radius",
-            "execution-sandbox"
+              "agent-security",
+              "tool-use",
+              "blast-radius",
+              "execution-sandbox"
           ],
           "referencesCount": 0
-        },
-        {
+      },
+      {
           "name": "ai-security-quality-checks",
           "description": "Build and execute programmatic AI quality and security validation layers for LLM applications using deterministic checks, LLM-as-a-Judge evaluation, context en…",
           "category": "ai-security",
@@ -1395,14 +1521,14 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "ai-security",
-            "llm-evaluation",
-            "quality-checks",
-            "hallucination-detection"
+              "ai-security",
+              "llm-evaluation",
+              "quality-checks",
+              "hallucination-detection"
           ],
           "referencesCount": 3
-        },
-        {
+      },
+      {
           "name": "llm-red-teaming",
           "description": "Guides adversarial testing and red-teaming of LLM applications. Covers automated jailbreak generation, persona adoption, multi-turn elicitation, safety benchma…",
           "category": "ai-security",
@@ -1411,14 +1537,14 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "red-teaming",
-            "jailbreak-testing",
-            "ai-security",
-            "adversarial-testing"
+              "red-teaming",
+              "jailbreak-testing",
+              "ai-security",
+              "adversarial-testing"
           ],
           "referencesCount": 0
-        },
-        {
+      },
+      {
           "name": "owasp-llm-top-10",
           "description": "Comprehensive checklist and mitigation strategies for the OWASP Top 10 for Large Language Model Applications (LLM01 to LLM10). Use when conducting security aud…",
           "category": "ai-security",
@@ -1427,14 +1553,14 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "owasp-llm",
-            "ai-security",
-            "compliance",
-            "threat-modeling"
+              "owasp-llm",
+              "ai-security",
+              "compliance",
+              "threat-modeling"
           ],
           "referencesCount": 0
-        },
-        {
+      },
+      {
           "name": "prompt-injection-defense",
           "description": "Guides defense against direct and indirect prompt injections in LLM applications. Covers input sanitization, delimiter strategies, dual-LLM architectures, inst…",
           "category": "ai-security",
@@ -1443,14 +1569,14 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "prompt-injection",
-            "ai-security",
-            "guardrails",
-            "input-sanitization"
+              "prompt-injection",
+              "ai-security",
+              "guardrails",
+              "input-sanitization"
           ],
           "referencesCount": 0
-        },
-        {
+      },
+      {
           "name": "rag-data-leakage-prevention",
           "description": "Guides prevention of sensitive data leakage, PII exposure, and unauthorized cross-tenant data access in Retrieval-Augmented Generation (RAG) systems. Covers do…",
           "category": "ai-security",
@@ -1459,14 +1585,32 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "rag-security",
-            "data-leakage",
-            "pii-redaction",
-            "vector-database"
+              "rag-security",
+              "data-leakage",
+              "pii-redaction",
+              "vector-database"
           ],
           "referencesCount": 0
-        },
-        {
+      },
+      {
+          "name": "database-migrations-safety",
+          "description": "Guides safe, zero-downtime relational database schema migrations using the expand-and-contract pattern, concurrent index creation, NOT VALID constraints, lock …",
+          "category": "data",
+          "path": "skills/data/database-migrations-safety",
+          "license": "Apache-2.0",
+          "version": "v1",
+          "publisher": "carthworks",
+          "tags": [
+              "database",
+              "migrations",
+              "postgres",
+              "sql",
+              "zero-downtime",
+              "data"
+          ],
+          "referencesCount": 0
+      },
+      {
           "name": "code-review-checklist",
           "description": "Provides a structured, thorough code review checklist covering correctness, security, performance, tests, and maintainability. Use this skill whenever asked to…",
           "category": "devops",
@@ -1475,15 +1619,15 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "code-review",
-            "pull-request",
-            "quality",
-            "security",
-            "devops"
+              "code-review",
+              "pull-request",
+              "quality",
+              "security",
+              "devops"
           ],
           "referencesCount": 0
-        },
-        {
+      },
+      {
           "name": "dockerfile-best-practices",
           "description": "Guides writing secure, efficient, production-grade Dockerfiles and docker-compose files. Use when creating or reviewing a Dockerfile, docker-compose.yml, or .d…",
           "category": "devops",
@@ -1492,15 +1636,15 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "docker",
-            "containers",
-            "devops",
-            "security",
-            "performance"
+              "docker",
+              "containers",
+              "devops",
+              "security",
+              "performance"
           ],
           "referencesCount": 0
-        },
-        {
+      },
+      {
           "name": "git-commit-quality",
           "description": "Enforces high-quality git commit messages following Conventional Commits. Use this skill whenever the agent is about to run `git commit`, write a commit messag…",
           "category": "devops",
@@ -1509,14 +1653,14 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "git",
-            "conventional-commits",
-            "devops",
-            "workflow"
+              "git",
+              "conventional-commits",
+              "devops",
+              "workflow"
           ],
           "referencesCount": 0
-        },
-        {
+      },
+      {
           "name": "git-vibe-checkpoint",
           "description": "Automates micro-checkpoints, lightweight git stashes, branch snapshots, and one-command rollback points during rapid AI prototyping and vibe coding sessions. U…",
           "category": "devops",
@@ -1525,18 +1669,108 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "vibe-coding",
-            "git",
-            "checkpoint",
-            "rollback",
-            "safety",
-            "devops",
-            "version-control",
-            "undo"
+              "vibe-coding",
+              "git",
+              "checkpoint",
+              "rollback",
+              "safety",
+              "devops",
+              "version-control",
+              "undo"
           ],
           "referencesCount": 0
-        },
-        {
+      },
+      {
+          "name": "github-actions-security",
+          "description": "Guides hardening GitHub Actions workflows against supply-chain attacks, script injection, token over-privilege, and cache poisoning. Covers full SHA pinning, l…",
+          "category": "devops",
+          "path": "skills/devops/github-actions-security",
+          "license": "Apache-2.0",
+          "version": "v1",
+          "publisher": "carthworks",
+          "tags": [
+              "github-actions",
+              "ci-cd",
+              "devops",
+              "supply-chain",
+              "security"
+          ],
+          "referencesCount": 0
+      },
+      {
+          "name": "kubernetes-hardening",
+          "description": "Guides production security and reliability hardening for Kubernetes manifests and Helm charts. Covers Pod Security Standards (restricted profile), non-root exe…",
+          "category": "devops",
+          "path": "skills/devops/kubernetes-hardening",
+          "license": "Apache-2.0",
+          "version": "v1",
+          "publisher": "carthworks",
+          "tags": [
+              "kubernetes",
+              "k8s",
+              "containers",
+              "security",
+              "devops",
+              "infra"
+          ],
+          "referencesCount": 0
+      },
+      {
+          "name": "observability-and-logging",
+          "description": "Guides production observability: structured JSON logging, correlation and trace IDs, OpenTelemetry instrumentation, RED/USE metrics, PII/secret redaction, heal…",
+          "category": "devops",
+          "path": "skills/devops/observability-and-logging",
+          "license": "Apache-2.0",
+          "version": "v1",
+          "publisher": "carthworks",
+          "tags": [
+              "observability",
+              "logging",
+              "opentelemetry",
+              "tracing",
+              "monitoring",
+              "devops"
+          ],
+          "referencesCount": 0
+      },
+      {
+          "name": "python-modern-tooling",
+          "description": "Guides modern Python project setup and quality standards using uv, pyproject.toml, ruff (linting & formatting), strict mypy/pyright typing, Pydantic v2 boundar…",
+          "category": "python",
+          "path": "skills/python/python-modern-tooling",
+          "license": "Apache-2.0",
+          "version": "v1",
+          "publisher": "carthworks",
+          "tags": [
+              "python",
+              "uv",
+              "ruff",
+              "pydantic",
+              "typing",
+              "tooling"
+          ],
+          "referencesCount": 0
+      },
+      {
+          "name": "auth-and-session-security",
+          "description": "Guides secure implementation and auditing of authentication, OAuth2/OIDC PKCE, sessions, JWT handling, cookie flags, CSRF defense, password hashing, MFA, RBAC/…",
+          "category": "safety",
+          "path": "skills/safety/auth-and-session-security",
+          "license": "Apache-2.0",
+          "version": "v1",
+          "publisher": "carthworks",
+          "tags": [
+              "security",
+              "auth",
+              "oauth2",
+              "jwt",
+              "sessions",
+              "rbac",
+              "web"
+          ],
+          "referencesCount": 0
+      },
+      {
           "name": "env-secret-safety",
           "description": "Prevents hardcoded secrets, API keys, passwords, and credentials in source code. Use this skill whenever the agent is writing code that connects to external se…",
           "category": "safety",
@@ -1545,15 +1779,15 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "security",
-            "secrets",
-            "env",
-            "credentials",
-            "git-safety"
+              "security",
+              "secrets",
+              "env",
+              "credentials",
+              "git-safety"
           ],
           "referencesCount": 0
-        },
-        {
+      },
+      {
           "name": "test-coverage-guidance",
           "description": "Guides what, when, and how to test code — choosing between unit, integration, and end-to-end tests. Use when writing tests, deciding test strategy, setting up …",
           "category": "testing",
@@ -1562,16 +1796,16 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "testing",
-            "unit-tests",
-            "integration-tests",
-            "e2e",
-            "qa",
-            "ci"
+              "testing",
+              "unit-tests",
+              "integration-tests",
+              "e2e",
+              "qa",
+              "ci"
           ],
           "referencesCount": 0
-        },
-        {
+      },
+      {
           "name": "typescript-strict-mode",
           "description": "Enforces TypeScript strict mode configuration and type-safe coding patterns. Use when setting up a TypeScript project, reviewing tsconfig.json, fixing type err…",
           "category": "typescript",
@@ -1580,15 +1814,15 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "typescript",
-            "type-safety",
-            "strict-mode",
-            "tsconfig",
-            "zod"
+              "typescript",
+              "type-safety",
+              "strict-mode",
+              "tsconfig",
+              "zod"
           ],
           "referencesCount": 0
-        },
-        {
+      },
+      {
           "name": "vibe-coding-documentation",
           "description": "Enforces clear documentation, useful code comments, meaningful test cases, and project traceability during AI-assisted software development. Use when creating,…",
           "category": "vibe-code",
@@ -1597,16 +1831,16 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "version": "v1",
           "publisher": "carthworks",
           "tags": [
-            "vibe-coding",
-            "documentation",
-            "testing",
-            "traceability",
-            "handoff",
-            "changelog"
+              "vibe-coding",
+              "documentation",
+              "testing",
+              "traceability",
+              "handoff",
+              "changelog"
           ],
           "referencesCount": 2
-        },
-        {
+      },
+      {
           "name": "api-design-rest",
           "description": "Guides designing clean, consistent, and developer-friendly REST APIs. Use when creating new API endpoints, reviewing API contracts, writing OpenAPI/Swagger spe…",
           "category": "web",
@@ -1615,16 +1849,16 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "rest",
-            "api-design",
-            "http",
-            "openapi",
-            "pagination",
-            "web"
+              "rest",
+              "api-design",
+              "http",
+              "openapi",
+              "pagination",
+              "web"
           ],
           "referencesCount": 0
-        },
-        {
+      },
+      {
           "name": "developer-console-signature",
           "description": "Inject styled developer signatures, author branding, project metadata, ASCII art, easter eggs, security contact information, and interactive DevTools inspectio…",
           "category": "web",
@@ -1633,16 +1867,16 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "console",
-            "branding",
-            "developer-signature",
-            "easter-egg",
-            "web",
-            "devtools"
+              "console",
+              "branding",
+              "developer-signature",
+              "easter-egg",
+              "web",
+              "devtools"
           ],
           "referencesCount": 0
-        },
-        {
+      },
+      {
           "name": "fullstack-refactor-and-audit",
           "description": "Architectural refactoring, security and QA auditing, and performance hardening for fullstack projects. Activates when asked to restructure a backend into a mod…",
           "category": "web",
@@ -1651,17 +1885,17 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "refactor",
-            "security-audit",
-            "code-splitting",
-            "architecture",
-            "qa-audit",
-            "performance",
-            "fullstack"
+              "refactor",
+              "security-audit",
+              "code-splitting",
+              "architecture",
+              "qa-audit",
+              "performance",
+              "fullstack"
           ],
           "referencesCount": 4
-        },
-        {
+      },
+      {
           "name": "living-blueprint-tracker",
           "description": "Maintains and synchronizes a lightweight, token-efficient living blueprint (.app-spec.md or ARCHITECTURE.md) during fast-paced AI vibe coding sessions. Use whe…",
           "category": "web",
@@ -1670,17 +1904,17 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "vibe-coding",
-            "blueprint",
-            "spec-driven",
-            "context-retention",
-            "architecture",
-            "state-tracking",
-            "agent-memory"
+              "vibe-coding",
+              "blueprint",
+              "spec-driven",
+              "context-retention",
+              "architecture",
+              "state-tracking",
+              "agent-memory"
           ],
           "referencesCount": 0
-        },
-        {
+      },
+      {
           "name": "nextjs-performance",
           "description": "Optimises Next.js applications for Core Web Vitals, bundle size, and perceived performance. Use when building, auditing, or debugging a Next.js app's performan…",
           "category": "web",
@@ -1689,16 +1923,16 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "nextjs",
-            "performance",
-            "core-web-vitals",
-            "bundle-size",
-            "caching",
-            "web"
+              "nextjs",
+              "performance",
+              "core-web-vitals",
+              "bundle-size",
+              "caching",
+              "web"
           ],
           "referencesCount": 0
-        },
-        {
+      },
+      {
           "name": "production-web-app-launch",
           "description": "Audit and fix production-readiness gaps in websites and web apps — accessibility, SEO, metadata, security, forms, errors, mobile, deployment config, and operat…",
           "category": "web",
@@ -1707,17 +1941,17 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "launch",
-            "production-readiness",
-            "audit",
-            "seo",
-            "accessibility",
-            "security",
-            "web"
+              "launch",
+              "production-readiness",
+              "audit",
+              "seo",
+              "accessibility",
+              "security",
+              "web"
           ],
           "referencesCount": 8
-        },
-        {
+      },
+      {
           "name": "vibe-ui-delight",
           "description": "Injects modern UI/UX polish, micro-interactions, responsive mobile patterns, toast notifications, loading skeletons, empty states, visual depth, and tactile fe…",
           "category": "web",
@@ -1726,19 +1960,19 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "vibe-coding",
-            "ui-polish",
-            "micro-interactions",
-            "toasts",
-            "skeletons",
-            "responsive",
-            "dark-mode",
-            "frontend",
-            "ux"
+              "vibe-coding",
+              "ui-polish",
+              "micro-interactions",
+              "toasts",
+              "skeletons",
+              "responsive",
+              "dark-mode",
+              "frontend",
+              "ux"
           ],
           "referencesCount": 1
-        },
-        {
+      },
+      {
           "name": "web-trust-and-compliance",
           "description": "Audit web applications and websites for legal compliance, consumer trust, privacy policies, terms of service / terms & conditions, cancellation/refund policies…",
           "category": "web",
@@ -1747,21 +1981,21 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "compliance",
-            "privacy",
-            "trust",
-            "legal",
-            "accessibility",
-            "web"
+              "compliance",
+              "privacy",
+              "trust",
+              "legal",
+              "accessibility",
+              "web"
           ],
           "referencesCount": 3
-        }
-      ];
-      // __INITIAL_SKILLS_END__
+      }
+  ];
+  // __INITIAL_SKILLS_END__
 
       // __INITIAL_MCPS_START__
-      const INITIAL_MCPS = [
-        {
+  const INITIAL_MCPS = [
+      {
           "name": "fetch",
           "description": "Fetch web content, test REST and GraphQL endpoints, download API schemas, and inspect remote HTTP headers directly inside AI coding workflows.",
           "category": "api",
@@ -1769,22 +2003,22 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "license": "MIT",
           "command": "uvx",
           "args": [
-            "mcp-server-fetch"
+              "mcp-server-fetch"
           ],
           "env": {},
           "version": "v1",
           "publisher": "carthworks",
           "tags": [
-            "fetch",
-            "http",
-            "api",
-            "curl",
-            "rest"
+              "fetch",
+              "http",
+              "api",
+              "curl",
+              "rest"
           ],
           "runtime": "python",
           "officialUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch"
-        },
-        {
+      },
+      {
           "name": "stripe",
           "description": "Inspect and manage Stripe resources in test mode: query payments, customers, subscriptions, products, prices, and verify webhook delivery events.",
           "category": "api",
@@ -1792,25 +2026,25 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "license": "MIT",
           "command": "npx",
           "args": [
-            "-y",
-            "@stripe/mcp"
+              "-y",
+              "@stripe/mcp"
           ],
           "env": {
-            "STRIPE_SECRET_KEY": "<your-stripe-test-key>"
+              "STRIPE_SECRET_KEY": "<your-stripe-test-key>"
           },
           "version": "v1",
           "publisher": "carthworks",
           "tags": [
-            "stripe",
-            "payments",
-            "billing",
-            "checkout",
-            "api"
+              "stripe",
+              "payments",
+              "billing",
+              "checkout",
+              "api"
           ],
           "runtime": "node",
           "officialUrl": "https://github.com/stripe/agent-toolkit"
-        },
-        {
+      },
+      {
           "name": "chrome-devtools",
           "description": "Inspect live web pages with Chrome DevTools: query DOM elements, capture network traffic, evaluate JavaScript, take screenshots, and troubleshoot UI console er…",
           "category": "browser",
@@ -1818,23 +2052,23 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "license": "Apache-2.0",
           "command": "npx",
           "args": [
-            "-y",
-            "chrome-devtools-mcp"
+              "-y",
+              "chrome-devtools-mcp"
           ],
           "env": {},
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "browser",
-            "chrome",
-            "devtools",
-            "qa",
-            "frontend"
+              "browser",
+              "chrome",
+              "devtools",
+              "qa",
+              "frontend"
           ],
           "runtime": "node",
           "officialUrl": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
-        },
-        {
+      },
+      {
           "name": "playwright",
           "description": "Headless browser automation with Playwright: execute end-to-end clicks, form fills, multi-page user journeys, PDF generation, and automated cross-browser testi…",
           "category": "browser",
@@ -1842,23 +2076,23 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "license": "MIT",
           "command": "npx",
           "args": [
-            "-y",
-            "@playwright/mcp@latest"
+              "-y",
+              "@playwright/mcp@latest"
           ],
           "env": {},
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "playwright",
-            "e2e",
-            "testing",
-            "browser",
-            "automation"
+              "playwright",
+              "e2e",
+              "testing",
+              "browser",
+              "automation"
           ],
           "runtime": "node",
           "officialUrl": "https://github.com/microsoft/playwright-mcp"
-        },
-        {
+      },
+      {
           "name": "postgres",
           "description": "Least-privilege read-only PostgreSQL inspection: query schemas, inspect tables, view foreign keys, and run analytical queries without schema hallucination. Alw…",
           "category": "data",
@@ -1866,26 +2100,26 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "license": "MIT",
           "command": "npx",
           "args": [
-            "-y",
-            "@modelcontextprotocol/server-postgres",
-            "<your-readonly-postgres-url>"
+              "-y",
+              "@modelcontextprotocol/server-postgres",
+              "<your-readonly-postgres-url>"
           ],
           "env": {
-            "DATABASE_URL": "<your-readonly-postgres-url>"
+              "DATABASE_URL": "<your-readonly-postgres-url>"
           },
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "postgres",
-            "sql",
-            "database",
-            "data",
-            "schema"
+              "postgres",
+              "sql",
+              "database",
+              "data",
+              "schema"
           ],
           "runtime": "node",
           "officialUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/postgres"
-        },
-        {
+      },
+      {
           "name": "redis",
           "description": "Least-privilege Redis inspection: query keys, inspect TTLs, view data types (hashes, lists, sets, streams), debug caching layers, and monitor pub/sub messages.…",
           "category": "data",
@@ -1893,26 +2127,26 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "license": "MIT",
           "command": "npx",
           "args": [
-            "-y",
-            "@modelcontextprotocol/server-redis",
-            "<your-redis-url>"
+              "-y",
+              "@modelcontextprotocol/server-redis",
+              "<your-redis-url>"
           ],
           "env": {
-            "REDIS_URL": "<your-redis-url>"
+              "REDIS_URL": "<your-redis-url>"
           },
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "redis",
-            "cache",
-            "kv",
-            "queues",
-            "data"
+              "redis",
+              "cache",
+              "kv",
+              "queues",
+              "data"
           ],
           "runtime": "node",
           "officialUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/redis"
-        },
-        {
+      },
+      {
           "name": "supabase",
           "description": "Connect to Supabase projects in least-privilege read-only mode by default: inspect PostgreSQL tables, query schemas, review Edge Functions, and check database …",
           "category": "data",
@@ -1920,26 +2154,26 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "license": "MIT",
           "command": "npx",
           "args": [
-            "-y",
-            "@supabase/mcp-server-supabase@latest",
-            "--read-only"
+              "-y",
+              "@supabase/mcp-server-supabase@latest",
+              "--read-only"
           ],
           "env": {
-            "SUPABASE_ACCESS_TOKEN": "<your-supabase-access-token>"
+              "SUPABASE_ACCESS_TOKEN": "<your-supabase-access-token>"
           },
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "supabase",
-            "postgres",
-            "auth",
-            "database",
-            "baas"
+              "supabase",
+              "postgres",
+              "auth",
+              "database",
+              "baas"
           ],
           "runtime": "node",
           "officialUrl": "https://github.com/supabase/mcp"
-        },
-        {
+      },
+      {
           "name": "cloudflare",
           "description": "Manage Cloudflare resources: inspect DNS records, manage Worker scripts, query KV namespaces, D1 databases, and R2 object storage buckets.",
           "category": "devops",
@@ -1947,26 +2181,26 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "license": "MIT",
           "command": "npx",
           "args": [
-            "-y",
-            "@cloudflare/mcp-server-cloudflare"
+              "-y",
+              "@cloudflare/mcp-server-cloudflare"
           ],
           "env": {
-            "CLOUDFLARE_API_TOKEN": "<your-cloudflare-api-token>",
-            "CLOUDFLARE_ACCOUNT_ID": "<your-cloudflare-account-id>"
+              "CLOUDFLARE_API_TOKEN": "<your-cloudflare-api-token>",
+              "CLOUDFLARE_ACCOUNT_ID": "<your-cloudflare-account-id>"
           },
           "version": "v1",
           "publisher": "carthworks",
           "tags": [
-            "cloudflare",
-            "workers",
-            "dns",
-            "r2",
-            "devops"
+              "cloudflare",
+              "workers",
+              "dns",
+              "r2",
+              "devops"
           ],
           "runtime": "node",
           "officialUrl": "https://github.com/cloudflare/mcp-server-cloudflare"
-        },
-        {
+      },
+      {
           "name": "docker",
           "description": "Inspect and manage Docker containers, images, volumes, and networks. Tail real-time container logs and troubleshoot docker-compose environments.",
           "category": "devops",
@@ -1974,22 +2208,22 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "license": "MIT",
           "command": "uvx",
           "args": [
-            "mcp-server-docker"
+              "mcp-server-docker"
           ],
           "env": {},
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "docker",
-            "containers",
-            "devops",
-            "infra",
-            "compose"
+              "docker",
+              "containers",
+              "devops",
+              "infra",
+              "compose"
           ],
           "runtime": "python",
           "officialUrl": "https://github.com/ckreiling/mcp-server-docker"
-        },
-        {
+      },
+      {
           "name": "github",
           "description": "Interact with GitHub repositories via the official sandboxed Docker MCP server: search and read code, manage pull requests, create and update issues, inspect c…",
           "category": "planning",
@@ -1997,33 +2231,33 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "license": "MIT",
           "command": "docker",
           "args": [
-            "run",
-            "-i",
-            "--rm",
-            "--read-only",
-            "--cap-drop=ALL",
-            "--security-opt",
-            "no-new-privileges",
-            "-e",
-            "GITHUB_PERSONAL_ACCESS_TOKEN",
-            "ghcr.io/github/github-mcp-server"
+              "run",
+              "-i",
+              "--rm",
+              "--read-only",
+              "--cap-drop=ALL",
+              "--security-opt",
+              "no-new-privileges",
+              "-e",
+              "GITHUB_PERSONAL_ACCESS_TOKEN",
+              "ghcr.io/github/github-mcp-server"
           ],
           "env": {
-            "GITHUB_PERSONAL_ACCESS_TOKEN": "<your-github-token>"
+              "GITHUB_PERSONAL_ACCESS_TOKEN": "<your-github-token>"
           },
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "git",
-            "github",
-            "prs",
-            "issues",
-            "planning"
+              "git",
+              "github",
+              "prs",
+              "issues",
+              "planning"
           ],
           "runtime": "docker",
           "officialUrl": "https://github.com/github/github-mcp-server"
-        },
-        {
+      },
+      {
           "name": "linear",
           "description": "Query, create, and update Linear issues, search project roadmaps, track bug cycles, and manage team sprints directly inside development workflows.",
           "category": "planning",
@@ -2031,25 +2265,25 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "license": "MIT",
           "command": "npx",
           "args": [
-            "-y",
-            "linear-mcp-server"
+              "-y",
+              "linear-mcp-server"
           ],
           "env": {
-            "LINEAR_API_KEY": "<your-linear-api-key>"
+              "LINEAR_API_KEY": "<your-linear-api-key>"
           },
           "version": "v1",
           "publisher": "carthworks",
           "tags": [
-            "linear",
-            "issues",
-            "tickets",
-            "planning",
-            "pm"
+              "linear",
+              "issues",
+              "tickets",
+              "planning",
+              "pm"
           ],
           "runtime": "node",
           "officialUrl": "https://github.com/jerhadf/linear-mcp-server"
-        },
-        {
+      },
+      {
           "name": "sentry",
           "description": "Retrieve and inspect real-time application crash reports, error stack traces, breadcrumbs, and issue telemetry directly from Sentry projects.",
           "category": "quality",
@@ -2057,29 +2291,29 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "license": "MIT",
           "command": "uvx",
           "args": [
-            "mcp-server-sentry"
+              "mcp-server-sentry"
           ],
           "env": {
-            "SENTRY_AUTH_TOKEN": "<your-sentry-auth-token>"
+              "SENTRY_AUTH_TOKEN": "<your-sentry-auth-token>"
           },
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "sentry",
-            "monitoring",
-            "errors",
-            "debug",
-            "quality"
+              "sentry",
+              "monitoring",
+              "errors",
+              "debug",
+              "quality"
           ],
           "runtime": "python",
           "officialUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/sentry"
-        }
-      ];
-      // __INITIAL_MCPS_END__
+      }
+  ];
+  // __INITIAL_MCPS_END__
 
       // __INITIAL_AGENTS_START__
-      const INITIAL_AGENTS = [
-        {
+  const INITIAL_AGENTS = [
+      {
           "name": "qa-engineer",
           "role": "Staff QA & Test Automation Specialist",
           "description": "Autonomous Quality Assurance subagent specializing in test pyramid design, edge-case generation, synthetic regression testing, and E2E test suites.",
@@ -2087,23 +2321,23 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "path": "agents/qa-engineer",
           "model": "high-reasoning",
           "toolsAllowed": [
-            "view_file",
-            "grep_search",
-            "list_dir",
-            "run_command"
+              "view_file",
+              "grep_search",
+              "list_dir",
+              "run_command"
           ],
           "license": "Apache-2.0",
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "qa",
-            "testing",
-            "vitest",
-            "playwright",
-            "e2e"
+              "qa",
+              "testing",
+              "vitest",
+              "playwright",
+              "e2e"
           ]
-        },
-        {
+      },
+      {
           "name": "code-reviewer",
           "role": "Principal Code Reviewer & Architecture Guardian",
           "description": "Rigorous pull request reviewer subagent enforcing correctness, strict typing, error handling, performance regressions, and architectural boundaries.",
@@ -2111,22 +2345,22 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "path": "agents/code-reviewer",
           "model": "high-reasoning",
           "toolsAllowed": [
-            "view_file",
-            "grep_search",
-            "list_dir"
+              "view_file",
+              "grep_search",
+              "list_dir"
           ],
           "license": "Apache-2.0",
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "review",
-            "pr",
-            "quality",
-            "clean-code",
-            "refactoring"
+              "review",
+              "pr",
+              "quality",
+              "clean-code",
+              "refactoring"
           ]
-        },
-        {
+      },
+      {
           "name": "security-auditor",
           "role": "Senior Security & Vulnerability Auditor",
           "description": "Specialized subagent for scanning codebases for vulnerabilities, hardcoded secrets, injection flaws, OWASP Top 10 risks, and unsafe dependency patterns.",
@@ -2134,234 +2368,343 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           "path": "agents/security-auditor",
           "model": "high-reasoning",
           "toolsAllowed": [
-            "view_file",
-            "grep_search",
-            "list_dir",
-            "run_command"
+              "view_file",
+              "grep_search",
+              "list_dir",
+              "run_command"
           ],
           "license": "Apache-2.0",
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "security",
-            "audit",
-            "owasp",
-            "cve",
-            "secrets"
+              "security",
+              "audit",
+              "owasp",
+              "cve",
+              "secrets"
           ]
-        }
-      ];
-      // __INITIAL_AGENTS_END__
+      }
+  ];
+  // __INITIAL_AGENTS_END__
 
       // __INITIAL_RULES_START__
-      const INITIAL_RULES = [
-        {
+  const INITIAL_RULES = [
+      {
           "name": "anti-bloat-and-modularity",
           "description": "Prevents monolith file bloat and spaghetti architecture during vibe coding by enforcing file size limits, component splitting, and custom hook extraction.",
           "category": "architecture",
           "priority": "medium",
           "scope": [
-            "frontend",
-            "react",
-            "vibe-coding"
+              "frontend",
+              "react",
+              "vibe-coding"
           ],
           "path": "rules/anti-bloat-and-modularity.md",
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "anti-bloat",
-            "modularity",
-            "refactoring",
-            "component-splitting",
-            "clean-code"
+              "anti-bloat",
+              "modularity",
+              "refactoring",
+              "component-splitting",
+              "clean-code"
           ]
-        },
-        {
+      },
+      {
           "name": "clean-architecture-boundaries",
           "description": "Architectural separation of concerns separating UI presentation, domain business logic, and infrastructure/data access layers.",
           "category": "architecture",
           "priority": "high",
           "scope": [
-            "fullstack",
-            "backend",
-            "frontend"
+              "fullstack",
+              "backend",
+              "frontend"
           ],
           "path": "rules/clean-architecture-boundaries.md",
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "architecture",
-            "clean-code",
-            "boundaries",
-            "domain-driven"
+              "architecture",
+              "clean-code",
+              "boundaries",
+              "domain-driven"
           ]
-        },
-        {
+      },
+      {
           "name": "token-efficiency",
           "description": "Universal rules for minimizing token consumption, enforcing surgical diffs, avoiding redundant reads, and streamlining agent responses.",
           "category": "efficiency",
           "priority": "medium",
           "scope": [
-            "all-agents",
-            "all-projects"
+              "all-agents",
+              "all-projects"
           ],
           "path": "rules/token-efficiency.md",
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "tokens",
-            "efficiency",
-            "performance",
-            "agent-behavior"
+              "tokens",
+              "efficiency",
+              "performance",
+              "agent-behavior"
           ]
-        },
-        {
+      },
+      {
           "name": "typescript-strict-guardrails",
           "description": "Strict TypeScript rules prohibiting any, enforcing discriminated unions, runtime schema validation (Zod), and exhaustive type guards.",
           "category": "quality",
           "priority": "high",
           "scope": [
-            "typescript",
-            "nextjs",
-            "react",
-            "node-ts"
+              "typescript",
+              "nextjs",
+              "react",
+              "node-ts"
           ],
           "path": "rules/typescript-strict-guardrails.md",
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "typescript",
-            "types",
-            "strict",
-            "quality"
+              "typescript",
+              "types",
+              "strict",
+              "quality"
           ]
-        },
-        {
+      },
+      {
           "name": "security-and-secret-hygiene",
           "description": "Strict security rules prohibiting hardcoded credentials, enforcing environment variable validation, and preventing sensitive data leaks.",
           "category": "security",
           "priority": "critical",
           "scope": [
-            "all-projects",
-            "backend",
-            "frontend",
-            "ci-cd"
+              "all-projects",
+              "backend",
+              "frontend",
+              "ci-cd"
           ],
           "path": "rules/security-and-secret-hygiene.md",
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "security",
-            "secrets",
-            "env",
-            "safety"
+              "security",
+              "secrets",
+              "env",
+              "safety"
           ]
-        }
-      ];
-      // __INITIAL_RULES_END__
+      }
+  ];
+  // __INITIAL_RULES_END__
 
       // __INITIAL_PLUGINS_START__
-      const INITIAL_PLUGINS = [
-        {
+  const INITIAL_PLUGINS = [
+      {
+          "name": "backend-api-pack",
+          "description": "Production backend & API engineering bundle covering REST design, auth/session security, zero-downtime DB migrations, observability/logging, hardened Dockerfil…",
+          "category": "devops",
+          "path": "plugins/backend-api-pack",
+          "components": {
+              "skills": [
+                  "skills/web/api-design-rest",
+                  "skills/data/database-migrations-safety",
+                  "skills/devops/dockerfile-best-practices",
+                  "skills/devops/observability-and-logging",
+                  "skills/safety/auth-and-session-security",
+                  "skills/testing/test-coverage-guidance"
+              ],
+              "mcps": [
+                  "mcps/data/postgres",
+                  "mcps/data/redis",
+                  "mcps/api/fetch"
+              ],
+              "agents": [
+                  "agents/code-reviewer"
+              ],
+              "rules": [
+                  "rules/clean-architecture-boundaries.md",
+                  "rules/security-and-secret-hygiene.md"
+              ]
+          },
+          "license": "Apache-2.0",
+          "version": "v1",
+          "publisher": "carthworks",
+          "tags": [
+              "backend",
+              "api",
+              "postgres",
+              "docker",
+              "observability",
+              "auth"
+          ]
+      },
+      {
+          "name": "vibe-coding-pack",
+          "description": "Fast, disciplined AI prototyping bundle combining living blueprints, documentation traceability, fearless git checkpoints, 6-pillar UI delight, secret hygiene,…",
+          "category": "fullstack",
+          "path": "plugins/vibe-coding-pack",
+          "components": {
+              "skills": [
+                  "skills/web/living-blueprint-tracker",
+                  "skills/vibe-code/vibe-coding-documentation",
+                  "skills/devops/git-vibe-checkpoint",
+                  "skills/web/vibe-ui-delight",
+                  "skills/safety/env-secret-safety"
+              ],
+              "mcps": [
+                  "mcps/browser/chrome-devtools"
+              ],
+              "agents": [
+                  "agents/qa-engineer"
+              ],
+              "rules": [
+                  "rules/anti-bloat-and-modularity.md",
+                  "rules/token-efficiency.md"
+              ]
+          },
+          "license": "Apache-2.0",
+          "version": "v1",
+          "publisher": "carthworks",
+          "tags": [
+              "vibe-coding",
+              "prototyping",
+              "ui-polish",
+              "blueprints",
+              "checkpoints"
+          ]
+      },
+      {
           "name": "production-launch-pack",
           "description": "Essential pre-launch bundle covering production readiness audits, trust & compliance checks, edge deployment tools, and browser QA inspectors.",
           "category": "launch",
           "path": "plugins/production-launch-pack",
           "components": {
-            "skills": [
-              "skills/web/production-web-app-launch",
-              "skills/web/web-trust-and-compliance",
-              "skills/web/nextjs-performance"
-            ],
-            "mcps": [
-              "mcps/devops/cloudflare",
-              "mcps/browser/chrome-devtools"
-            ],
-            "agents": [
-              "agents/qa-engineer"
-            ],
-            "rules": [
-              "rules/token-efficiency.md"
-            ]
+              "skills": [
+                  "skills/web/production-web-app-launch",
+                  "skills/web/web-trust-and-compliance",
+                  "skills/web/nextjs-performance"
+              ],
+              "mcps": [
+                  "mcps/devops/cloudflare",
+                  "mcps/browser/chrome-devtools"
+              ],
+              "agents": [
+                  "agents/qa-engineer"
+              ],
+              "rules": [
+                  "rules/token-efficiency.md"
+              ]
           },
           "license": "Apache-2.0",
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "launch",
-            "production",
-            "performance",
-            "deployment",
-            "readiness"
+              "launch",
+              "production",
+              "performance",
+              "deployment",
+              "readiness"
           ]
-        },
-        {
+      },
+      {
           "name": "fullstack-quality-pack",
           "description": "Comprehensive engineering quality stack with strict TypeScript rules, testing pyramid guidance, PR review checklist, code reviewer subagent, and clean architec…",
           "category": "quality",
           "path": "plugins/fullstack-quality-pack",
           "components": {
-            "skills": [
-              "skills/typescript/typescript-strict-mode",
-              "skills/testing/test-coverage-guidance",
-              "skills/devops/code-review-checklist",
-              "skills/web/fullstack-refactor-and-audit"
-            ],
-            "mcps": [
-              "mcps/quality/sentry"
-            ],
-            "agents": [
-              "agents/code-reviewer"
-            ],
-            "rules": [
-              "rules/typescript-strict-guardrails.md",
-              "rules/clean-architecture-boundaries.md"
-            ]
+              "skills": [
+                  "skills/typescript/typescript-strict-mode",
+                  "skills/testing/test-coverage-guidance",
+                  "skills/devops/code-review-checklist",
+                  "skills/web/fullstack-refactor-and-audit"
+              ],
+              "mcps": [
+                  "mcps/quality/sentry"
+              ],
+              "agents": [
+                  "agents/code-reviewer"
+              ],
+              "rules": [
+                  "rules/typescript-strict-guardrails.md",
+                  "rules/clean-architecture-boundaries.md"
+              ]
           },
           "license": "Apache-2.0",
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "quality",
-            "typescript",
-            "testing",
-            "code-review",
-            "architecture"
+              "quality",
+              "typescript",
+              "testing",
+              "code-review",
+              "architecture"
           ]
-        },
-        {
+      },
+      {
+          "name": "ai-security-pack",
+          "description": "Complete AI & LLM security bundle combining OWASP LLM Top 10, prompt-injection defense, agent tool guardrails, RAG leakage prevention, red-teaming, automated e…",
+          "category": "security",
+          "path": "plugins/ai-security-pack",
+          "components": {
+              "skills": [
+                  "skills/ai-security/owasp-llm-top-10",
+                  "skills/ai-security/prompt-injection-defense",
+                  "skills/ai-security/agent-tool-guardrails",
+                  "skills/ai-security/rag-data-leakage-prevention",
+                  "skills/ai-security/llm-red-teaming",
+                  "skills/ai-security/ai-security-quality-checks"
+              ],
+              "mcps": [
+                  "mcps/quality/sentry"
+              ],
+              "agents": [
+                  "agents/security-auditor"
+              ],
+              "rules": [
+                  "rules/security-and-secret-hygiene.md"
+              ]
+          },
+          "license": "Apache-2.0",
+          "version": "v1",
+          "publisher": "carthworks",
+          "tags": [
+              "ai-security",
+              "owasp-llm",
+              "prompt-injection",
+              "rag",
+              "red-teaming"
+          ]
+      },
+      {
           "name": "web-security-pack",
           "description": "Complete security bundle combining trust & compliance audits, secret safety enforcement, automated vulnerability scanning subagent, and secret hygiene rules.",
           "category": "security",
           "path": "plugins/web-security-pack",
           "components": {
-            "skills": [
-              "skills/web/web-trust-and-compliance",
-              "skills/safety/env-secret-safety"
-            ],
-            "mcps": [
-              "mcps/quality/sentry"
-            ],
-            "agents": [
-              "agents/security-auditor"
-            ],
-            "rules": [
-              "rules/security-and-secret-hygiene.md"
-            ]
+              "skills": [
+                  "skills/web/web-trust-and-compliance",
+                  "skills/safety/env-secret-safety"
+              ],
+              "mcps": [
+                  "mcps/quality/sentry"
+              ],
+              "agents": [
+                  "agents/security-auditor"
+              ],
+              "rules": [
+                  "rules/security-and-secret-hygiene.md"
+              ]
           },
           "license": "Apache-2.0",
           "version": "v1.1",
           "publisher": "carthworks",
           "tags": [
-            "security",
-            "compliance",
-            "privacy",
-            "secrets",
-            "audit"
+              "security",
+              "compliance",
+              "privacy",
+              "secrets",
+              "audit"
           ]
-        }
-      ];
-      // __INITIAL_PLUGINS_END__
+      }
+  ];
+  // __INITIAL_PLUGINS_END__
 
       // ── State ────────────────────────────────────────────────
       let currentTab = 'skills'; // 'skills' | 'mcps' | 'agents' | 'rules' | 'plugins'
@@ -2417,19 +2760,16 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
       function switchTab(tab) {
         currentTab = tab;
         activeFilter = 'all';
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('.tab-btn').forEach(b => {
           b.classList.remove('active');
           b.setAttribute('aria-selected', 'false');
         });
         const activeBtn = document.getElementById('tab-' + tab);
-        if (activeBtn) activeBtn.classList.add('active');
         if (activeBtn) {
           activeBtn.classList.add('active');
           activeBtn.setAttribute('aria-selected', 'true');
         }
 
-        // Update Explainer Banner
         const info = MENU_EXPLANATIONS[tab] || MENU_EXPLANATIONS.skills;
         const expTitle = document.getElementById('explainer-title');
         const expWhat = document.getElementById('explainer-what');
@@ -2446,15 +2786,13 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           if (tab === 'skills') {
             heroCmd.textContent = 'bash -c "$(curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh)"';
           } else if (tab === 'mcps') {
-            heroCmd.textContent = 'npx -y @modelcontextprotocol/server-github';
             heroCmd.textContent = 'npx -y @playwright/mcp@latest';
           } else if (tab === 'agents') {
             heroCmd.textContent = 'cp -r agents/security-auditor .agents/agents/';
           } else if (tab === 'rules') {
             heroCmd.textContent = 'cp rules/token-efficiency.md .agents/rules/';
           } else if (tab === 'plugins') {
-            heroCmd.textContent = 'cp -r plugins/web-security-pack .agents/plugins/';
-            heroCmd.textContent = 'curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh | bash -s -- --with-deps plugins/web-security-pack';
+            heroCmd.textContent = 'curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh | bash -s -- --with-deps plugins/ai-security-pack';
           }
         }
         buildFilters();
@@ -2509,36 +2847,86 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
         }
       }
 
-      // ── Filters ──────────────────────────────────────────────
+      // ── Filters (Sidebar Vertical Menu + Mobile Chips) ───────
       function buildFilters() {
         const list = getCurrentList();
-        const cats = [...new Set(list.map(s => s.category))].sort();
-        const container = document.getElementById('filters');
-        container.innerHTML = `<span class="filter-label">Category:</span><button class="filter-chip ${activeFilter === 'all' ? 'active' : ''}" data-cat="all" onclick="setFilter('all', this)">All</button>`;
+        const counts = {};
+        for (const item of list) {
+          counts[item.category] = (counts[item.category] || 0) + 1;
+        }
+        const cats = Object.keys(counts).sort();
 
-        for (const cat of cats) {
-          const c = catColor(cat);
-          const btn = document.createElement('button');
-          btn.className = `filter-chip ${activeFilter === cat ? 'active' : ''}`;
-          btn.dataset.cat = cat;
-          btn.onclick = () => setFilter(cat, btn);
-          btn.innerHTML = `<span class="filter-dot" style="background:${c.text}"></span>${cat}`;
-          btn.innerHTML = `<span class="filter-dot" style="background:${c.text}"></span>${escHtml(cat)}`;
-          container.appendChild(btn);
+        // Sidebar vertical category menu (desktop)
+        const sidebar = document.getElementById('sidebar-filters');
+        if (sidebar) {
+          sidebar.innerHTML = '<div class="sidebar-section-label">Categories</div>';
+          const allBtn = document.createElement('button');
+          allBtn.type = 'button';
+          allBtn.className = `cat-menu-item ${activeFilter === 'all' ? 'active' : ''}`;
+          allBtn.dataset.cat = 'all';
+          allBtn.onclick = () => setFilter('all');
+          allBtn.innerHTML = `<span class="cat-menu-left"><span class="filter-dot" style="background:var(--accent)"></span>All</span><span class="cat-menu-count">${list.length}</span>`;
+          sidebar.appendChild(allBtn);
+
+          for (const cat of cats) {
+            const c = catColor(cat);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `cat-menu-item ${activeFilter === cat ? 'active' : ''}`;
+            btn.dataset.cat = cat;
+            btn.onclick = () => setFilter(cat);
+            btn.innerHTML = `<span class="cat-menu-left"><span class="filter-dot" style="background:${c.text}"></span>${escHtml(cat)}</span><span class="cat-menu-count">${counts[cat]}</span>`;
+            sidebar.appendChild(btn);
+          }
+        }
+
+        // Mobile horizontal chips
+        const container = document.getElementById('filters');
+        if (container) {
+          container.innerHTML = `<span class="filter-label">Category:</span><button type="button" class="filter-chip ${activeFilter === 'all' ? 'active' : ''}" data-cat="all" onclick="setFilter('all')">All (${list.length})</button>`;
+          for (const cat of cats) {
+            const c = catColor(cat);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `filter-chip ${activeFilter === cat ? 'active' : ''}`;
+            btn.dataset.cat = cat;
+            btn.onclick = () => setFilter(cat);
+            btn.innerHTML = `<span class="filter-dot" style="background:${c.text}"></span>${escHtml(cat)} (${counts[cat]})`;
+            container.appendChild(btn);
+          }
         }
       }
 
-      function setFilter(cat, el) {
+      function setFilter(cat) {
         activeFilter = cat;
-        document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
-        el.classList.add('active');
+        document.querySelectorAll('[data-cat]').forEach(el => {
+          el.classList.toggle('active', el.dataset.cat === cat);
+        });
         render();
       }
 
-      // ── Search ───────────────────────────────────────────────
-      document.getElementById('search').addEventListener('input', e => {
+      // ── Search (with '/' shortcut & clear button) ────────────
+      const searchInput = document.getElementById('search');
+      const searchClear = document.getElementById('search-clear');
+      searchInput.addEventListener('input', e => {
         searchQuery = e.target.value.toLowerCase();
+        if (searchClear) searchClear.classList.toggle('visible', e.target.value.length > 0);
         render();
+      });
+
+      function clearSearch() {
+        searchInput.value = '';
+        searchQuery = '';
+        if (searchClear) searchClear.classList.remove('visible');
+        searchInput.focus();
+        render();
+      }
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchInput && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
+          e.preventDefault();
+          searchInput.focus();
+        }
       });
 
       // ── Render ───────────────────────────────────────────────
@@ -2558,17 +2946,19 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           return true;
         });
 
-        const grid = document.getElementById('grid');
         const statusEl = document.getElementById('results-status');
-        if (statusEl) statusEl.textContent = `Showing ${filtered.length} ${currentTab}`;
+        if (statusEl) statusEl.textContent = `Showing ${filtered.length} of ${items.length} ${currentTab}`;
+        const pillEl = document.getElementById('results-pill');
+        if (pillEl) pillEl.textContent = `${filtered.length} / ${items.length}`;
 
+        const grid = document.getElementById('grid');
         if (filtered.length === 0) {
           grid.innerHTML = `
-        <div class="empty">
-          <div class="empty-icon">🔍</div>
-          <h3>No items found in ${currentTab}</h3>
-          <p>Try a different search term or category filter.</p>
-        </div>`;
+            <div class="empty">
+              <div class="empty-icon">🔍</div>
+              <h3>No items found in ${escHtml(currentTab)}</h3>
+              <p>Try a different search term or category filter.</p>
+            </div>`;
           return;
         }
 
@@ -2717,6 +3107,7 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
         <div class="card-header">
           <span class="card-name">${escHtml(rule.name)}</span>
           <div class="header-badges">
+            ${rule.priority ? `<span class="priority-pill priority-${escHtml(rule.priority)}">${escHtml(rule.priority)}</span>` : ''}
             <span class="cat-badge" style="background:${c.bg};color:${c.text};border:1px solid ${c.border}">${escHtml(rule.category)}</span>
           </div>
         </div>
@@ -2802,27 +3193,24 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
           btn.classList.add('copied');
           showToast('Install command copied!');
           setTimeout(() => { btn.textContent = '📋'; btn.classList.remove('copied'); }, 2000);
-        });
-      }).catch (() => showToast('Copy failed — please copy manually.'));
-    }
+        }).catch(() => showToast('Copy failed — please copy manually.'));
+      }
 
       function copyInstall(cmd, id) {
         copyToClipboard(cmd).then(() => {
           const btn = document.getElementById('cp-' + id);
           if (btn) { btn.textContent = '✅'; btn.classList.add('copied'); setTimeout(() => { btn.textContent = '📋'; btn.classList.remove('copied'); }, 2000); }
           showToast('Install command copied!');
-        });
-      }).catch (() => showToast('Copy failed — please copy manually.'));
-    }
+        }).catch(() => showToast('Copy failed — please copy manually.'));
+      }
 
       function copyMcpConfig(jsonStr, id) {
         copyToClipboard(jsonStr).then(() => {
           const btn = document.getElementById('cp-' + id);
           if (btn) { btn.textContent = '✅ Copied'; btn.classList.add('copied'); setTimeout(() => { btn.textContent = '📋 Config'; btn.classList.remove('copied'); }, 2000); }
           showToast('MCP JSON config copied to clipboard!');
-        });
-      }).catch (() => showToast('Copy failed — please copy manually.'));
-    }
+        }).catch(() => showToast('Copy failed — please copy manually.'));
+      }
 
       // ── Modal helpers ────────────────────────────────────────
       function openMcpModal() {
@@ -3671,8 +4059,6 @@ uvx mcp-server-sentry --auth-token &lt;YOUR_TOKEN&gt;</code></pre>
         } else {
           requestAnimationFrame(drawFavicon);
         }
-
-        requestAnimationFrame(drawFavicon);
       }
 
       // ── Boot ─────────────────────────────────────────────────

@@ -1,6 +1,80 @@
 {
-  "generated": "2026-12-19T18:32:21.701Z",
+  "generated": "2026-12-19T18:47:23.315Z",
   "plugins": [
+    {
+      "name": "backend-api-pack",
+      "description": "Production backend & API engineering bundle covering REST design, auth/session security, zero-downtime DB migrations, observability/logging, hardened Dockerfil…",
+      "category": "devops",
+      "path": "plugins/backend-api-pack",
+      "components": {
+        "skills": [
+          "skills/web/api-design-rest",
+          "skills/data/database-migrations-safety",
+          "skills/devops/dockerfile-best-practices",
+          "skills/devops/observability-and-logging",
+          "skills/safety/auth-and-session-security",
+          "skills/testing/test-coverage-guidance"
+        ],
+        "mcps": [
+          "mcps/data/postgres",
+          "mcps/data/redis",
+          "mcps/api/fetch"
+        ],
+        "agents": [
+          "agents/code-reviewer"
+        ],
+        "rules": [
+          "rules/clean-architecture-boundaries.md",
+          "rules/security-and-secret-hygiene.md"
+        ]
+      },
+      "license": "Apache-2.0",
+      "version": "v1",
+      "publisher": "carthworks",
+      "tags": [
+        "backend",
+        "api",
+        "postgres",
+        "docker",
+        "observability",
+        "auth"
+      ]
+    },
+    {
+      "name": "vibe-coding-pack",
+      "description": "Fast, disciplined AI prototyping bundle combining living blueprints, documentation traceability, fearless git checkpoints, 6-pillar UI delight, secret hygiene,…",
+      "category": "fullstack",
+      "path": "plugins/vibe-coding-pack",
+      "components": {
+        "skills": [
+          "skills/web/living-blueprint-tracker",
+          "skills/vibe-code/vibe-coding-documentation",
+          "skills/devops/git-vibe-checkpoint",
+          "skills/web/vibe-ui-delight",
+          "skills/safety/env-secret-safety"
+        ],
+        "mcps": [
+          "mcps/browser/chrome-devtools"
+        ],
+        "agents": [
+          "agents/qa-engineer"
+        ],
+        "rules": [
+          "rules/anti-bloat-and-modularity.md",
+          "rules/token-efficiency.md"
+        ]
+      },
+      "license": "Apache-2.0",
+      "version": "v1",
+      "publisher": "carthworks",
+      "tags": [
+        "vibe-coding",
+        "prototyping",
+        "ui-polish",
+        "blueprints",
+        "checkpoints"
+      ]
+    },
     {
       "name": "production-launch-pack",
       "description": "Essential pre-launch bundle covering production readiness audits, trust & compliance checks, edge deployment tools, and browser QA inspectors.",
@@ -66,6 +140,41 @@
         "testing",
         "code-review",
         "architecture"
+      ]
+    },
+    {
+      "name": "ai-security-pack",
+      "description": "Complete AI & LLM security bundle combining OWASP LLM Top 10, prompt-injection defense, agent tool guardrails, RAG leakage prevention, red-teaming, automated e…",
+      "category": "security",
+      "path": "plugins/ai-security-pack",
+      "components": {
+        "skills": [
+          "skills/ai-security/owasp-llm-top-10",
+          "skills/ai-security/prompt-injection-defense",
+          "skills/ai-security/agent-tool-guardrails",
+          "skills/ai-security/rag-data-leakage-prevention",
+          "skills/ai-security/llm-red-teaming",
+          "skills/ai-security/ai-security-quality-checks"
+        ],
+        "mcps": [
+          "mcps/quality/sentry"
+        ],
+        "agents": [
+          "agents/security-auditor"
+        ],
+        "rules": [
+          "rules/security-and-secret-hygiene.md"
+        ]
+      },
+      "license": "Apache-2.0",
+      "version": "v1",
+      "publisher": "carthworks",
+      "tags": [
+        "ai-security",
+        "owasp-llm",
+        "prompt-injection",
+        "rag",
+        "red-teaming"
       ]
     },
     {

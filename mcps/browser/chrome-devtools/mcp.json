@@ -20,5 +20,6 @@
       "frontend"
     ],
     "runtime": "node",
+    "officialUrl": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
   }
 }

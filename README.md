@@ -3,11 +3,11 @@
 > A curated collection of **Skills**, **Model Context Protocol (MCP)** servers, **Specialist Subagents**, **Behavioral Rules**, and **Composite Plugins** for [Antigravity IDE](https://antigravity.dev), Claude Desktop, Cursor, and modern AI coding agents.
 > Drop skills into your workspace to teach your agent specialised workflows, plug in MCP servers for live runtime execution, assign subagents to domain tasks, and enforce strict behavioral guardrails.
 
-![Skills](https://img.shields.io/badge/skills-22-blueviolet?style=flat-square)
+![Skills](https://img.shields.io/badge/skills-28-blueviolet?style=flat-square)
 ![MCPs](https://img.shields.io/badge/MCPs-12-blue?style=flat-square)
 ![Subagents](https://img.shields.io/badge/subagents-3-purple?style=flat-square)
 ![Rules](https://img.shields.io/badge/rules-5-teal?style=flat-square)
-![Plugins](https://img.shields.io/badge/plugins-3-orange?style=flat-square)
+![Plugins](https://img.shields.io/badge/plugins-6-orange?style=flat-square)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green?style=flat-square)
 ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)
 [![Marketplace](https://img.shields.io/badge/marketplace-live-blueviolet?style=flat-square)](https://carthworks.github.io/ai-agent-skills/)
@@ -63,6 +63,12 @@
 | [rag-data-leakage-prevention](skills/ai-security/rag-data-leakage-prevention/) | `ai-security` | `v1.1` | Prevent PII exposure & cross-tenant data leakage in RAG — ingestion scrubbing, vector ACLs (`query_points`) & DLP filtering. | `curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh \| bash -s -- skills/ai-security/rag-data-leakage-prevention` |
 | [agent-tool-guardrails](skills/ai-security/agent-tool-guardrails/) | `ai-security` | `v1.1` | Security boundaries for AI agent tools — risk tiers, human confirmation, tuple allowlists, `is_relative_to` & SQL guards. | `curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh \| bash -s -- skills/ai-security/agent-tool-guardrails` |
 | [vibe-coding-documentation](skills/vibe-code/vibe-coding-documentation/) | `vibe-code` | `v1` · 2 refs | Enforce clear documentation, intent comments, test matrices, traceability, and handoff reports in AI-assisted development. | `curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh \| bash -s -- skills/vibe-code/vibe-coding-documentation` |
+| [auth-and-session-security](skills/safety/auth-and-session-security/) | `safety` | `v1` | Secure OAuth2/OIDC PKCE, sessions, JWT handling, cookie flags, CSRF, RBAC/IDOR, Argon2id hashing & rate limiting. | `curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh \| bash -s -- skills/safety/auth-and-session-security` |
+| [database-migrations-safety](skills/data/database-migrations-safety/) | `data` | `v1` | Zero-downtime expand-and-contract SQL migrations, `CONCURRENTLY` indexes, `NOT VALID` constraints, lock timeouts & rollbacks. | `curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh \| bash -s -- skills/data/database-migrations-safety` |
+| [github-actions-security](skills/devops/github-actions-security/) | `devops` | `v1` | Harden GitHub Actions — SHA pinning, least-privilege `permissions:`, OIDC federation, injection & cache poisoning guards. | `curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh \| bash -s -- skills/devops/github-actions-security` |
+| [observability-and-logging](skills/devops/observability-and-logging/) | `devops` | `v1` | Structured JSON logging, trace/correlation IDs, OpenTelemetry, RED/USE metrics, PII redaction, probes & SLO alerts. | `curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh \| bash -s -- skills/devops/observability-and-logging` |
+| [kubernetes-hardening](skills/devops/kubernetes-hardening/) | `devops` | `v1` | Hardened Kubernetes manifests — restricted PSS, non-root, read-only rootfs, resource limits, NetworkPolicies & RBAC. | `curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh \| bash -s -- skills/devops/kubernetes-hardening` |
+| [python-modern-tooling](skills/python/python-modern-tooling/) | `python` | `v1` | Modern Python standards — `uv`, `pyproject.toml`, `ruff`, strict `mypy`/`pyright`, Pydantic v2, safe async I/O & `pytest`. | `curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh \| bash -s -- skills/python/python-modern-tooling` |
 
 ---
 
@@ -122,6 +128,9 @@
 | [web-security-pack](plugins/web-security-pack/) | `security` | Skills: `web-trust-and-compliance`, `env-secret-safety`<br>MCP: `sentry`<br>Agent: `security-auditor`<br>Rule: `security-and-secret-hygiene.md` | Defense-in-depth web application security suite. |
 | [production-launch-pack](plugins/production-launch-pack/) | `launch` | Skills: `production-web-app-launch`, `web-trust-and-compliance`, `nextjs-performance`<br>MCPs: `cloudflare`, `chrome-devtools`<br>Agent: `qa-engineer`<br>Rule: `token-efficiency.md` | Comprehensive pre-launch and edge deployment verification stack. |
 | [fullstack-quality-pack](plugins/fullstack-quality-pack/) | `quality` | Skills: `typescript-strict-mode`, `test-coverage-guidance`, `code-review-checklist`, `fullstack-refactor-and-audit`<br>MCP: `sentry`<br>Agent: `code-reviewer`<br>Rules: `typescript-strict-guardrails.md`, `clean-architecture-boundaries.md` | Fullstack code quality, testing pyramid, and PR review bundle. |
+| [ai-security-pack](plugins/ai-security-pack/) | `security` | Skills: all 6 `ai-security` skills (`owasp-llm-top-10`, `prompt-injection-defense`, `agent-tool-guardrails`, `rag-data-leakage-prevention`, `llm-red-teaming`, `ai-security-quality-checks`)<br>MCP: `sentry`<br>Agent: `security-auditor`<br>Rule: `security-and-secret-hygiene.md` | End-to-end LLM and agentic security, red-teaming, and eval suite. |
+| [vibe-coding-pack](plugins/vibe-coding-pack/) | `fullstack` | Skills: `living-blueprint-tracker`, `vibe-coding-documentation`, `git-vibe-checkpoint`, `vibe-ui-delight`, `env-secret-safety`<br>MCP: `chrome-devtools`<br>Agent: `qa-engineer`<br>Rules: `anti-bloat-and-modularity.md`, `token-efficiency.md` | Fast, disciplined AI prototyping with drift protection and UI polish. |
+| [backend-api-pack](plugins/backend-api-pack/) | `devops` | Skills: `api-design-rest`, `database-migrations-safety`, `dockerfile-best-practices`, `observability-and-logging`, `auth-and-session-security`, `test-coverage-guidance`<br>MCPs: `postgres`, `redis`, `fetch`<br>Agent: `code-reviewer`<br>Rules: `clean-architecture-boundaries.md`, `security-and-secret-hygiene.md` | Production backend, API security, migrations, containers & observability stack. |
 
 ---
 

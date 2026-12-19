@@ -205,3 +205,11 @@ interface Foo {}   // use `type Foo = Record<string, never>` or just remove it
 - [ ] State modelled as discriminated unions
 - [ ] Utility types used for derived types (Omit, Pick, Partial)
 - [ ] `@ts-ignore` has a comment explaining why
+
+## Automated Helper Script
+
+Audit an existing `tsconfig.json` for strict flags:
+```bash
+node scripts/check-tsconfig.js tsconfig.json
+```
+See [scripts/check-tsconfig.js](scripts/check-tsconfig.js).

@@ -1,8 +1,8 @@
 # Component Catalogue
 
-Verified inventory synchronized with repository contents (`22` skills, `12` MCPs, `3` subagents, `5` rules, `3` plugins). Machine-readable equivalents live in `docs/skills.json`, `docs/mcps.json`, `docs/agents.json`, `docs/rules.json`, and `docs/plugins.json`.
+Verified inventory synchronized with repository contents (`28` skills, `12` MCPs, `3` subagents, `5` rules, `6` plugins). Machine-readable equivalents live in `docs/skills.json`, `docs/mcps.json`, `docs/agents.json`, `docs/rules.json`, and `docs/plugins.json`.
 
-## 1. Skills (22)
+## 1. Skills (28)
 
 | Skill | Category | Version | Refs | Activation Summary |
 |---|---|---|---:|---|
@@ -28,6 +28,12 @@ Verified inventory synchronized with repository contents (`22` skills, `12` MCPs
 | `production-web-app-launch` | `web` | `v1.1` | 8 | Pre-launch readiness audit across a11y, SEO, security, forms, AI, deployment |
 | `vibe-ui-delight` | `web` | `v1.1` | 1 | 6-pillar UI polish, toasts, skeletons, depth, mobile ergonomics, reduced motion |
 | `web-trust-and-compliance` | `web` | `v1.1` | 3 | Legal pages, privacy/consent, anti-dark-patterns, IP licensing, WCAG 2.1 AA |
+| `auth-and-session-security` | `safety` | `v1` | 0 | OAuth2/OIDC PKCE, sessions, JWT, cookies, CSRF, RBAC/IDOR, Argon2id, rate limits |
+| `database-migrations-safety` | `data` | `v1` | 0 | Zero-downtime expand/contract migrations, `CONCURRENTLY` indexes, `NOT VALID` constraints |
+| `github-actions-security` | `devops` | `v1` | 0 | SHA-pinned actions, least-privilege `permissions:`, OIDC, script/cache injection defense |
+| `observability-and-logging` | `devops` | `v1` | 0 | Structured JSON logs, trace IDs, OpenTelemetry, RED/USE, PII redaction, probes, SLOs |
+| `kubernetes-hardening` | `devops` | `v1` | 0 | Restricted PSS, non-root, read-only rootfs, limits, probes, NetworkPolicies, RBAC |
+| `python-modern-tooling` | `python` | `v1` | 0 | `uv`, `pyproject.toml`, `ruff`, strict `mypy`/`pyright`, Pydantic v2, async pitfalls |
 
 ## 2. MCP Servers (12)
 
@@ -64,10 +70,13 @@ Verified inventory synchronized with repository contents (`22` skills, `12` MCPs
 | `anti-bloat-and-modularity` | `architecture` | `medium` | `frontend`, `react`, `vibe-coding` | `v1.1` |
 | `token-efficiency` | `efficiency` | `medium` | `all-agents`, `all-projects` | `v1.1` |
 
-## 5. Composite Plugins (3)
+## 5. Composite Plugins (6)
 
 | Plugin | Category | Components | Version |
 |---|---|---|---|
 | `fullstack-quality-pack` | `quality` | 4 skills, 1 MCP, 1 agent, 2 rules | `v1.1` |
 | `production-launch-pack` | `launch` | 3 skills, 2 MCPs, 1 agent, 1 rule | `v1.1` |
 | `web-security-pack` | `security` | 2 skills, 1 MCP, 1 agent, 1 rule | `v1.1` |
+| `ai-security-pack` | `security` | 6 skills, 1 MCP, 1 agent, 1 rule | `v1` |
+| `vibe-coding-pack` | `fullstack` | 5 skills, 1 MCP, 1 agent, 2 rules | `v1` |
+| `backend-api-pack` | `devops` | 6 skills, 3 MCPs, 1 agent, 2 rules | `v1` |

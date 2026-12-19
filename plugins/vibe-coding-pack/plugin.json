@@ -1,0 +1,30 @@
+{
+  "name": "vibe-coding-pack",
+  "category": "fullstack",
+  "description": "Fast, disciplined AI prototyping bundle combining living blueprints, documentation traceability, fearless git checkpoints, 6-pillar UI delight, secret hygiene, anti-bloat modularity, and token efficiency.",
+  "license": "Apache-2.0",
+  "components": {
+    "skills": [
+      "skills/web/living-blueprint-tracker",
+      "skills/vibe-code/vibe-coding-documentation",
+      "skills/devops/git-vibe-checkpoint",
+      "skills/web/vibe-ui-delight",
+      "skills/safety/env-secret-safety"
+    ],
+    "mcps": [
+      "mcps/browser/chrome-devtools"
+    ],
+    "agents": [
+      "agents/qa-engineer"
+    ],
+    "rules": [
+      "rules/anti-bloat-and-modularity.md",
+      "rules/token-efficiency.md"
+    ]
+  },
+  "metadata": {
+    "version": "v1",
+    "publisher": "carthworks",
+    "tags": ["vibe-coding", "prototyping", "ui-polish", "blueprints", "checkpoints"]
+  }
+}

@@ -10,10 +10,10 @@
 flowchart TD
     subgraph Pillars["Developer Agent Stack"]
         R["Behavioral Rules (5)<br/>rules/*.md<br/>Precedence: critical > high > medium"]
-        S["Skills (22)<br/>skills/<category>/<name>/SKILL.md<br/>+ progressive references/*.md"]
+        S["Skills (28)<br/>skills/<category>/<name>/SKILL.md<br/>+ references/ & scripts/"]
         M["MCP Servers (12)<br/>mcps/<category>/<name>/mcp.json<br/>External runtime tools"]
         A["Specialist Subagents (3)<br/>agents/<name>/agent.json + AGENT.md<br/>Scoped roles & tool lists"]
-        P["Composite Plugins (3)<br/>plugins/<name>/plugin.json<br/>Coordinated bundles"]
+        P["Composite Plugins (6)<br/>plugins/<name>/plugin.json<br/>Coordinated bundles"]
     end
 
     R -->|constrains| A

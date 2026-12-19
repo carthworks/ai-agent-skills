@@ -1,0 +1,33 @@
+{
+  "name": "backend-api-pack",
+  "category": "devops",
+  "description": "Production backend & API engineering bundle covering REST design, auth/session security, zero-downtime DB migrations, observability/logging, hardened Dockerfiles, testing strategy, and live DB/cache/HTTP MCPs.",
+  "license": "Apache-2.0",
+  "components": {
+    "skills": [
+      "skills/web/api-design-rest",
+      "skills/data/database-migrations-safety",
+      "skills/devops/dockerfile-best-practices",
+      "skills/devops/observability-and-logging",
+      "skills/safety/auth-and-session-security",
+      "skills/testing/test-coverage-guidance"
+    ],
+    "mcps": [
+      "mcps/data/postgres",
+      "mcps/data/redis",
+      "mcps/api/fetch"
+    ],
+    "agents": [
+      "agents/code-reviewer"
+    ],
+    "rules": [
+      "rules/clean-architecture-boundaries.md",
+      "rules/security-and-secret-hygiene.md"
+    ]
+  },
+  "metadata": {
+    "version": "v1",
+    "publisher": "carthworks",
+    "tags": ["backend", "api", "postgres", "docker", "observability", "auth"]
+  }
+}

@@ -1,4 +1,4 @@
-﻿# install.ps1 — Universal installer for ai-agent-skills (Skills, Plugins, Agents, Rules, MCP snippets)
+# install.ps1 — Universal installer for ai-agent-skills (Skills, Plugins, Agents, Rules, MCP snippets)
 # Usage:
 #   Interactive:
 #     irm https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.ps1 | iex

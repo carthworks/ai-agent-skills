@@ -1,0 +1,30 @@
+{
+  "name": "ai-security-pack",
+  "category": "security",
+  "description": "Complete AI & LLM security bundle combining OWASP LLM Top 10, prompt-injection defense, agent tool guardrails, RAG leakage prevention, red-teaming, automated eval gates, and the Security Auditor subagent.",
+  "license": "Apache-2.0",
+  "components": {
+    "skills": [
+      "skills/ai-security/owasp-llm-top-10",
+      "skills/ai-security/prompt-injection-defense",
+      "skills/ai-security/agent-tool-guardrails",
+      "skills/ai-security/rag-data-leakage-prevention",
+      "skills/ai-security/llm-red-teaming",
+      "skills/ai-security/ai-security-quality-checks"
+    ],
+    "mcps": [
+      "mcps/quality/sentry"
+    ],
+    "agents": [
+      "agents/security-auditor"
+    ],
+    "rules": [
+      "rules/security-and-secret-hygiene.md"
+    ]
+  },
+  "metadata": {
+    "version": "v1",
+    "publisher": "carthworks",
+    "tags": ["ai-security", "owasp-llm", "prompt-injection", "rag", "red-teaming"]
+  }
+}

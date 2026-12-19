@@ -4,6 +4,10 @@ All notable changes to `ai-agent-skills` (Developer Agent Stack) are documented 
 
 ## [Unreleased]
 ### Added
+- 6 new skills (total `28`): `auth-and-session-security` (`safety`), `database-migrations-safety` (`data`), `github-actions-security` (`devops`), `observability-and-logging` (`devops`), `kubernetes-hardening` (`devops`), and `python-modern-tooling` (`python`).
+- 2 runnable zero-dependency helper scripts: `skills/safety/env-secret-safety/scripts/check-env-hygiene.js` and `skills/typescript/typescript-strict-mode/scripts/check-tsconfig.js`.
+- 3 new composite plugins (total `6`): `ai-security-pack`, `vibe-coding-pack`, and `backend-api-pack`.
+- Redesigned `docs/index.html` top bar (single-row horizontal pill navigation + compact icon theme switcher + Docs/MCP Guide links), slim 316px sidebar with vertical category menu & live counts, sticky search bar (`/` shortcut + clear button), result count pill, and rule priority pills.
 - `skills/vibe-code/vibe-coding-documentation/` (converted from stray file into schema-compliant folder with 2 reference files).
 - `rule.schema.json` and `tests/validate-rules.js` for behavioral rule validation.
 - `tests/validate-ecosystem.js` covering secret hygiene scan, `docs/*.json` parity, `docs/index.html` JS (`vm.Script`) & baseline a11y, `README.md` coverage, and installer syntax checks.

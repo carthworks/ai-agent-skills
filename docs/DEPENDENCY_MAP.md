@@ -75,7 +75,9 @@ flowchart LR
 - `web-trust-and-compliance` is shared by `production-launch-pack` and `web-security-pack` (intentional reuse, not duplication).
 - `sentry` MCP is shared by `fullstack-quality-pack` and `web-security-pack`.
 
-## 5. Known Architectural Notes
+## 5. New Bundle Coverage (Added)
 
-- No plugin currently bundles the `ai-security` skill suite (`owasp-llm-top-10`, `prompt-injection-defense`, `agent-tool-guardrails`, `rag-data-leakage-prevention`, `llm-red-teaming`, `ai-security-quality-checks`) — recommended candidate for a future `ai-security-pack` plugin.
-- Standalone MCPs (`fetch`, `stripe`, `postgres`, `redis`, `supabase`, `docker`, `linear`, `github`, `playwright`) are intentionally not forced into existing plugins so teams only connect services they actually run.
+- `ai-security-pack` bundles all 6 `ai-security` skills + `sentry` + `security-auditor` + `security-and-secret-hygiene`.
+- `vibe-coding-pack` bundles `living-blueprint-tracker`, `vibe-coding-documentation`, `git-vibe-checkpoint`, `vibe-ui-delight`, `env-secret-safety` + `chrome-devtools` + `qa-engineer` + `anti-bloat-and-modularity` + `token-efficiency`.
+- `backend-api-pack` bundles `api-design-rest`, `database-migrations-safety`, `dockerfile-best-practices`, `observability-and-logging`, `auth-and-session-security`, `test-coverage-guidance` + `postgres` / `redis` / `fetch` + `code-reviewer` + `clean-architecture-boundaries` + `security-and-secret-hygiene`.
+- Standalone MCPs (`stripe`, `supabase`, `docker`, `linear`, `github`, `playwright`) remain opt-in so teams only connect services they actually run.

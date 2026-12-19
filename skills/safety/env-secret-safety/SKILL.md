@@ -156,3 +156,11 @@ Tell the user to:
 | Cloud (AWS) | Secrets Manager / Parameter Store |
 | Cloud (Azure) | Key Vault |
 | Docker | Runtime env vars / Docker Secrets — never `ENV` in Dockerfile |
+
+## Automated Helper Script
+
+Run the zero-dependency pre-flight hygiene scanner:
+```bash
+node scripts/check-env-hygiene.js .
+```
+See [scripts/check-env-hygiene.js](scripts/check-env-hygiene.js) (never prints raw secret values).

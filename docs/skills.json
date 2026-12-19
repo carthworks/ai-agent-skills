@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T18:32:21.690Z",
+  "generated": "2026-12-19T18:47:23.304Z",
   "skills": [
     {
       "name": "agent-tool-guardrails",
@@ -98,6 +98,24 @@
       "referencesCount": 0
     },
     {
+      "name": "database-migrations-safety",
+      "description": "Guides safe, zero-downtime relational database schema migrations using the expand-and-contract pattern, concurrent index creation, NOT VALID constraints, lock …",
+      "category": "data",
+      "path": "skills/data/database-migrations-safety",
+      "license": "Apache-2.0",
+      "version": "v1",
+      "publisher": "carthworks",
+      "tags": [
+        "database",
+        "migrations",
+        "postgres",
+        "sql",
+        "zero-downtime",
+        "data"
+      ],
+      "referencesCount": 0
+    },
+    {
       "name": "code-review-checklist",
       "description": "Provides a structured, thorough code review checklist covering correctness, security, performance, tests, and maintainability. Use this skill whenever asked to…",
       "category": "devops",
@@ -164,6 +182,96 @@
         "devops",
         "version-control",
         "undo"
+      ],
+      "referencesCount": 0
+    },
+    {
+      "name": "github-actions-security",
+      "description": "Guides hardening GitHub Actions workflows against supply-chain attacks, script injection, token over-privilege, and cache poisoning. Covers full SHA pinning, l…",
+      "category": "devops",
+      "path": "skills/devops/github-actions-security",
+      "license": "Apache-2.0",
+      "version": "v1",
+      "publisher": "carthworks",
+      "tags": [
+        "github-actions",
+        "ci-cd",
+        "devops",
+        "supply-chain",
+        "security"
+      ],
+      "referencesCount": 0
+    },
+    {
+      "name": "kubernetes-hardening",
+      "description": "Guides production security and reliability hardening for Kubernetes manifests and Helm charts. Covers Pod Security Standards (restricted profile), non-root exe…",
+      "category": "devops",
+      "path": "skills/devops/kubernetes-hardening",
+      "license": "Apache-2.0",
+      "version": "v1",
+      "publisher": "carthworks",
+      "tags": [
+        "kubernetes",
+        "k8s",
+        "containers",
+        "security",
+        "devops",
+        "infra"
+      ],
+      "referencesCount": 0
+    },
+    {
+      "name": "observability-and-logging",
+      "description": "Guides production observability: structured JSON logging, correlation and trace IDs, OpenTelemetry instrumentation, RED/USE metrics, PII/secret redaction, heal…",
+      "category": "devops",
+      "path": "skills/devops/observability-and-logging",
+      "license": "Apache-2.0",
+      "version": "v1",
+      "publisher": "carthworks",
+      "tags": [
+        "observability",
+        "logging",
+        "opentelemetry",
+        "tracing",
+        "monitoring",
+        "devops"
+      ],
+      "referencesCount": 0
+    },
+    {
+      "name": "python-modern-tooling",
+      "description": "Guides modern Python project setup and quality standards using uv, pyproject.toml, ruff (linting & formatting), strict mypy/pyright typing, Pydantic v2 boundar…",
+      "category": "python",
+      "path": "skills/python/python-modern-tooling",
+      "license": "Apache-2.0",
+      "version": "v1",
+      "publisher": "carthworks",
+      "tags": [
+        "python",
+        "uv",
+        "ruff",
+        "pydantic",
+        "typing",
+        "tooling"
+      ],
+      "referencesCount": 0
+    },
+    {
+      "name": "auth-and-session-security",
+      "description": "Guides secure implementation and auditing of authentication, OAuth2/OIDC PKCE, sessions, JWT handling, cookie flags, CSRF defense, password hashing, MFA, RBAC/…",
+      "category": "safety",
+      "path": "skills/safety/auth-and-session-security",
+      "license": "Apache-2.0",
+      "version": "v1",
+      "publisher": "carthworks",
+      "tags": [
+        "security",
+        "auth",
+        "oauth2",
+        "jwt",
+        "sessions",
+        "rbac",
+        "web"
       ],
       "referencesCount": 0
     },
