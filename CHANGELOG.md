@@ -4,6 +4,7 @@ All notable changes to `ai-agent-skills` (Developer Agent Stack) are documented 
 
 ## [Unreleased]
 ### Added
+- `skills/web/handcrafted-web-design/` (total `29` skills): optimized art-direction & handcrafted web design skill with 3 references (`design-principles.md`, `pattern-library.md`, `quality-checklist.md`) and 1 discovery brief template (`templates/project-brief.md`); added `templates` to `ALLOWED_SUBDIRS` in `tests/validate-skills.js`.
 - 6 new skills (total `28`): `auth-and-session-security` (`safety`), `database-migrations-safety` (`data`), `github-actions-security` (`devops`), `observability-and-logging` (`devops`), `kubernetes-hardening` (`devops`), and `python-modern-tooling` (`python`).
 - 2 runnable zero-dependency helper scripts: `skills/safety/env-secret-safety/scripts/check-env-hygiene.js` and `skills/typescript/typescript-strict-mode/scripts/check-tsconfig.js`.
 - 3 new composite plugins (total `6`): `ai-security-pack`, `vibe-coding-pack`, and `backend-api-pack`.

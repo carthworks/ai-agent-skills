@@ -3,7 +3,7 @@
 > A curated collection of **Skills**, **Model Context Protocol (MCP)** servers, **Specialist Subagents**, **Behavioral Rules**, and **Composite Plugins** for [Antigravity IDE](https://antigravity.dev), Claude Desktop, Cursor, and modern AI coding agents.
 > Drop skills into your workspace to teach your agent specialised workflows, plug in MCP servers for live runtime execution, assign subagents to domain tasks, and enforce strict behavioral guardrails.
 
-![Skills](https://img.shields.io/badge/skills-28-blueviolet?style=flat-square)
+![Skills](https://img.shields.io/badge/skills-29-blueviolet?style=flat-square)
 ![MCPs](https://img.shields.io/badge/MCPs-12-blue?style=flat-square)
 ![Subagents](https://img.shields.io/badge/subagents-3-purple?style=flat-square)
 ![Rules](https://img.shields.io/badge/rules-5-teal?style=flat-square)
@@ -44,6 +44,7 @@
 | [production-web-app-launch](skills/web/production-web-app-launch/) | `web` | `v1.1` · 8 refs | Audit and fix production-readiness gaps — accessibility, SEO, security, forms, mobile, deployment config. | `curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh \| bash -s -- skills/web/production-web-app-launch` |
 | [fullstack-refactor-and-audit](skills/web/fullstack-refactor-and-audit/) | `web` | `v1.1` · 4 refs | Restructure backend into `app/`, audit & fix security/QA bugs, harden frontend with code-splitting, tests & audit report. | `curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh \| bash -s -- skills/web/fullstack-refactor-and-audit` |
 | [web-trust-and-compliance](skills/web/web-trust-and-compliance/) | `web` | `v1.1` · 3 refs | Audit legal compliance, privacy policies, terms & conditions, cancellation/refund, consent, licensing & accessibility. | `curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh \| bash -s -- skills/web/web-trust-and-compliance` |
+| [handcrafted-web-design](skills/web/handcrafted-web-design/) | `web` | `v1` · 3 refs | Design and build distinctive, human-crafted, production-ready websites that avoid generic AI/template aesthetics. | `curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh \| bash -s -- skills/web/handcrafted-web-design` |
 | [developer-console-signature](skills/web/developer-console-signature/) | `web` | `v1.1` | Inject styled developer signatures, 6-pillar branding, metadata & typed DevTools helpers (`window.<App>`). | `curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh \| bash -s -- skills/web/developer-console-signature` |
 | [nextjs-performance](skills/web/nextjs-performance/) | `web` | `v1.1` | Optimise Next.js for Core Web Vitals, bundle size, `next/image`, fonts & explicit Next.js 15+ App Router caching. | `curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh \| bash -s -- skills/web/nextjs-performance` |
 | [api-design-rest](skills/web/api-design-rest/) | `web` | `v1.1` | Design clean, RFC-aligned REST APIs — URL naming, HTTP methods, status codes, pagination, `Idempotency-Key` & RFC 9457 errors. | `curl -fsSL https://raw.githubusercontent.com/carthworks/ai-agent-skills/main/scripts/install.sh \| bash -s -- skills/web/api-design-rest` |

@@ -16,7 +16,7 @@ const addFormats = require('ajv-formats');
 const ROOT = path.resolve(__dirname, '..');
 const SCHEMA_PATH = path.join(ROOT, 'skill.schema.json');
 const SKILL_DIRS = ['skills', 'community'];
-const ALLOWED_SUBDIRS = new Set(['references', 'examples', 'resources', 'scripts']);
+const ALLOWED_SUBDIRS = new Set(['references', 'examples', 'resources', 'scripts', 'templates']);
 const LONG_SKILL_LINE_THRESHOLD = 350;
 
 // ── Helpers ─────────────────────────────────────────────────────────────────

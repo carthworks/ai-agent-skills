@@ -1,8 +1,8 @@
 # Component Catalogue
 
-Verified inventory synchronized with repository contents (`28` skills, `12` MCPs, `3` subagents, `5` rules, `6` plugins). Machine-readable equivalents live in `docs/skills.json`, `docs/mcps.json`, `docs/agents.json`, `docs/rules.json`, and `docs/plugins.json`.
+Verified inventory synchronized with repository contents (`29` skills, `12` MCPs, `3` subagents, `5` rules, `6` plugins). Machine-readable equivalents live in `docs/skills.json`, `docs/mcps.json`, `docs/agents.json`, `docs/rules.json`, and `docs/plugins.json`.
 
-## 1. Skills (28)
+## 1. Skills (29)
 
 | Skill | Category | Version | Refs | Activation Summary |
 |---|---|---|---:|---|
@@ -28,6 +28,7 @@ Verified inventory synchronized with repository contents (`28` skills, `12` MCPs
 | `production-web-app-launch` | `web` | `v1.1` | 8 | Pre-launch readiness audit across a11y, SEO, security, forms, AI, deployment |
 | `vibe-ui-delight` | `web` | `v1.1` | 1 | 6-pillar UI polish, toasts, skeletons, depth, mobile ergonomics, reduced motion |
 | `web-trust-and-compliance` | `web` | `v1.1` | 3 | Legal pages, privacy/consent, anti-dark-patterns, IP licensing, WCAG 2.1 AA |
+| `handcrafted-web-design` | `web` | `v1` | 3 | Distinctive, art-directed, human-crafted websites avoiding generic AI/template layouts |
 | `auth-and-session-security` | `safety` | `v1` | 0 | OAuth2/OIDC PKCE, sessions, JWT, cookies, CSRF, RBAC/IDOR, Argon2id, rate limits |
 | `database-migrations-safety` | `data` | `v1` | 0 | Zero-downtime expand/contract migrations, `CONCURRENTLY` indexes, `NOT VALID` constraints |
 | `github-actions-security` | `devops` | `v1` | 0 | SHA-pinned actions, least-privilege `permissions:`, OIDC, script/cache injection defense |

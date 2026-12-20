@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T19:36:14.246Z",
+  "generated": "2026-12-20T03:34:35.021Z",
   "skills": [
     {
       "name": "agent-tool-guardrails",
@@ -399,6 +399,26 @@
         "fullstack"
       ],
       "referencesCount": 4
+    },
+    {
+      "name": "handcrafted-web-design",
+      "description": "Design and build distinctive, human-crafted, production-ready websites for any business, product, organization, or purpose. Use when creating, redesigning, or …",
+      "category": "web",
+      "path": "skills/web/handcrafted-web-design",
+      "license": "Apache-2.0",
+      "version": "v1",
+      "publisher": "carthworks",
+      "tags": [
+        "web-design",
+        "frontend",
+        "ui-ux",
+        "art-direction",
+        "responsive",
+        "accessibility",
+        "design-system",
+        "web"
+      ],
+      "referencesCount": 3
     },
     {
       "name": "living-blueprint-tracker",
